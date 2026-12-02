@@ -27,7 +27,7 @@ export function Airline({ code }: { code: string }) {
               <AirlineLogo code={a.icao} name={a.name} color={a.color} variant="full" badge={a.iata} className="airline-hero-logo" />
               <span className="codes"><b>{a.iata}</b> {a.icao}</span>
               <h1>{a.name}</h1>
-              <p className="muted">{a.country} · {a.region} · hub {a.hub}{a.alliance ? ` · ${a.alliance}` : ''}</p>
+              <p className="muted airline-where">{a.country}<span className="sep">|</span><span className="nowrap">Hubs: {a.hubs.join(', ')}</span><span className="sep">|</span>{a.region}{a.alliance ? <><span className="sep">|</span>{a.alliance}</> : null}</p>
             </div>
             <dl className="mini-stats">
               <div><dt>Aircraft</dt><dd>{fmt(a.total)}</dd></div>

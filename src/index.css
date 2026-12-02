@@ -151,7 +151,15 @@ code { font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 0.9em;
 .subhead { font-size: 17px; margin: 40px 0 14px; }
 
 .ranking { background: var(--paper); border-radius: var(--radius); box-shadow: var(--shadow); padding: 8px; }
-.ranking a { display: grid; grid-template-columns: 36px minmax(280px, 1.4fr) 2fr 70px; align-items: center; gap: 16px; padding: 12px 14px; border-radius: 12px; }
+.ranking a, .ranking-head { display: grid; grid-template-columns: 36px minmax(280px, 1.4fr) 150px 1.4fr 70px; align-items: center; gap: 16px; padding: 12px 14px; border-radius: 12px; }
+.ranking-head { padding-top: 8px; padding-bottom: 6px; font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.ranking-hubs { display: flex; gap: 4px; }
+.ranking-hubs b { font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 12px; font-weight: 600; padding: 3px 6px; border-radius: 6px; background: #2a18400d; color: var(--ink); }
+.ranking-hubs b:first-child { background: var(--plum); color: var(--cream); }
+.airline-where .sep { margin: 0 8px; opacity: 0.45; }
+.nowrap { white-space: nowrap; }
+.airline-card .airline-where { font-size: 12.5px; }
+.airline-card .airline-where .sep { margin: 0 6px; }
 .ranking a:hover { background: var(--page); }
 .ranking-pos { font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; }
 .ranking-name { display: flex; align-items: center; font-weight: 600; min-width: 0; }
@@ -208,6 +216,7 @@ code { font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 0.9em;
 .airline-card-logo { height: 60px; margin-bottom: 12px; display: flex; align-items: center; justify-content: center; }
 .airline-card-logo .airline-logo { max-height: 60px; max-width: 100%; object-position: center; }
 .airline-hero-logo { max-height: 64px; max-width: 320px; margin-bottom: 14px; }
+.airline-hero .airline-badge { display: grid; width: fit-content; margin-bottom: 14px; }
 .airline-card-top { display: flex; justify-content: space-between; align-items: center; min-height: 22px; }
 .codes { font-family: ui-monospace, monospace; font-size: 13px; color: var(--muted); }
 .codes b { color: var(--ink); }
@@ -296,7 +305,8 @@ code { font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 0.9em;
   .hero-dots { display: none; }
   .type-cards { grid-template-columns: 1fr 1fr; }
   .type-tiles { grid-template-columns: 1fr 1fr; }
-  .ranking a { grid-template-columns: 26px 1fr 60px; }
+  .ranking a, .ranking-head { grid-template-columns: 26px 1fr 60px; }
+  .ranking-hubs, .ranking-head span:nth-child(3), .ranking-head span:nth-child(4) { display: none; }
   .ranking-bar { display: none; }
   .ranking-name small { display: none; }
   .cta { grid-template-columns: 1fr; padding: 28px; }

@@ -23,7 +23,8 @@ export interface Airline {
   country: string
   region: Region
   alliance: string | null
-  hub: string
+  /** Largest hubs first (IATA airport codes); the site shows up to 3 */
+  hubs: string[]
   color: string
   /** Other names, so logo files named the way Wikipedia names them are recognised (e.g. "ANA") */
   aliases?: string[]

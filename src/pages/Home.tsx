@@ -67,6 +67,13 @@ export function Home() {
             </div>
           </div>
           <ol className="ranking">
+            <li className="ranking-head" aria-hidden="true">
+              <span />
+              <span>Airline</span>
+              <span>Hubs</span>
+              <span>Fleet size</span>
+              <span className="ranking-val">Aircraft</span>
+            </li>
             {top.map((a, i) => (
               <li key={a.icao}>
                 <Link href={`/airlines/${a.icao}`}>
@@ -75,6 +82,9 @@ export function Home() {
                     <AirlineLogo code={a.icao} name={a.name} color={a.color} variant="inline" />
                     {a.name}
                     <small>{a.country}</small>
+                  </span>
+                  <span className="ranking-hubs">
+                    {a.hubs.map((h) => <b key={h}>{h}</b>)}
                   </span>
                   <span className="ranking-bar"><span style={{ width: `${(a.total / max) * 100}%` }} /></span>
                   <span className="ranking-val">{fmt(a.total)}</span>

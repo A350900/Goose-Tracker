@@ -47,10 +47,12 @@ function check(airlines: Airline[], typeIds: Set<string>): string[] {
   const seen = new Map<string, string>()
   airlines.forEach((a, i) => {
     const who = a?.name ? `${a.name}` : `airline #${i + 1}`
-    for (const f of ['icao', 'iata', 'name', 'country', 'region', 'hub', 'color'] as const) {
+    for (const f of ['icao', 'iata', 'name', 'country', 'region', 'color'] as const) {
       if (typeof a?.[f] !== 'string' || !a[f]) problems.push(`${who}: "${f}" is missing`)
     }
     if (a?.icao && !/^[A-Z0-9]{3}$/.test(a.icao)) problems.push(`${who}: "icao" should be 3 capital letters, like "DAL" (got "${a.icao}")`)
+    if (!Array.isArray(a?.hubs) || !a.hubs.length) problems.push(`${who}: "hubs" should be a list of airport codes, largest first, like ["ATL", "DTW"]`)
+    else if (a.hubs.some((h) => !/^[A-Z]{3}$/.test(h))) problems.push(`${who}: hubs should be 3-letter airport codes, like "ATL" (got ${JSON.stringify(a.hubs)})`)
     if (a?.region && !REGIONS.has(a.region)) problems.push(`${who}: "region" should be one of ${[...REGIONS].join(', ')} (got "${a.region}")`)
     if (a?.icao) {
       if (seen.has(a.icao)) problems.push(`${who}: ICAO code ${a.icao} is also used by ${seen.get(a.icao)}`)
@@ -87,6 +89,7 @@ function load(): Db {
   for (const p of problems) console.warn(`[data] ${p}`)
   // Leave out entries that would break pages; everything else still shows.
   const airlines = (a.airlines as Airline[]).filter((x) => x?.icao && x.name && x.fleet && typeof x.fleet === 'object')
+  for (const x of airlines) x.hubs = Array.isArray(x.hubs) ? x.hubs.filter((h) => typeof h === 'string').slice(0, 3) : []
   for (const x of airlines) x.fleet = Object.fromEntries(Object.entries(x.fleet).filter(([id, n]) => typeIds.has(id) && typeof n === 'number'))
   let aircraft: Aircraft[] = []
   let aircraftSource: string | null = null
@@ -189,7 +192,7 @@ export function search(q: string): SearchResult {
   const compact = s.replace(/[^a-z0-9]/g, '')
   const hit = (...fields: string[]) => fields.some((f) => f.toLowerCase().includes(s) || f.toLowerCase().replace(/[^a-z0-9]/g, '').includes(compact))
   return {
-    airlines: d.airlines.filter((a) => hit(a.name, a.icao, a.iata, a.country, a.hub)).map((a) => summarize(a, d)).slice(0, 10),
+    airlines: d.airlines.filter((a) => hit(a.name, a.icao, a.iata, a.country, ...(a.hubs ?? []))).map((a) => summarize(a, d)).slice(0, 10),
     types: d.types.filter((t) => hit(t.name, t.icao, t.id, t.family)).map((t) => typeSummary(t, d)).slice(0, 10),
     aircraft: compact.length >= 3 ? d.aircraft.filter((a) => hit(a.reg, a.icao24, a.serial)).slice(0, 20) : [],
   }
