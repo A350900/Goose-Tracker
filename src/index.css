@@ -185,9 +185,8 @@ code { font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 0.9em;
 .airport-card-top { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 4px; }
 .airport-code { font-size: 30px; font-weight: 700; letter-spacing: 0.02em; color: var(--plum); }
 .airport-time { font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 14px; color: var(--muted); }
-.airport-card-airlines { display: flex; align-items: center; gap: 4px 0; flex-wrap: wrap; min-height: 32px; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line); }
-.airport-card-airlines .airline-inline { width: auto; max-width: 70px; height: 22px; margin-right: 12px; }
-.airport-card-airlines .airline-inline img { max-width: 70px; max-height: 22px; }
+.airport-card-airlines { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line); }
+.airport-card-airlines b { font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 12px; font-weight: 600; padding: 2px 6px; border-radius: 6px; background: #2a18400d; }
 .airport-card-count { font-size: 12px; font-weight: 600; color: #c4502f; margin-top: 2px; }
 .rank-badge { display: inline-block; margin-left: 8px; font-size: 11px; font-weight: 600; padding: 1px 7px; border-radius: 999px; background: #ff7a5922; color: #b84626; }
 

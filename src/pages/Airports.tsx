@@ -1,13 +1,12 @@
 import { useMemo, useState } from 'react'
 import type { Airport } from '../../shared/types.ts'
-import { AirlineLogo } from '../components/AirlineLogo.tsx'
 import { ErrorState, Loading } from '../components/States.tsx'
 import { useApi } from '../lib/api.ts'
 import { countryName, timeIn, useMinuteClock } from '../lib/clock.ts'
 import { Link, navigate, useLocation } from '../lib/router.tsx'
 import { useAirlineIndex } from '../lib/airlines.ts'
 
-const SORTS = { airlines: 'Most airlines', busiest: 'Busiest', name: 'Code A–Z' } as const
+const SORTS = { busiest: 'Busiest', airlines: 'Most airlines', name: 'Code A–Z' } as const
 
 export function Airports() {
   const { query } = useLocation()
@@ -16,7 +15,7 @@ export function Airports() {
   const airlines = useAirlineIndex()
   const now = useMinuteClock()
   const [filter, setFilter] = useState('')
-  const [sort, setSort] = useState<keyof typeof SORTS>('airlines')
+  const [sort, setSort] = useState<keyof typeof SORTS>('busiest')
 
   const regions = useMemo(() => [...new Set((data ?? []).map((a) => a.region))].sort(), [data])
   const list = useMemo(() => {
@@ -25,7 +24,7 @@ export function Airports() {
       .filter((a) => !region || a.region === region)
       .filter((a) => !f || [a.iata, a.icao, a.name, a.city, countryName(a.country)].some((v) => v.toLowerCase().includes(f)))
       .sort((a, b) =>
-        sort === 'name' ? a.iata.localeCompare(b.iata) : sort === 'busiest' ? (a.rank ?? 999) - (b.rank ?? 999) || a.iata.localeCompare(b.iata) : b.airlines - a.airlines || (a.rank ?? 999) - (b.rank ?? 999),
+        sort === 'name' ? a.iata.localeCompare(b.iata) : sort === 'busiest' ? (a.rank ?? 999) - (b.rank ?? 999) || b.airlines - a.airlines || a.iata.localeCompare(b.iata) : b.airlines - a.airlines || (a.rank ?? 999) - (b.rank ?? 999),
       )
   }, [data, region, filter, sort])
 
@@ -66,11 +65,9 @@ export function Airports() {
                 <strong>{a.name}</strong>
                 <span className="muted">{a.city}, {countryName(a.country)}{a.rank ? <span className="rank-badge">#{a.rank} busiest</span> : null}</span>
                 <div className="airport-card-airlines">
-                  {a.airlineCodes.slice(0, 4).map((c) => {
-                    const al = airlines[c]
-                    return al ? <AirlineLogo key={c} code={c} name={al.name} color={al.color} variant="inline" /> : null
-                  })}
-                  {a.airlineCodes.length > 4 && <span className="muted">+{a.airlineCodes.length - 4}</span>}
+                  {a.airlineCodes.map((c) => (
+                    <b key={c} title={airlines[c]?.name}>{c}</b>
+                  ))}
                 </div>
                 <span className="airport-card-count">{a.airlines === 1 ? 'Hub for 1 airline' : `Hub for ${a.airlines} airlines`}</span>
               </Link>
