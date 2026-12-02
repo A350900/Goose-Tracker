@@ -111,8 +111,9 @@ code { font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 0.9em;
 .hero-dots button { width: 26px; height: 20px; padding: 0; border: 0; background: none; display: grid; align-items: center; }
 .hero-dots i { display: block; height: 4px; border-radius: 2px; background: #ffffff4d; position: relative; overflow: hidden; }
 .hero-dots .is-active i { background: #ffffff66; }
-.hero-dots .is-active i::after { content: ''; position: absolute; inset: 0; background: var(--coral); transform-origin: left; animation: dot-fill linear forwards; animation-duration: inherit; }
-.hero-dots .is-active i:not([style])::after { animation: none; }
+.hero-dots .is-active i::after { content: ''; position: absolute; inset: 0; background: var(--coral); transform-origin: left; animation: dot-fill var(--slide-duration, 6s) linear forwards; }
+/* paused: the bar stops where it is and carries on when the slideshow resumes */
+.hero-dots.is-paused .is-active i::after { animation-play-state: paused; }
 @keyframes dot-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 
 /* ---------------------------------------------------------------- search */
@@ -153,10 +154,11 @@ code { font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 0.9em;
 .goose-lane { flex: 1; align-self: stretch; position: relative; min-width: 0; container-type: inline-size; pointer-events: none; }
 /* feet on the stats bar's top edge, 48px below the bottom of the hero text and controls */
 .goose-lane .goose-walker { position: absolute; bottom: -48px; transform: translateX(-50%); }
-.goose-d { left: 16px; width: 27px; }
-.goose-a { left: 50px; width: 33px; }
-.goose-b { left: max(118px, 45%); width: 40px; transform: translateX(-50%) scaleX(-1) !important; }
-.goose-c { left: 86%; width: 36px; }
+.goose-lane .goose-walker { width: 33px; }
+.goose-d { left: 17px; }
+.goose-a { left: 56px; }
+.goose-b { left: max(118px, 45%); transform: translateX(-50%) scaleX(-1) !important; }
+.goose-c { left: 86%; }
 /* a narrower gap fits fewer geese (the usual gap is 150px: three) */
 @container (max-width: 210px) { .goose-c { display: none; } }
 @container (max-width: 140px) { .goose-d { display: none; } .goose-a { left: 22%; } .goose-b { left: 72%; } }

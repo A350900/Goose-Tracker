@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { SLIDES, SLIDE_SECONDS } from '../config/slides.ts'
 import { useApi } from '../lib/api.ts'
 import { Link } from '../lib/router.tsx'
@@ -18,12 +18,23 @@ export function HeroSlideshow({ children }: { children: ReactNode }) {
   const n = slides.length
   const go = useCallback((i: number) => n && setIndex(((i % n) + n) % n), [n])
 
-  // Advance on a timer; restarts whenever the slide changes so manual jumps get a full interval.
+  // Advance on a timer. Pausing (button or hovering the photo) freezes the
+  // countdown; resuming continues where it stopped. A new slide gets a full interval.
+  // The progress bar under the dots is a CSS animation paused/resumed the same way.
+  const stopped = paused || hovered
+  const remaining = useRef(SLIDE_SECONDS * 1000)
   useEffect(() => {
-    if (paused || hovered || n < 2) return
-    const t = setTimeout(() => go(index + 1), SLIDE_SECONDS * 1000)
-    return () => clearTimeout(t)
-  }, [index, paused, hovered, go, n])
+    remaining.current = SLIDE_SECONDS * 1000
+  }, [index])
+  useEffect(() => {
+    if (stopped || n < 2) return
+    const startedAt = performance.now()
+    const t = setTimeout(() => go(index + 1), remaining.current)
+    return () => {
+      clearTimeout(t)
+      remaining.current = Math.max(0, remaining.current - (performance.now() - startedAt))
+    }
+  }, [index, stopped, go, n])
 
   const slide = slides[index] as (typeof slides)[number] | undefined
   return (
@@ -68,7 +79,7 @@ export function HeroSlideshow({ children }: { children: ReactNode }) {
               <strong>{slide.title}</strong>
             </Link>
             <div className="hero-buttons">
-              <div className="hero-dots" role="tablist" aria-label="Choose slide">
+              <div className={`hero-dots${stopped ? ' is-paused' : ''}`} role="tablist" aria-label="Choose slide" style={{ ['--slide-duration' as string]: `${SLIDE_SECONDS}s` }}>
                 {slides.map((s, i) => (
                   <button
                     key={`${s.icao}-${i}`}
@@ -78,7 +89,7 @@ export function HeroSlideshow({ children }: { children: ReactNode }) {
                     className={i === index ? 'is-active' : ''}
                     onClick={() => go(i)}
                   >
-                    <i style={i === index && !paused && !hovered ? { animationDuration: `${SLIDE_SECONDS}s` } : undefined} />
+                    <i />
                   </button>
                 ))}
               </div>
