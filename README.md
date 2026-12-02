@@ -79,6 +79,10 @@ ICAO code) in the background and kept in `.cache/media/` on your computer, same 
 Missing one? Put it in `logos/` named by the airline's ICAO code (`logos/VOI.png`) or by its
 Wikipedia file name. See `logos/README.md`. Neither folder is uploaded to GitHub.
 
+**Airport logos:** your own files in `airport-logos/`, named by IATA or ICAO code (`LAX.svg`,
+`KLAX.svg`) or by Wikipedia file name (`Heathrow_Logo.svg`); Wikipedia's logo is the fallback.
+See `airport-logos/README.md`. Not uploaded to GitHub.
+
 **Airport photos:** downloaded from Wikimedia Commons the same way (an airport's main image on
 Wikidata). Your own photo wins: `custom-media/airport-photos/<ICAO>.jpg`, e.g. `KLAX.jpg`.
 

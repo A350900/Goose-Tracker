@@ -28,14 +28,17 @@ const ROOT = join(import.meta.dirname, '..', '.cache', 'media')
 const CUSTOM = join(import.meta.dirname, '..', 'custom-media')
 /** the simple folder for your own airline logos: logos/CES.png */
 const LOGOS = join(import.meta.dirname, '..', 'logos')
+/** your own airport logos: airport-logos/LAX.svg, KLAX.svg or Los_Angeles_International_Airport_logo.svg */
+const AIRPORT_LOGOS = join(import.meta.dirname, '..', 'airport-logos')
 const EXTS = ['png', 'svg', 'jpg', 'jpeg', 'webp', 'gif']
 const DAY = 86_400_000
 
-export type MediaKind = 'airline-logos' | 'airline-icons' | 'airport-photos'
+export type MediaKind = 'airline-logos' | 'airline-icons' | 'airport-photos' | 'airport-logos'
 const SPEC: Record<MediaKind, { codeProp: string; imageProps: string[]; width: number }> = {
   'airline-logos': { codeProp: 'P230', imageProps: ['P154'], width: 320 },
   'airline-icons': { codeProp: 'P230', imageProps: ['P8972'], width: 160 },
   'airport-photos': { codeProp: 'P239', imageProps: ['P18'], width: 1280 },
+  'airport-logos': { codeProp: 'P239', imageProps: ['P154'], width: 480 },
 }
 
 export interface MediaEntry {
@@ -56,7 +59,7 @@ export interface MediaEntry {
 }
 
 /** Bump to look everything up again (3: full logos and icons kept separately). */
-const VERSION: Record<MediaKind, number> = { 'airline-logos': 3, 'airline-icons': 1, 'airport-photos': 1 }
+const VERSION: Record<MediaKind, number> = { 'airline-logos': 3, 'airline-icons': 1, 'airport-photos': 1, 'airport-logos': 1 }
 
 class RateLimited extends Error {}
 let pausedUntil = 0
@@ -145,10 +148,10 @@ async function findImages(kind: MediaKind, codes: string[], names: Record<string
           if (!(code in out)) continue
           // Codes get reused (defunct airlines): take the item whose name matches ours best.
           // Airlines: codes get reused by defunct airlines, so check the name. Airport ICAO codes are unique.
-          const score = kind === 'airport-photos' ? 1 : nameMatch(names[code] ?? '', label)
+          const score = kind.startsWith('airport') ? 1 : nameMatch(names[code] ?? '', label)
           const cur = out[code]
           if (!file) {
-            if ('reason' in cur && score > 0) out[code] = { reason: `no free ${kind === 'airline-logos' ? 'logo' : kind === 'airline-icons' ? 'icon' : 'photo'} on Wikimedia Commons (Wikidata: ${label})` }
+            if ('reason' in cur && score > 0) out[code] = { reason: `no free ${kind === 'airline-icons' ? 'icon' : kind === 'airport-photos' ? 'photo' : 'logo'} on Wikimedia Commons (Wikidata: ${label})` }
             continue
           }
           if (score === 0) {
@@ -232,15 +235,46 @@ function findIn(dir: string, code: string): string | null {
 
 // ---------------------------------------------------------------- logos/ by airline name
 
-/** Airlines to recognise in logo file names: ICAO code -> names (ours + aliases). */
-let airlineNames: Record<string, string[]> = {}
-export function setAirlineNames(names: Record<string, string>, aliases: Record<string, string[] | string> = {}) {
-  airlineNames = {}
-  for (const [code, name] of Object.entries(names)) {
+/**
+ * Your own logo folders, one per kind: logos/ (airlines) and airport-logos/
+ * (airports). A file can be named by code, or keep the name Wikipedia gives it
+ * ("United_Airlines_Logo.svg", "Heathrow_Logo.svg") and be matched by name.
+ */
+type OwnFolder = {
+  dir: string
+  /** what the folder holds, for messages */
+  noun: string
+  /** code (ICAO) -> names to recognise in file names (ours + aliases) */
+  names: Record<string, string[]>
+  /** code (ICAO) -> other codes a file may be named by (airports: the IATA code) */
+  altCodes: Record<string, string[]>
+  /** file names that are codes rather than names */
+  codeName: RegExp
+  cache: (NameMatches & { key: string }) | null
+}
+const OWN: Partial<Record<MediaKind, OwnFolder>> = {
+  'airline-logos': { dir: LOGOS, noun: 'airline', names: {}, altCodes: {}, codeName: /^[A-Z0-9]{3}$/i, cache: null },
+  'airport-logos': { dir: AIRPORT_LOGOS, noun: 'airport', names: {}, altCodes: {}, codeName: /^[A-Z0-9]{3,4}$/i, cache: null },
+}
+
+const toLists = (names: Record<string, string>, aliases: Record<string, string[] | string>) =>
+  Object.fromEntries(Object.entries(names).map(([code, name]) => {
     const extra = aliases[code]
-    airlineNames[code] = [name, ...(Array.isArray(extra) ? extra : [])]
-  }
-  byName = null
+    return [code, [name, ...(Array.isArray(extra) ? extra : extra ? [extra] : [])]]
+  }))
+
+/** Airlines to recognise in logo file names: ICAO code -> name (+ aliases). */
+export function setAirlineNames(names: Record<string, string>, aliases: Record<string, string[] | string> = {}) {
+  OWN['airline-logos']!.names = toLists(names, aliases)
+  OWN['airline-logos']!.cache = null
+}
+
+/** Airports to recognise: ICAO code -> name (+ aliases); `iata` lets files be named LAX.svg too. */
+export function setAirportNames(names: Record<string, string>, aliases: Record<string, string[] | string>, iata: Record<string, string>) {
+  const own = OWN['airport-logos']!
+  own.names = toLists(names, aliases)
+  own.altCodes = Object.fromEntries(Object.entries(iata).map(([icao, i]) => [icao, [i]]))
+  own.cache = null
 }
 
 /** Words of a file name that aren't the airline's name ("logo", "svg", years...). */
@@ -248,57 +282,67 @@ const FILE_NOISE = new Set(['logo', 'logos', 'svg', 'png', 'jpg', 'jpeg', 'webp'
 const fileWords = (file: string) =>
   file
     .replace(/\.[a-z0-9]+$/i, '')
-    .replace(/[_\-()]+/g, ' ')
+    .replace(/[_\-()\u2013\u2014]+/g, ' ')
     .split(/\s+/)
     .filter((w) => w && !FILE_NOISE.has(w.toLowerCase()) && !/^\d+$/.test(w))
     .join(' ')
 
 type NameMatches = { byCode: Map<string, string>; report: { file: string; code: string | null; note: string }[] }
-let byName: (NameMatches & { key: string }) | null = null
 
 /**
- * Logos in logos/ named after an airline (e.g. United_Airlines_Logo.svg): each
- * file goes to the airline whose name (or alias) matches it best. A file named
- * by its ICAO code is matched by findIn() instead. Ties are skipped, not guessed.
+ * Files in your own folder named after an airline/airport (e.g.
+ * United_Airlines_Logo.svg): each goes to the one whose name (or alias) matches
+ * it best. Files named by code are matched by findIn() instead. Ties are
+ * skipped, not guessed.
  */
-export function logosByName(): NameMatches {
+export function ownByName(kind: MediaKind): NameMatches {
+  const own = OWN[kind]
+  if (!own) return { byCode: new Map(), report: [] }
   let names: string[] = []
   try {
-    names = readdirSync(LOGOS).filter((n) => EXTS.includes(n.split('.').pop()!.toLowerCase()))
+    names = readdirSync(own.dir).filter((n) => EXTS.includes(n.split('.').pop()!.toLowerCase()))
   } catch {
     /* no folder */
   }
   const key = names.join('|')
-  if (byName && byName.key === key) return byName
+  if (own.cache && own.cache.key === key) return own.cache
   const byCode = new Map<string, string>()
   const report: NameMatches['report'] = []
   for (const file of names) {
     const stem = file.replace(/\.[a-z0-9]+$/i, '')
-    if (/^[A-Z0-9]{3}$/i.test(stem)) continue // named by code
+    if (own.codeName.test(stem)) continue // named by code
     const words = fileWords(file)
     let best = 0
     let bestCodes: string[] = []
-    for (const [code, list] of Object.entries(airlineNames)) {
+    for (const [code, list] of Object.entries(own.names)) {
       const score = Math.max(...list.map((n) => nameMatch(n, words)))
       if (score > best) (best = score), (bestCodes = [code])
       else if (score === best && score > 0) bestCodes.push(code)
     }
-    if (!best) report.push({ file, code: null, note: 'no airline with this name in the list' })
-    else if (bestCodes.length > 1) report.push({ file, code: null, note: `could be ${bestCodes.join(' or ')}: rename it to the code (e.g. ${bestCodes[0]}.png)` })
+    const shown = (c: string) => own.altCodes[c]?.[0] ?? c
+    if (!best) report.push({ file, code: null, note: `no ${own.noun} with this name in the list` })
+    else if (bestCodes.length > 1) report.push({ file, code: null, note: `could be ${bestCodes.map(shown).join(' or ')}: rename it to the code (e.g. ${shown(bestCodes[0])}.png)` })
     else {
-      byCode.set(bestCodes[0], join(LOGOS, file))
-      report.push({ file, code: bestCodes[0], note: airlineNames[bestCodes[0]][0] })
+      byCode.set(bestCodes[0], join(own.dir, file))
+      report.push({ file, code: shown(bestCodes[0]), note: own.names[bestCodes[0]][0] })
     }
   }
-  byName = { byCode, report, key }
-  return byName
+  own.cache = { byCode, report, key }
+  return own.cache
 }
+/** Kept for the airline-logo code that already calls it. */
+export const logosByName = () => ownByName('airline-logos')
 
-/** Your own image for this code: logos/<CODE>.<ext> or a logo named after the airline, else custom-media/<kind>/. */
+/** Your own image for this code: your folder (by code or by name), else custom-media/<kind>/. */
 export function customFile(kind: MediaKind, code: string): string | null {
-  if (kind === 'airline-logos') {
-    const own = findIn(LOGOS, code) ?? logosByName().byCode.get(code) ?? null
-    if (own) return own
+  const own = OWN[kind]
+  if (own) {
+    for (const c of [code, ...(own.altCodes[code] ?? [])]) {
+      const f = findIn(own.dir, c)
+      if (f) return f
+    }
+    const f = ownByName(kind).byCode.get(code)
+    if (f) return f
   }
   return findIn(join(CUSTOM, kind), code)
 }

@@ -1,7 +1,7 @@
 // Airline logos from /api/logos (Wikipedia, or your own files in logos/).
 // Fetched once per page load and shared by every logo on the page.
 import { useEffect, useState } from 'react'
-import { trimLogo } from '../lib/trimLogo.ts'
+import { useTrimmed } from '../lib/trimLogo.ts'
 
 type LogoInfo = { logo?: string; icon?: string; credit?: string }
 let cache: Record<string, LogoInfo> | null = null
@@ -21,20 +21,6 @@ function useLogo(code: string): LogoInfo | undefined {
     if (!logos) void loadLogos().then(setLogos)
   }, [logos])
   return logos?.[code]
-}
-
-/** The logo with its empty margins cropped off; null until that's ready. */
-function useTrimmed(src: string | undefined): string | null {
-  const [out, setOut] = useState<{ src: string; trimmed: string } | null>(null)
-  useEffect(() => {
-    if (!src) return
-    let live = true
-    void trimLogo(src).then((trimmed) => live && setOut({ src, trimmed }))
-    return () => {
-      live = false
-    }
-  }, [src])
-  return src && out?.src === src ? out.trimmed : null
 }
 
 /**

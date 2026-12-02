@@ -1,0 +1,347 @@
+{
+ "_about": "Fixes and extra names for airports in airports-world.json, by IATA code. \"name\"/\"city\" replace outdated values; \"aliases\" are other names the airport goes by, so logo files named the way Wikipedia names them are recognised (e.g. Mexico_City_International_Airport_logo.svg).",
+ "airports": {
+  "KMG": {
+   "name": "Kunming Changshui International Airport"
+  },
+  "YNT": {
+   "name": "Yantai Penglai International Airport"
+  },
+  "SJW": {
+   "name": "Shijiazhuang Zhengding International Airport"
+  },
+  "TNA": {
+   "name": "Jinan Yaoqiang International Airport"
+  },
+  "HKG": {
+   "name": "Hong Kong International Airport",
+   "aliases": [
+    "Chek Lap Kok"
+   ]
+  },
+  "CHS": {
+   "name": "Charleston International Airport"
+  },
+  "FRA": {
+   "name": "Frankfurt Airport",
+   "city": "Frankfurt"
+  },
+  "MUC": {
+   "name": "Munich Airport"
+  },
+  "DUS": {
+   "name": "Düsseldorf Airport",
+   "city": "Düsseldorf"
+  },
+  "GVA": {
+   "name": "Geneva Airport"
+  },
+  "BRS": {
+   "name": "Bristol Airport"
+  },
+  "BLR": {
+   "name": "Kempegowda International Airport",
+   "city": "Bengaluru",
+   "aliases": [
+    "Bengaluru International Airport",
+    "Bangalore Airport"
+   ]
+  },
+  "IST": {
+   "city": "Istanbul"
+  },
+  "SAL": {
+   "name": "El Salvador International Airport",
+   "city": "San Salvador",
+   "aliases": [
+    "Monsenor Oscar Arnulfo Romero"
+   ]
+  },
+  "MDE": {
+   "city": "Medellín",
+   "aliases": [
+    "Medellin Airport"
+   ]
+  },
+  "MEX": {
+   "name": "Mexico City International Airport",
+   "aliases": [
+    "Benito Juarez International Airport"
+   ]
+  },
+  "GDL": {
+   "name": "Guadalajara International Airport",
+   "aliases": [
+    "Miguel Hidalgo y Costilla"
+   ]
+  },
+  "MTY": {
+   "name": "Monterrey International Airport",
+   "aliases": [
+    "Mariano Escobedo"
+   ]
+  },
+  "TIJ": {
+   "name": "Tijuana International Airport",
+   "aliases": [
+    "Abelardo L. Rodriguez"
+   ]
+  },
+  "YYZ": {
+   "name": "Toronto Pearson International Airport",
+   "aliases": [
+    "Pearson"
+   ]
+  },
+  "YUL": {
+   "name": "Montréal–Trudeau International Airport",
+   "aliases": [
+    "Montreal Trudeau",
+    "Pierre Elliott Trudeau"
+   ]
+  },
+  "BOS": {
+   "name": "Boston Logan International Airport",
+   "aliases": [
+    "Logan"
+   ]
+  },
+  "DTW": {
+   "aliases": [
+    "Detroit Metro"
+   ]
+  },
+  "GRU": {
+   "name": "São Paulo/Guarulhos International Airport",
+   "city": "São Paulo",
+   "aliases": [
+    "Guarulhos"
+   ]
+  },
+  "SCL": {
+   "name": "Santiago International Airport",
+   "aliases": [
+    "Arturo Merino Benitez"
+   ]
+  },
+  "BOM": {
+   "name": "Chhatrapati Shivaji Maharaj International Airport",
+   "aliases": [
+    "Mumbai International Airport",
+    "Mumbai Airport"
+   ]
+  },
+  "DEL": {
+   "aliases": [
+    "Delhi Airport",
+    "Delhi International Airport"
+   ]
+  },
+  "CCU": {
+   "aliases": [
+    "Kolkata Airport"
+   ]
+  },
+  "FCO": {
+   "name": "Rome Fiumicino Airport",
+   "aliases": [
+    "Fiumicino",
+    "Leonardo da Vinci"
+   ]
+  },
+  "BGY": {
+   "name": "Milan Bergamo Airport",
+   "aliases": [
+    "Orio al Serio"
+   ]
+  },
+  "LIN": {
+   "name": "Milan Linate Airport"
+  },
+  "OTP": {
+   "name": "Bucharest Henri Coandă International Airport"
+  },
+  "SJU": {
+   "aliases": [
+    "San Juan Airport"
+   ]
+  },
+  "LIM": {
+   "aliases": [
+    "Lima Airport"
+   ]
+  },
+  "BOG": {
+   "aliases": [
+    "Bogota Airport"
+   ]
+  },
+  "SEA": {
+   "name": "Seattle–Tacoma International Airport",
+   "aliases": [
+    "SeaTac",
+    "Sea-Tac"
+   ]
+  },
+  "MSP": {
+   "name": "Minneapolis–Saint Paul International Airport",
+   "aliases": [
+    "MSP Airport"
+   ]
+  },
+  "IAH": {
+   "aliases": [
+    "Houston Bush"
+   ]
+  },
+  "HOU": {
+   "aliases": [
+    "Hobby"
+   ]
+  },
+  "SIN": {
+   "name": "Singapore Changi Airport",
+   "aliases": [
+    "Changi"
+   ]
+  },
+  "TPE": {
+   "aliases": [
+    "Taoyuan"
+   ]
+  },
+  "RUH": {
+   "name": "King Khalid International Airport"
+  },
+  "ICN": {
+   "aliases": [
+    "Incheon"
+   ]
+  },
+  "DMM": {
+   "aliases": [
+    "Dammam Airport"
+   ]
+  },
+  "JED": {
+   "aliases": [
+    "Jeddah Airport"
+   ]
+  },
+  "AZA": {
+   "name": "Phoenix–Mesa Gateway Airport",
+   "city": "Mesa",
+   "aliases": [
+    "Mesa Gateway"
+   ]
+  },
+  "GMP": {
+   "name": "Gimpo International Airport",
+   "aliases": [
+    "Gimpo"
+   ]
+  },
+  "ITM": {
+   "aliases": [
+    "Itami"
+   ]
+  },
+  "HND": {
+   "name": "Tokyo Haneda Airport",
+   "aliases": [
+    "Haneda"
+   ]
+  },
+  "NRT": {
+   "aliases": [
+    "Narita"
+   ]
+  },
+  "GUM": {
+   "aliases": [
+    "Guam International Airport"
+   ]
+  },
+  "AMS": {
+   "aliases": [
+    "Schiphol"
+   ]
+  },
+  "ATL": {
+   "name": "Hartsfield–Jackson Atlanta International Airport",
+   "aliases": [
+    "Hartsfield Jackson"
+   ]
+  },
+  "LGA": {
+   "name": "LaGuardia Airport",
+   "aliases": [
+    "LaGuardia",
+    "La Guardia"
+   ]
+  },
+  "BWI": {
+   "name": "Baltimore/Washington International Airport",
+   "aliases": [
+    "BWI Thurgood Marshall"
+   ]
+  },
+  "DCA": {
+   "aliases": [
+    "Reagan National",
+    "Washington National"
+   ]
+  },
+  "IAD": {
+   "aliases": [
+    "Dulles"
+   ]
+  },
+  "MAD": {
+   "name": "Adolfo Suárez Madrid–Barajas Airport",
+   "aliases": [
+    "Madrid Barajas",
+    "Barajas"
+   ]
+  },
+  "CDG": {
+   "name": "Paris Charles de Gaulle Airport",
+   "aliases": [
+    "Charles de Gaulle"
+   ]
+  },
+  "ORY": {
+   "aliases": [
+    "Orly"
+   ]
+  },
+  "XIY": {
+   "city": "Xi'an"
+  },
+  "BUD": {
+   "aliases": [
+    "Budapest Airport"
+   ]
+  },
+  "WAW": {
+   "aliases": [
+    "Chopin"
+   ]
+  },
+  "KTW": {
+   "aliases": [
+    "Katowice Airport"
+   ]
+  },
+  "PEK": {
+   "aliases": [
+    "Beijing Capital"
+   ]
+  },
+  "PKX": {
+   "aliases": [
+    "Daxing"
+   ]
+  }
+ }
+}

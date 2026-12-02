@@ -7,6 +7,7 @@ import * as data from './data.ts'
 import { FLEET_DIR, fleetImages } from './images.ts'
 import { fetchMissingLogos, logoList, reportOwnLogos } from './logos.ts'
 import { airportPhoto, fetchMissingAirportPhotos } from './airportPhotos.ts'
+import { airportLogoList, fetchMissingAirportLogos, reportOwnAirportLogos } from './airportLogos.ts'
 import { mediaFile, type MediaKind } from './media.ts'
 
 const PORT = Number(process.env.PORT ?? 8788)
@@ -30,6 +31,7 @@ const ROUTES: [RegExp, (m: RegExpMatchArray, url: URL) => unknown][] = [
   [/^\/api\/health$/, () => data.health()],
   [/^\/api\/images$/, () => fleetImages()],
   [/^\/api\/logos$/, () => logoList()],
+  [/^\/api\/airport-logos$/, () => airportLogoList()],
   [/^\/api\/stats$/, () => data.stats()],
   [/^\/api\/airlines$/, () => data.airlines()],
   [/^\/api\/airlines\/([A-Za-z0-9]{2,3})$/, (m) => data.airline(m[1])],
@@ -84,7 +86,7 @@ createServer((req, res) => {
   if (!url.pathname.startsWith('/api/')) return serveStatic(req, res, url.pathname)
   if (req.method !== 'GET') return send(req, res, 405, { error: 'GET only' })
   // Airline logo files, served from this computer (downloaded, or yours in logos/)
-  const media = url.pathname.match(/^\/api\/media\/(airline-logos|airline-icons|airport-photos)\/([A-Z0-9]{3,4})$/i)
+  const media = url.pathname.match(/^\/api\/media\/(airline-logos|airline-icons|airport-photos|airport-logos)\/([A-Z0-9]{3,4})$/i)
   if (media) {
     const file = mediaFile(media[1] as MediaKind, media[2].toUpperCase())
     if (!file) return send(req, res, 404, { error: 'no logo' })
@@ -109,6 +111,7 @@ createServer((req, res) => {
 }).listen(PORT, () => {
   console.log(`[api] Goose Tracker API on http://localhost:${PORT}`)
   reportOwnLogos()
+  reportOwnAirportLogos()
   // Download any missing airline logos in the background (Wikimedia asks for few requests).
-  setTimeout(() => void fetchMissingLogos().then(() => fetchMissingAirportPhotos()), 5_000)
+  setTimeout(() => void fetchMissingLogos().then(() => fetchMissingAirportLogos()).then(() => fetchMissingAirportPhotos()), 5_000)
 })

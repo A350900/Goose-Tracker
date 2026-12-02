@@ -16,3 +16,7 @@ data/generated/
 logos/*
 !logos/README.md
 custom-media/
+
+# Your own airport logos (only the README is in git)
+airport-logos/*
+!airport-logos/README.md

@@ -1,5 +1,6 @@
 import type { AirportDetail } from '../../shared/types.ts'
 import { AirlineLogo } from '../components/AirlineLogo.tsx'
+import { AirportLogo } from '../components/AirportLogo.tsx'
 import { ErrorState, Loading, SampleBadge } from '../components/States.tsx'
 import { fmt, useApi } from '../lib/api.ts'
 import { countryName, timeIn, useMinuteClock, utcOffset } from '../lib/clock.ts'
@@ -24,6 +25,7 @@ export function Airport({ code }: { code: string }) {
       <div className={`airport-hero${photo ? ' has-image' : ''}`} style={photo ? { backgroundImage: `url(${photo.url})` } : undefined}>
         <div className="container">
           <Link href="/airports" className="crumb">← Airports</Link>
+          <div className="airport-hero-logo"><AirportLogo iata={a.iata} name={a.name} /></div>
           <div className="airport-hero-row">
             <div>
               <p className="eyebrow">{a.city}, {countryName(a.country)}</p>

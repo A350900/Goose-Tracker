@@ -5,6 +5,7 @@
 | `airlines.json` | Airlines and their fleet **counts by type** | **Sample data**: rounded approximations to build the UI with. Not verified. |
 | `types.json` | Aircraft type catalogue (seats, range, first flight) | Typical published figures, rounded |
 | `airports-world.json` | Airports with an IATA code: `ICAO → [IATA, name, city, country, lat, lon, time zone]` | From Yún Traffic; trimmed from [mwgg/Airports](https://github.com/mwgg/Airports) (MIT License, © 2014 mwgg) |
+| `airport-overrides.json` | Corrected names/cities for airports whose entry is outdated, and other names airports go by (for matching logo files) | Hand-written |
 | `airport-ranks.json` | World's 100 busiest airports by passengers, IATA → rank | Approximate 2024 ranking (ACI World preliminary figures for the top 20), from Yún Traffic |
 | `generated/aircraft.json` | Individual aircraft (registration, serial, type, built date, operator) | Made by `goose data` from the OpenSky Network aircraft database. Not committed. |
 

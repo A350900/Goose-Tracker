@@ -1,3 +1,5 @@
+import { useEffect, useState } from 'react'
+
 // Many logo files have empty space around the actual logo (transparent or a
 // plain background), which makes the logo look tiny once it's scaled to fit.
 // trimLogo() draws the image on a canvas, finds where the logo really is, and
@@ -92,3 +94,18 @@ export function trimLogo(src: string): Promise<string> {
   }
   return p
 }
+
+/** The logo with its empty margins cropped off; null until that's ready. */
+export function useTrimmed(src: string | undefined): string | null {
+  const [out, setOut] = useState<{ src: string; trimmed: string } | null>(null)
+  useEffect(() => {
+    if (!src) return
+    let live = true
+    void trimLogo(src).then((trimmed) => live && setOut({ src, trimmed }))
+    return () => {
+      live = false
+    }
+  }, [src])
+  return src && out?.src === src ? out.trimmed : null
+}
+

@@ -93,6 +93,8 @@ export interface Airport {
   lon: number
   /** IANA time zone, e.g. "America/New_York" */
   tz: string
+  /** Other names (old official names, common short names) */
+  aliases?: string[]
   /** Rank among the world's busiest airports by passengers (approx. 2024), if in the top 100 */
   rank?: number
   /** Region of the airlines based there */

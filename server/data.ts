@@ -207,9 +207,12 @@ function worldAirports() {
   if (world) return world
   const raw: Record<string, [string, string, string, string, number, number, string]> = JSON.parse(readFileSync(join(DATA, 'airports-world.json'), 'utf8'))
   const ranks: Record<string, number> = JSON.parse(readFileSync(join(DATA, 'airport-ranks.json'), 'utf8')).ranks
+  const fixes: Record<string, { name?: string; city?: string; aliases?: string[] }> = JSON.parse(readFileSync(join(DATA, 'airport-overrides.json'), 'utf8')).airports
   world = new Map()
   for (const [icao, [iata, name, city, country, lat, lon, tz]] of Object.entries(raw)) {
-    if (iata && !world.has(iata)) world.set(iata, { iata, icao, name, city, country, lat, lon, tz, rank: ranks[iata] })
+    if (!iata || world.has(iata)) continue
+    const f = fixes[iata] ?? {}
+    world.set(iata, { iata, icao, name: f.name ?? name, city: f.city ?? city, country, lat, lon, tz, rank: ranks[iata], aliases: [...(f.name && f.name !== name ? [name] : []), ...(f.aliases ?? [])] })
   }
   return world
 }

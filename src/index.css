@@ -182,7 +182,20 @@ code { font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 0.9em;
 .airport-card:hover { transform: translateY(-2px); }
 .airport-card strong { font-size: 15px; line-height: 1.25; }
 .airport-card .muted { font-size: 13px; }
-.airport-card-top { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 4px; }
+.airport-card-top { display: flex; align-items: center; gap: 10px; margin-bottom: 4px; }
+.airport-card-top .airport-time { margin-left: auto; }
+.airport-card-top .rank-badge { margin-left: 0; }
+/* every card's lines line up: name always takes two lines, city one */
+.airport-card-name { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 2.5em; }
+.airport-card-city { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.airport-card-logo { height: 48px; display: flex; align-items: center; justify-content: center; margin-bottom: 12px; }
+.airport-logo { max-height: 48px; max-width: 100%; object-fit: contain; display: block; opacity: 0; transition: opacity 0.2s; }
+.airport-logo.is-ready { opacity: 1; }
+.airport-logo-none { opacity: 1; color: #2a184026; }
+.airport-logo-none svg { width: 30px; height: 30px; }
+.airport-hero-logo { display: flex; width: fit-content; align-items: center; height: 72px; padding: 10px 16px; margin-bottom: 16px; border-radius: 14px; background: var(--paper); }
+.airport-hero-logo .airport-logo { max-height: 52px; max-width: 280px; }
+.airport-hero-logo:has(.airport-logo-none) { display: none; }
 .airport-code { font-size: 30px; font-weight: 700; letter-spacing: 0.02em; color: var(--plum); }
 .airport-time { font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 14px; color: var(--muted); }
 .airport-card-airlines { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line); }
