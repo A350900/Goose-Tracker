@@ -23,11 +23,14 @@ export function Airline({ code }: { code: string }) {
     <main className="light page">
       <div className="airline-hero" style={{ ['--brand' as string]: a.color }}>
         <div className="container airline-hero-inner">
-          {a.alliance && <AllianceLogo name={a.alliance} className="hero-corner" quiet />}
           <Link href="/airlines" className="crumb">← Airlines</Link>
+          {/* the airline's logo on the left and its alliance's logo on the right, centred on one line */}
+          <div className="airline-hero-logos">
+            <AirlineLogo code={a.icao} name={a.name} color={a.color} variant="full" badge={a.iata} className="airline-hero-logo" />
+            {a.alliance && <AllianceLogo name={a.alliance} className="hero-corner" quiet />}
+          </div>
           <div className="airline-hero-row">
             <div>
-              <AirlineLogo code={a.icao} name={a.name} color={a.color} variant="full" badge={a.iata} className="airline-hero-logo" />
               <span className="codes"><b>{a.iata}</b> {a.icao}</span>
               <h1>{a.name}</h1>
               <p className="muted airline-where"><Flag code={a.countryCode} />{a.country}<span className="sep">|</span>{a.region}{a.alliance ? <><span className="sep">|</span>{a.alliance}</> : null}</p>
