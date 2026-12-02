@@ -1,11 +1,12 @@
 import { useState, type ReactNode } from 'react'
 import { Link, useLocation } from '../lib/router.tsx'
-import { Menu, PlaneIcon, TagIcon, TailIcon } from './Icons.tsx'
+import { Menu, PlaneIcon, TagIcon, TailIcon, TowerIcon } from './Icons.tsx'
 import { WorldClocks } from './WorldClocks.tsx'
 
 const LINKS: { href: string; label: string; icon: ReactNode }[] = [
   { href: '/airlines', label: 'Airlines', icon: <TailIcon /> },
   { href: '/types', label: 'Aircraft types', icon: <PlaneIcon /> },
+  { href: '/airports', label: 'Airports', icon: <TowerIcon /> },
   { href: '/search', label: 'Registrations', icon: <TagIcon /> },
 ]
 

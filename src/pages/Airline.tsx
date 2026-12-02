@@ -30,7 +30,7 @@ export function Airline({ code }: { code: string }) {
               <p className="muted airline-where">{a.country}<span className="sep">|</span>{a.region}{a.alliance ? <><span className="sep">|</span>{a.alliance}</> : null}</p>
               <div className="hub-list">
                 <span className="hub-list-label">Hubs</span>
-                {a.hubs.map((h, i) => <b key={h} className={i === 0 ? 'is-main' : ''}>{h}</b>)}
+                {a.hubs.map((h, i) => <Link key={h} href={`/airports/${h}`} className={i === 0 ? 'is-main' : ''}>{h}</Link>)}
               </div>
             </div>
             <dl className="mini-stats">

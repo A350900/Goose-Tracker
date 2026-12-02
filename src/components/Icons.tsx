@@ -18,3 +18,12 @@ export const TailIcon = () => (
 )
 /** Registrations: a tag */
 export const TagIcon = () => <svg {...P}><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z" /><circle cx="7.5" cy="7.5" r="1.5" /></svg>
+/** Airports: a control tower */
+export const TowerIcon = () => (
+  <svg {...P}>
+    <path d="M8 4h8l-1.5 5h-5z" />
+    <path d="M7 9h10" />
+    <path d="M10 9v11M14 9v11" />
+    <path d="M6 20h12" />
+  </svg>
+)

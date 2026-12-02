@@ -9,7 +9,7 @@ export function Search() {
   const { query } = useLocation()
   const q = query.get('q') ?? ''
   const { data, error, loading } = useApi<SearchResult>(q ? `/api/search?q=${encodeURIComponent(q)}` : null)
-  const empty = data && !data.airlines.length && !data.types.length && !data.aircraft.length
+  const empty = data && !data.airlines.length && !data.types.length && !data.airports.length && !data.aircraft.length
   return (
     <main className="light page">
       <div className="container">
@@ -41,6 +41,16 @@ export function Search() {
                 <ul className="result-list">
                   {data.types.map((t) => (
                     <li key={t.id}><Link href={`/types/${t.id}`}>{t.name}</Link><span className="muted">{t.icao} · {fmt(t.total)} aircraft</span></li>
+                  ))}
+                </ul>
+              </section>
+            )}
+            {data.airports.length > 0 && (
+              <section className="card">
+                <h2>Airports</h2>
+                <ul className="result-list">
+                  {data.airports.map((x) => (
+                    <li key={x.iata}><Link href={`/airports/${x.iata}`}><span className="mono result-code">{x.iata}</span>{x.name}</Link><span className="muted">{x.city} · hub for {x.airlines} airline{x.airlines > 1 ? 's' : ''}</span></li>
                   ))}
                 </ul>
               </section>

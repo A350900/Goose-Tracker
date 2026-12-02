@@ -31,10 +31,11 @@ const LOGOS = join(import.meta.dirname, '..', 'logos')
 const EXTS = ['png', 'svg', 'jpg', 'jpeg', 'webp', 'gif']
 const DAY = 86_400_000
 
-export type MediaKind = 'airline-logos' | 'airline-icons'
+export type MediaKind = 'airline-logos' | 'airline-icons' | 'airport-photos'
 const SPEC: Record<MediaKind, { codeProp: string; imageProps: string[]; width: number }> = {
   'airline-logos': { codeProp: 'P230', imageProps: ['P154'], width: 320 },
   'airline-icons': { codeProp: 'P230', imageProps: ['P8972'], width: 160 },
+  'airport-photos': { codeProp: 'P239', imageProps: ['P18'], width: 1280 },
 }
 
 export interface MediaEntry {
@@ -55,7 +56,7 @@ export interface MediaEntry {
 }
 
 /** Bump to look everything up again (3: full logos and icons kept separately). */
-const VERSION: Record<MediaKind, number> = { 'airline-logos': 3, 'airline-icons': 1 }
+const VERSION: Record<MediaKind, number> = { 'airline-logos': 3, 'airline-icons': 1, 'airport-photos': 1 }
 
 class RateLimited extends Error {}
 let pausedUntil = 0
@@ -143,10 +144,11 @@ async function findImages(kind: MediaKind, codes: string[], names: Record<string
           const code = String(c?.mainsnak?.datavalue?.value ?? '').toUpperCase()
           if (!(code in out)) continue
           // Codes get reused (defunct airlines): take the item whose name matches ours best.
-          const score = nameMatch(names[code] ?? '', label)
+          // Airlines: codes get reused by defunct airlines, so check the name. Airport ICAO codes are unique.
+          const score = kind === 'airport-photos' ? 1 : nameMatch(names[code] ?? '', label)
           const cur = out[code]
           if (!file) {
-            if ('reason' in cur && score > 0) out[code] = { reason: `no free ${kind === 'airline-logos' ? 'logo' : 'icon'} on Wikimedia Commons (Wikidata: ${label})` }
+            if ('reason' in cur && score > 0) out[code] = { reason: `no free ${kind === 'airline-logos' ? 'logo' : kind === 'airline-icons' ? 'icon' : 'photo'} on Wikimedia Commons (Wikidata: ${label})` }
             continue
           }
           if (score === 0) {

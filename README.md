@@ -49,13 +49,15 @@ npm start          # serves the built site and the API on :8788 (PORT to change)
 | `/airlines` | All airlines, filter by region, sort |
 | `/airlines/DAL` | One airline: fleet composition, fleet by type, registrations |
 | `/types`, `/types/a350-900` | Aircraft types, specs and operators |
+| `/airports`, `/airports/LAX` | Every airline hub: local time, world rank, which airlines are based there |
 | `/search?q=…` | Airlines, types and registrations |
 | `/aircraft/N801NW` | One airframe (after `goose data`) |
 
 ## API
 
 `/api/stats`, `/api/airlines`, `/api/airlines/:icao`, `/api/types`, `/api/types/:id`,
-`/api/aircraft/:reg`, `/api/search?q=`, `/api/health`. Shapes are in `shared/types.ts`.
+`/api/aircraft/:reg`, `/api/airports`, `/api/airports/:iata`, `/api/airport-photo/:icao`,
+`/api/logos`, `/api/images`, `/api/search?q=`, `/api/health`. Shapes are in `shared/types.ts`.
 
 ## Project layout
 
@@ -76,6 +78,9 @@ Replace a file to change a photo. Details: `public/fleet/README.md`.
 ICAO code) in the background and kept in `.cache/media/` on your computer, same as Yún Traffic.
 Missing one? Put it in `logos/` named by the airline's ICAO code (`logos/VOI.png`) or by its
 Wikipedia file name. See `logos/README.md`. Neither folder is uploaded to GitHub.
+
+**Airport photos:** downloaded from Wikimedia Commons the same way (an airport's main image on
+Wikidata). Your own photo wins: `custom-media/airport-photos/<ICAO>.jpg`, e.g. `KLAX.jpg`.
 
 **Slideshow:** `src/config/slides.ts` lists the slides by ICAO code (`A35K`, `B3XM`, `A21N`);
 each uses that code's photo from `public/fleet/`.

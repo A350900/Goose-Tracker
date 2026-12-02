@@ -77,5 +77,35 @@ export interface Stats {
 export interface SearchResult {
   airlines: AirlineSummary[]
   types: TypeSummary[]
+  airports: Airport[]
   aircraft: Aircraft[]
+}
+
+/** An airport that is a hub for at least one airline on the site. */
+export interface Airport {
+  iata: string
+  icao: string
+  name: string
+  city: string
+  /** ISO country code, e.g. "US" */
+  country: string
+  lat: number
+  lon: number
+  /** IANA time zone, e.g. "America/New_York" */
+  tz: string
+  /** Rank among the world's busiest airports by passengers (approx. 2024), if in the top 100 */
+  rank?: number
+  /** Region of the airlines based there */
+  region: Region
+  /** How many airlines on the site use it as a hub */
+  airlines: number
+  /** Those airlines' ICAO codes, airlines whose main hub it is first */
+  airlineCodes: string[]
+}
+
+export interface AirportDetail extends Airport {
+  /** Airlines with a hub here; position 1 = the airline's largest hub */
+  hubFor: { airline: AirlineSummary; position: number; hubs: number }[]
+  /** Aircraft in the fleets of airlines whose main hub this is */
+  mainHubAircraft: number
 }

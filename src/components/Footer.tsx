@@ -10,6 +10,7 @@ export function Footer() {
         <nav className="footer-links">
           <Link href="/airlines">Airlines</Link>
           <Link href="/types">Aircraft types</Link>
+          <Link href="/airports">Airports</Link>
           <Link href="/search">Registrations</Link>
         </nav>
         <p className="footer-note">
