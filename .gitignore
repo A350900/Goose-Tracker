@@ -1,0 +1,13 @@
+node_modules
+dist
+logs
+.env
+.cache
+*.local
+*.log
+.DS_Store
+.idea
+.vscode/*
+!.vscode/extensions.json
+# Downloaded by `goose data` / `npm run data:import` (large; rebuilt on each computer)
+data/generated/

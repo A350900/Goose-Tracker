@@ -1,0 +1,133 @@
+import type { AirlineSummary, Stats, TypeSummary } from '../../shared/types.ts'
+import { HeroSlideshow } from '../components/HeroSlideshow.tsx'
+import { Arrow } from '../components/Icons.tsx'
+import { SearchBox } from '../components/SearchBox.tsx'
+import { SampleBadge } from '../components/States.tsx'
+import { TopNav } from '../components/TopNav.tsx'
+import { fmt, useApi } from '../lib/api.ts'
+import { Link } from '../lib/router.tsx'
+
+const REGIONS = ['North America', 'Europe', 'Middle East', 'Asia-Pacific', 'Latin America']
+
+export function Home() {
+  const stats = useApi<Stats>('/api/stats')
+  const airlines = useApi<AirlineSummary[]>('/api/airlines')
+  const types = useApi<TypeSummary[]>('/api/types')
+
+  const top = airlines.data?.slice(0, 10) ?? []
+  const max = top[0]?.total ?? 1
+  const featured = (types.data ?? []).filter((t) => t.image)
+  const popular = [...(types.data ?? [])].sort((a, b) => b.total - a.total).slice(0, 8)
+
+  return (
+    <>
+      <div className="home-top">
+        <TopNav overlay />
+        <HeroSlideshow>
+          <h1 className="hero-title">
+            Every airliner,
+            <br />
+            <em>every fleet.</em>
+          </h1>
+          <p className="hero-sub">Track the fleets of the world's major airlines by airline, aircraft type or registration.</p>
+          <SearchBox placeholder="Search an airline, type or registration (e.g. Delta, A350, 9V-SMF)" />
+          <div className="hero-chips">
+            {['A350-900', '787-9', 'A321XLR', '777-300ER'].map((q) => (
+              <Link key={q} href={`/types/${q.toLowerCase()}`}>{q}</Link>
+            ))}
+          </div>
+        </HeroSlideshow>
+      </div>
+
+      <div className="container">
+        <dl className="stats">
+          <div><dt>Airlines</dt><dd>{stats.data ? fmt(stats.data.airlines) : '–'}</dd></div>
+          <div><dt>Aircraft in fleets</dt><dd>{stats.data ? fmt(stats.data.aircraft) : '–'}</dd></div>
+          <div><dt>Aircraft types</dt><dd>{stats.data ? fmt(stats.data.types) : '–'}</dd></div>
+          <div><dt>Countries</dt><dd>{stats.data ? fmt(stats.data.countries) : '–'}</dd></div>
+        </dl>
+      </div>
+
+      <main className="light">
+        <section className="container section">
+          <div className="section-head">
+            <div>
+              <p className="eyebrow">Largest fleets</p>
+              <h2>Who flies the most aircraft</h2>
+            </div>
+            <div className="section-head-side">
+              <SampleBadge />
+              <Link href="/airlines" className="more">All airlines <Arrow /></Link>
+            </div>
+          </div>
+          <ol className="ranking">
+            {top.map((a, i) => (
+              <li key={a.icao}>
+                <Link href={`/airlines/${a.icao}`}>
+                  <span className="ranking-pos">{i + 1}</span>
+                  <span className="ranking-name">
+                    <i className="dot" style={{ background: a.color }} />
+                    {a.name}
+                    <small>{a.country}</small>
+                  </span>
+                  <span className="ranking-bar"><span style={{ width: `${(a.total / max) * 100}%` }} /></span>
+                  <span className="ranking-val">{fmt(a.total)}</span>
+                </Link>
+              </li>
+            ))}
+          </ol>
+          <div className="chips">
+            <span className="chips-label">Browse by region</span>
+            {REGIONS.map((r) => (
+              <Link key={r} href={`/airlines?region=${encodeURIComponent(r)}`} className="chip">{r}</Link>
+            ))}
+          </div>
+        </section>
+
+        <section className="container section">
+          <div className="section-head">
+            <div>
+              <p className="eyebrow">Aircraft types</p>
+              <h2>Who flies what</h2>
+            </div>
+            <Link href="/types" className="more">All types <Arrow /></Link>
+          </div>
+          <div className="type-cards">
+            {featured.map((t) => (
+              <Link key={t.id} href={`/types/${t.id}`} className="type-card">
+                <img src={t.image} alt={t.name} loading="lazy" />
+                <div>
+                  <strong>{t.name}</strong>
+                  <span>{fmt(t.total)} aircraft · {t.operators} airlines</span>
+                </div>
+              </Link>
+            ))}
+          </div>
+          <h3 className="subhead">Most common in these fleets</h3>
+          <div className="type-tiles">
+            {popular.map((t) => (
+              <Link key={t.id} href={`/types/${t.id}`} className="type-tile">
+                <span className="type-tile-code">{t.icao}</span>
+                <strong>{t.name}</strong>
+                <span>{fmt(t.total)} aircraft</span>
+              </Link>
+            ))}
+          </div>
+        </section>
+
+        <section className="container section">
+          <div className="cta">
+            <div>
+              <h2>Look up any registration</h2>
+              <p>
+                Run <code>goose data</code> once to download individual aircraft (registration, serial number, build date) for every airline
+                here{stats.data?.registrations ? <>. <b>{fmt(stats.data.registrations)}</b> loaded so far.</> : '.'}
+              </p>
+            </div>
+            <SearchBox size="small" placeholder="e.g. N801NW or 9V-SMF" />
+          </div>
+        </section>
+      </main>
+    </>
+  )
+}

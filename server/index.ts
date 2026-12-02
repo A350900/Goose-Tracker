@@ -1,0 +1,82 @@
+import './env.ts'
+import { createServer, type IncomingMessage, type ServerResponse } from 'node:http'
+import { createReadStream, existsSync, readFileSync, statSync } from 'node:fs'
+import { extname, join, normalize } from 'node:path'
+import { gzipSync } from 'node:zlib'
+import * as data from './data.ts'
+
+const PORT = Number(process.env.PORT ?? 8788)
+const DIST = join(import.meta.dirname, '..', 'dist')
+
+function send(req: IncomingMessage, res: ServerResponse, status: number, body: unknown) {
+  const json = Buffer.from(JSON.stringify(body))
+  const headers: Record<string, string> = { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' }
+  if (json.length > 2048 && /\bgzip\b/.test(req.headers['accept-encoding'] ?? '')) {
+    headers['Content-Encoding'] = 'gzip'
+    res.writeHead(status, headers).end(gzipSync(json, { level: 4 }))
+  } else {
+    res.writeHead(status, headers).end(json)
+  }
+}
+
+const notFound = (req: IncomingMessage, res: ServerResponse) => send(req, res, 404, { error: 'not found' })
+
+/** GET routes: [pattern, handler(match, url)] */
+const ROUTES: [RegExp, (m: RegExpMatchArray, url: URL) => unknown][] = [
+  [/^\/api\/health$/, () => data.health()],
+  [/^\/api\/stats$/, () => data.stats()],
+  [/^\/api\/airlines$/, () => data.airlines()],
+  [/^\/api\/airlines\/([A-Za-z0-9]{2,3})$/, (m) => data.airline(m[1])],
+  [/^\/api\/types$/, () => data.types()],
+  [/^\/api\/types\/([a-z0-9-]+)$/i, (m) => data.type(m[1])],
+  [/^\/api\/aircraft\/([A-Za-z0-9-]+)$/, (m) => data.aircraftByReg(m[1])],
+  [/^\/api\/search$/, (_m, url) => data.search(url.searchParams.get('q') ?? '')],
+]
+
+const MIME: Record<string, string> = {
+  '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.png': 'image/png',
+  '.webp': 'image/webp', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.json': 'application/json',
+  '.ico': 'image/x-icon', '.webmanifest': 'application/manifest+json', '.woff2': 'font/woff2',
+}
+const COMPRESSIBLE = new Set(['.html', '.js', '.css', '.json', '.svg', '.webmanifest'])
+const gzipCache = new Map<string, Buffer>()
+
+/** Serves the built frontend (`npm run build`) in production. */
+function serveStatic(req: IncomingMessage, res: ServerResponse, pathname: string) {
+  let file = normalize(join(DIST, decodeURIComponent(pathname)))
+  if (!file.startsWith(DIST)) return res.writeHead(403).end()
+  if (!existsSync(file) || statSync(file).isDirectory()) file = join(DIST, 'index.html')
+  if (!existsSync(file)) return res.writeHead(404).end('Run `npm run build` first, or use `npm run dev`.')
+  const ext = extname(file)
+  const headers: Record<string, string> = {
+    'Content-Type': MIME[ext] ?? 'application/octet-stream',
+    'Cache-Control': file.startsWith(join(DIST, 'assets')) ? 'public, max-age=31536000, immutable' : 'no-cache',
+    Vary: 'Accept-Encoding',
+  }
+  if (COMPRESSIBLE.has(ext) && /\bgzip\b/.test(req.headers['accept-encoding'] ?? '')) {
+    const key = `${file}|${statSync(file).mtimeMs}`
+    let gz = gzipCache.get(key)
+    if (!gz) gzipCache.set(key, (gz = gzipSync(readFileSync(file), { level: 6 })))
+    return res.writeHead(200, { ...headers, 'Content-Encoding': 'gzip' }).end(gz)
+  }
+  res.writeHead(200, headers)
+  createReadStream(file).pipe(res)
+}
+
+createServer((req, res) => {
+  const url = new URL(req.url ?? '/', 'http://localhost')
+  if (!url.pathname.startsWith('/api/')) return serveStatic(req, res, url.pathname)
+  if (req.method !== 'GET') return send(req, res, 405, { error: 'GET only' })
+  for (const [re, handler] of ROUTES) {
+    const m = url.pathname.match(re)
+    if (!m) continue
+    try {
+      const body = handler(m, url)
+      return body == null ? notFound(req, res) : send(req, res, 200, body)
+    } catch (err) {
+      console.error(err)
+      return send(req, res, 500, { error: (err as Error).message })
+    }
+  }
+  notFound(req, res)
+}).listen(PORT, () => console.log(`[api] Goose Tracker API on http://localhost:${PORT}`))

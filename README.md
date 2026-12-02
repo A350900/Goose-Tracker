@@ -1,0 +1,78 @@
+# Goose Tracker
+
+Fleet tracking for the world's major airlines: browse by airline, aircraft type or registration.
+React + Vite frontend, a small Node API server, data in plain JSON files.
+
+## Run it on your computer
+
+Needs [Node.js](https://nodejs.org) 22 or newer and git.
+
+**The `goose` command (recommended).** One time per computer, after cloning,
+double-click `setup-windows.bat` (Windows) or `setup-mac.command` (Mac). Then, in any
+new Command Prompt / Terminal window:
+
+```bash
+goose start     # starts in the background, then open http://localhost:5174
+goose stop      # stops it
+goose status
+goose update    # pull the latest changes from GitHub right now
+goose data      # download real aircraft registrations (OpenSky aircraft database)
+```
+
+While running it also pulls new commits from GitHub every 30 seconds; the page updates itself.
+If you move the folder, run setup again. `node scripts/goose.mjs remove` uninstalls the
+command. Logs: `logs/autorun.log`.
+
+Goose Tracker uses ports **5174** (site) and **8788** (API), so it can run at the same
+time as Yún Traffic (5173 / 8787).
+
+**By hand:**
+
+```bash
+npm install
+npm run dev        # API on :8788 + Vite on :5174 (open http://localhost:5174)
+```
+
+Production:
+
+```bash
+npm run build
+npm start          # serves the built site and the API on :8788 (PORT to change)
+```
+
+## Pages
+
+| URL | What |
+|---|---|
+| `/` | Slideshow, search, largest fleets, aircraft types |
+| `/airlines` | All airlines, filter by region, sort |
+| `/airlines/DAL` | One airline: fleet composition, fleet by type, registrations |
+| `/types`, `/types/a350-900` | Aircraft types, specs and operators |
+| `/search?q=…` | Airlines, types and registrations |
+| `/aircraft/N801NW` | One airframe (after `goose data`) |
+
+## API
+
+`/api/stats`, `/api/airlines`, `/api/airlines/:icao`, `/api/types`, `/api/types/:id`,
+`/api/aircraft/:reg`, `/api/search?q=`, `/api/health`. Shapes are in `shared/types.ts`.
+
+## Project layout
+
+```
+data/            airlines.json, types.json (see data/README.md); generated/ from `goose data`
+server/          API server (index.ts) and data loading (data.ts); reloads data files when they change
+shared/          types used by both server and site
+src/             the site: pages/, components/, config/slides.ts (homepage slideshow)
+public/brand/    logos and app icon      public/fleet/  slideshow photos
+scripts/         goose.mjs (the `goose` command), import-opensky.mjs
+```
+
+**Slideshow:** drop an image in `public/fleet/` and add a line to `src/config/slides.ts`.
+
+## Data
+
+Fleet counts in `data/airlines.json` are **sample data**: rounded approximations to build the
+UI with, marked "Sample data" on the site. Individual aircraft come from the
+[OpenSky Network](https://opensky-network.org) aircraft database via `goose data`. See `data/README.md`.
+
+Aircraft photos © their manufacturers (Airbus, Boeing); replace them before publishing the site.
