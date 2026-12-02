@@ -72,7 +72,7 @@ export function Home() {
                 <Link href={`/airlines/${a.icao}`}>
                   <span className="ranking-pos">{i + 1}</span>
                   <span className="ranking-name">
-                    <AirlineLogo code={a.icao} name={a.name} color={a.color} />
+                    <AirlineLogo code={a.icao} name={a.name} color={a.color} variant="inline" />
                     {a.name}
                     <small>{a.country}</small>
                   </span>

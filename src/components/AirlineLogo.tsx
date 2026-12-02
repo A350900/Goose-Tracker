@@ -23,14 +23,24 @@ function useLogo(code: string): LogoInfo | undefined {
 }
 
 /**
+ * `inline`: the full logo, small, in a fixed-width slot before a name in lists
+ * (so names line up); a dot in the airline's colour if there is no logo.
  * `mark`: small square badge for lists (the airline's emblem, else its logo
  * squeezed in, else a dot in its colour).
  * `full`: the whole logo for cards and headers (else a badge with `badge`,
  * usually the IATA code, in the airline's colour; nothing if no `badge`).
  */
-export function AirlineLogo({ code, name, color, variant = 'mark', badge, className = '' }: { code: string; name: string; color: string; variant?: 'mark' | 'full'; badge?: string; className?: string }) {
+export function AirlineLogo({ code, name, color, variant = 'mark', badge, className = '' }: { code: string; name: string; color: string; variant?: 'inline' | 'mark' | 'full'; badge?: string; className?: string }) {
   const info = useLogo(code)
   const [broken, setBroken] = useState(false)
+  if (variant === 'inline') {
+    const src = info?.logo ?? info?.icon
+    return (
+      <span className={`airline-inline ${className}`}>
+        {src && !broken ? <img src={src} alt="" onError={() => setBroken(true)} /> : <i className="dot" style={{ background: color }} />}
+      </span>
+    )
+  }
   if (variant === 'full') {
     const src = info?.logo ?? info?.icon
     if (!src || broken) return badge ? <span className={`airline-badge ${className}`} style={{ background: color }} title={`No logo yet for ${name}`}>{badge}</span> : null

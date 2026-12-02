@@ -30,7 +30,7 @@ export function Search() {
                 <h2>Airlines</h2>
                 <ul className="result-list">
                   {data.airlines.map((a) => (
-                    <li key={a.icao}><Link href={`/airlines/${a.icao}`}><AirlineLogo code={a.icao} name={a.name} color={a.color} />{a.name}</Link><span className="muted">{a.iata} / {a.icao} · {fmt(a.total)} aircraft</span></li>
+                    <li key={a.icao}><Link href={`/airlines/${a.icao}`}><AirlineLogo code={a.icao} name={a.name} color={a.color} variant="inline" />{a.name}</Link><span className="muted">{a.iata} / {a.icao} · {fmt(a.total)} aircraft</span></li>
                   ))}
                 </ul>
               </section>

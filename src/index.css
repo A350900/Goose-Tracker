@@ -39,6 +39,8 @@ code { font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 0.9em;
 .num { text-align: right; font-variant-numeric: tabular-nums; }
 .airline-mark { display: inline-grid; place-items: center; width: 24px; height: 24px; margin-right: 10px; flex: none; border-radius: 6px; background: #fff; box-shadow: 0 0 0 1px var(--line); overflow: hidden; }
 .airline-mark img { max-width: 20px; max-height: 20px; object-fit: contain; }
+.airline-inline { display: inline-flex; align-items: center; width: 104px; height: 28px; margin-right: 14px; flex: none; }
+.airline-inline img { max-width: 104px; max-height: 28px; object-fit: contain; object-position: left center; }
 .airline-logo { display: block; object-fit: contain; object-position: left center; }
 .airline-badge { display: inline-grid; place-items: center; height: 34px; min-width: 48px; padding: 0 10px; border-radius: 8px; color: #fff; font-weight: 700; font-size: 16px; letter-spacing: 0.04em; }
 .airline-hero-logo.airline-badge { height: 48px; min-width: 64px; font-size: 20px; }
@@ -147,7 +149,7 @@ code { font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 0.9em;
 .subhead { font-size: 17px; margin: 40px 0 14px; }
 
 .ranking { background: var(--paper); border-radius: var(--radius); box-shadow: var(--shadow); padding: 8px; }
-.ranking a { display: grid; grid-template-columns: 36px minmax(180px, 1.2fr) 2fr 70px; align-items: center; gap: 16px; padding: 12px 14px; border-radius: 12px; }
+.ranking a { display: grid; grid-template-columns: 36px minmax(280px, 1.4fr) 2fr 70px; align-items: center; gap: 16px; padding: 12px 14px; border-radius: 12px; }
 .ranking a:hover { background: var(--page); }
 .ranking-pos { font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; }
 .ranking-name { display: flex; align-items: center; font-weight: 600; min-width: 0; }
@@ -201,9 +203,9 @@ code { font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 0.9em;
 .airline-card:hover { transform: translateY(-2px); }
 .airline-card strong { font-size: 18px; margin-top: 6px; }
 .airline-card .muted { font-size: 14px; }
-.airline-card-logo { height: 34px; margin-bottom: 10px; display: flex; align-items: center; }
-.airline-card-logo .airline-logo { max-height: 34px; max-width: 170px; }
-.airline-hero-logo { max-height: 56px; max-width: 260px; margin-bottom: 14px; }
+.airline-card-logo { height: 44px; margin-bottom: 12px; display: flex; align-items: center; }
+.airline-card-logo .airline-logo { max-height: 44px; max-width: 100%; }
+.airline-hero-logo { max-height: 64px; max-width: 320px; margin-bottom: 14px; }
 .airline-card-top { display: flex; justify-content: space-between; align-items: center; min-height: 22px; }
 .codes { font-family: ui-monospace, monospace; font-size: 13px; color: var(--muted); }
 .codes b { color: var(--ink); }

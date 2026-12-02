@@ -38,7 +38,7 @@ export function Type({ id }: { id: string }) {
               <tbody>
                 {t.operatorList.map(({ airline: a, count }) => (
                   <tr key={a.icao}>
-                    <td><Link href={`/airlines/${a.icao}`} className="with-mark"><AirlineLogo code={a.icao} name={a.name} color={a.color} />{a.name}</Link></td>
+                    <td><Link href={`/airlines/${a.icao}`} className="with-mark"><AirlineLogo code={a.icao} name={a.name} color={a.color} variant="inline" />{a.name}</Link></td>
                     <td className="muted">{a.country}</td>
                     <td className="num">{fmt(count)}</td>
                     <td className="bar-col"><span className="bar"><span style={{ width: `${(count / max) * 100}%` }} /></span></td>
