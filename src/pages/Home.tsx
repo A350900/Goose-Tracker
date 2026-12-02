@@ -16,7 +16,7 @@ export function Home() {
 
   const top = airlines.data?.slice(0, 10) ?? []
   const max = top[0]?.total ?? 1
-  const featured = (types.data ?? []).filter((t) => t.image)
+  const featured = (types.data ?? []).filter((t) => t.image && t.total > 0)
   const popular = [...(types.data ?? [])].sort((a, b) => b.total - a.total).slice(0, 8)
 
   return (
