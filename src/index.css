@@ -198,14 +198,19 @@ main > .section:first-child { padding-top: 36px; }
 .ranking-airports { --row: 52px; }
 .ranking > li:not(.ranking-head) > a { height: var(--row); }
 .ranking-head { position: sticky; top: -8px; z-index: 1; background: var(--paper); height: 28px; box-shadow: 0 -8px 0 var(--paper); }
-.ranking a, .ranking-head { display: grid; grid-template-columns: 36px minmax(370px, 1.8fr) 150px 1.1fr 70px; align-items: center; gap: 16px; padding: 12px 14px; border-radius: 12px; }
+/* One set of columns for the whole list (rows use subgrid), each as wide as its
+   widest entry, with the same gap between every column; the bar takes the rest. */
+.ranking { display: grid; grid-template-columns: var(--cols); column-gap: 28px; align-content: start;
+  --cols: auto max-content max-content minmax(120px, 1fr) auto; }
+.ranking > li { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; }
+.ranking a, .ranking-head { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; align-items: center; padding: 12px 14px; border-radius: 12px; }
 .ranking-head { padding-top: 8px; padding-bottom: 6px; font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
 .ranking-hubs { display: flex; gap: 4px; }
 .ranking-hubs b { font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 12px; font-weight: 600; padding: 3px 6px; border-radius: 6px; background: #2a18400d; color: var(--ink); }
 .ranking-hubs b:first-child { background: var(--plum); color: var(--cream); }
-.ranking-airports a, .ranking-airports .ranking-head { grid-template-columns: 30px minmax(380px, 2.3fr) minmax(170px, 1fr) minmax(130px, 0.9fr) 70px; }
-.ranking-airport-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
-.ranking-city { color: var(--muted); font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ranking-airports { --cols: auto max-content max-content minmax(140px, 1fr) auto; }
+.ranking-airport-name { white-space: nowrap; }
+.ranking-city { color: var(--muted); font-size: 14px; white-space: nowrap; }
 .ranking-airport-logo { display: inline-flex; align-items: center; justify-content: center; width: 56px; height: 28px; margin-right: 10px; flex: none; }
 .ranking-airport-logo .airport-logo { max-height: 28px; max-width: 56px; }
 .ranking-airport-logo .airport-logo-none svg { width: 20px; height: 20px; }
@@ -278,23 +283,11 @@ main > .section:first-child { padding-top: 36px; }
 .airline-card { container-type: inline-size; }
 /* "Country | Hubs: …" stays on one line: the text shrinks a little on narrow cards */
 .airline-card .muted.airline-where { font-size: clamp(10px, 5.3cqi, 13px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.airline-card .ranking-airports a, .ranking-airports .ranking-head { grid-template-columns: 30px minmax(380px, 2.3fr) minmax(170px, 1fr) minmax(130px, 0.9fr) 70px; }
-.ranking-airport-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
-.ranking-city { color: var(--muted); font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.ranking-airport-logo { display: inline-flex; align-items: center; justify-content: center; width: 56px; height: 28px; margin-right: 10px; flex: none; }
-.ranking-airport-logo .airport-logo { max-height: 28px; max-width: 56px; }
-.ranking-airport-logo .airport-logo-none svg { width: 20px; height: 20px; }
-.ranking-airport-code { font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-weight: 700; color: #c4502f; margin-right: 10px; }
-/* airline IATA codes are 2 characters: same width for all so the names line up */
-.ranking-iata { display: inline-block; min-width: 2.4ch; }
-.ranking-airports .ranking-hubs b:first-child { background: #2a18400d; color: var(--ink); }
-.ranking-time { font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-weight: 600; }
-.ranking-note { font-size: 12px; margin-top: 10px; }
-.airline-where .sep { margin: 0 6px; }
+.airline-card .airline-where .sep { margin: 0 6px; }
 .ranking a:hover { background: var(--page); }
 .ranking-pos { font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; }
 .ranking-name { display: flex; align-items: center; font-weight: 600; min-width: 0; white-space: nowrap; }
-.ranking-name small { color: var(--muted); font-weight: 400; margin-left: 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ranking-name small { color: var(--muted); font-weight: 400; margin-left: 10px; white-space: nowrap; }
 .ranking-bar, .bar { display: block; height: 10px; background: #2a18400d; border-radius: 999px; overflow: hidden; }
 .ranking-bar span, .bar span { display: block; height: 100%; background: var(--coral); border-radius: 999px; }
 .ranking a:hover .ranking-bar span { background: var(--plum); }
@@ -454,9 +447,8 @@ main > .section:first-child { padding-top: 36px; }
   .stats { grid-template-columns: repeat(2, 1fr); }
   .hero-dots { display: none; }
   .type-cards { grid-template-columns: 1fr 1fr; }
-    .ranking a, .ranking-head { grid-template-columns: 26px 1fr 60px; }
+    .ranking, .ranking-airports { --cols: auto 1fr auto; }
   .ranking-hubs, .ranking-head span:nth-child(3), .ranking-head span:nth-child(4) { display: none; }
-  .ranking-airports a, .ranking-airports .ranking-head { grid-template-columns: 26px 1fr 60px; }
   .ranking-city, .ranking-airports .ranking-head span:nth-child(5) { display: none; }
   .ranking-bar { display: none; }
   .ranking-name small { display: none; }
