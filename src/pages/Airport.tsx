@@ -1,4 +1,5 @@
 import type { AirportDetail } from '../../shared/types.ts'
+import { Flag } from '../components/Flag.tsx'
 import { AirlineLogo } from '../components/AirlineLogo.tsx'
 import { AirportLogo } from '../components/AirportLogo.tsx'
 import { ErrorState, Loading, SampleBadge } from '../components/States.tsx'
@@ -28,7 +29,7 @@ export function Airport({ code }: { code: string }) {
           <div className="airport-hero-logo"><AirportLogo iata={a.iata} name={a.name} /></div>
           <div className="airport-hero-row">
             <div>
-              <p className="eyebrow">{a.city}, {countryName(a.country)}</p>
+              <p className="eyebrow"><Flag code={a.country} />{a.city}, {countryName(a.country)}</p>
               <h1><span className="airport-hero-code">{a.iata}</span>{a.name}</h1>
             </div>
             <div className="airport-hero-time">
@@ -47,7 +48,7 @@ export function Airport({ code }: { code: string }) {
         <dl className="spec-grid">
           <div><dt>IATA / ICAO</dt><dd className="mono">{a.iata} / {a.icao}</dd></div>
           <div><dt>City</dt><dd>{a.city}</dd></div>
-          <div><dt>Country</dt><dd>{countryName(a.country)}</dd></div>
+          <div><dt>Country</dt><dd><Flag code={a.country} />{countryName(a.country)}</dd></div>
           <div><dt>Time zone</dt><dd>{utcOffset(a.tz, now)}</dd></div>
           <div><dt>World rank, passengers (2024)</dt><dd>{a.rank ? `#${a.rank}` : 'Not in top 100'}</dd></div>
           <div><dt>Location</dt><dd className="mono small">{coord(a.lat, 'N', 'S')}, {coord(a.lon, 'E', 'W')}</dd></div>

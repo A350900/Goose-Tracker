@@ -1,4 +1,5 @@
 import type { AirlineSummary, Airport, Stats, TypeSummary } from '../../shared/types.ts'
+import { Flag } from '../components/Flag.tsx'
 import { AirlineLogo } from '../components/AirlineLogo.tsx'
 import { AirportLogo } from '../components/AirportLogo.tsx'
 import { HeroSlideshow } from '../components/HeroSlideshow.tsx'
@@ -92,7 +93,7 @@ export function Home() {
                     <AirlineLogo code={a.icao} name={a.name} color={a.color} variant="inline" />
                     <span className="ranking-airport-code ranking-iata">{a.iata}</span>
                     {a.name}
-                    <small>{a.country}</small>
+                    <small><Flag code={a.countryCode} />{a.country}</small>
                   </span>
                   <span className="ranking-hubs">
                     {a.hubs.slice(0, 3).map((h) => <b key={h}>{h}</b>)}
@@ -157,7 +158,7 @@ export function Home() {
                     <span className="ranking-airport-code">{a.iata}</span>
                     <span className="ranking-airport-name" title={a.name}>{a.name}</span>
                   </span>
-                  <span className="ranking-city">{a.city}, {countryName(a.country)}</span>
+                  <span className="ranking-city"><Flag code={a.country} />{a.city}, {countryName(a.country)}</span>
                   <span className="ranking-hubs">
                     {a.airlineCodes.map((c) => <b key={c}>{c}</b>)}
                   </span>

@@ -21,6 +21,8 @@ export interface Airline {
   iata: string
   name: string
   country: string
+  /** ISO 3166 code, e.g. "US" (for the flag) */
+  countryCode: string
   region: Region
   alliance: string | null
   /** Hubs and focus cities, largest first (IATA airport codes). Cards and lists show the first 3; the airline's page shows all. */

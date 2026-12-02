@@ -79,6 +79,9 @@ ICAO code) in the background and kept in `.cache/media/` on your computer, same 
 Missing one? Put it in `logos/` named by the airline's ICAO code (`logos/VOI.png`) or by its
 Wikipedia file name. See `logos/README.md`. Neither folder is uploaded to GitHub.
 
+**Country flags:** `public/flags/<code>.svg` (all countries, from [flag-icons](https://github.com/lipis/flag-icons),
+MIT). Airlines say which flag to use with `countryCode` in `data/airlines.json`; airports use their country.
+
 **Airport logos:** your own files in `airport-logos/`, named by IATA or ICAO code (`LAX.svg`,
 `KLAX.svg`) or by Wikipedia file name (`Heathrow_Logo.svg`); Wikipedia's logo is the fallback.
 See `airport-logos/README.md`. Not uploaded to GitHub.

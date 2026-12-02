@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react'
 import type { AirlineSummary, Airport } from '../../shared/types.ts'
+import { Flag } from '../components/Flag.tsx'
 import { AirlineLogo } from '../components/AirlineLogo.tsx'
 import { FilterBox, type Suggestion } from '../components/FilterBox.tsx'
 import { ErrorState, Loading, SampleBadge } from '../components/States.tsx'
@@ -54,8 +55,9 @@ export function Airlines() {
     for (const a of data.filter((a) => has(a.name, a.icao, a.iata)).slice(0, 5)) {
       out.push({ key: `a-${a.icao}`, group: 'Airlines', label: <><AirlineLogo code={a.icao} name={a.name} color={a.color} variant="inline" />{a.name}</>, hint: `${a.iata} / ${a.icao}`, onPick: () => navigate(`/airlines/${a.icao}`) })
     }
+    const codeOf = Object.fromEntries(data.map((a) => [a.country, a.countryCode]))
     for (const c of [...new Set(data.map((a) => a.country))].filter((c) => has(c)).sort().slice(0, 4)) {
-      out.push({ key: `c-${c}`, group: 'Countries', label: c, hint: plural(count((a) => a.country === c), 'airline'), onPick: () => { setText(''); setFilters({ country: c }) } })
+      out.push({ key: `c-${c}`, group: 'Countries', label: <><Flag code={codeOf[c]} />{c}</>, hint: plural(count((a) => a.country === c), 'airline'), onPick: () => { setText(''); setFilters({ country: c }) } })
     }
     for (const al of [...new Set(data.map((a) => a.alliance).filter(Boolean) as string[])].filter((al) => has(al)).sort()) {
       out.push({ key: `l-${al}`, group: 'Alliances', label: al, hint: plural(count((a) => a.alliance === al), 'airline'), onPick: () => { setText(''); setFilters({ alliance: al }) } })
@@ -111,7 +113,7 @@ export function Airlines() {
             <span className="active-filters-count">{plural(list.length, 'airline')}</span>
             {chips.map((k) => (
               <button key={k} className="filter-chip" onClick={() => setFilters({ [k]: '' })} title={`Remove ${LABELS[k].toLowerCase()} filter`}>
-                <span>{LABELS[k]}:</span> {active[k]} <i aria-hidden="true">×</i>
+                <span>{LABELS[k]}:</span> {k === 'country' && <Flag code={data?.find((a) => a.country === active.country)?.countryCode} />}{active[k]} <i aria-hidden="true">×</i>
               </button>
             ))}
             {t && (
@@ -134,7 +136,7 @@ export function Airlines() {
                   {a.alliance && <span className="alliance">{a.alliance}</span>}
                 </div>
                 <strong>{a.name}</strong>
-                <span className="muted airline-where"><span className="nowrap">{a.country}</span><span className="sep">|</span><span className="nowrap">Hubs: {a.hubs.slice(0, 3).join(', ')}</span></span>
+                <span className="muted airline-where"><span className="nowrap"><Flag code={a.countryCode} />{a.country}</span><span className="sep">|</span><span className="nowrap">Hubs: {a.hubs.slice(0, 3).join(', ')}</span></span>
                 <div className="airline-card-nums">
                   <div><b>{fmt(a.total)}</b><span>aircraft</span></div>
                   <div><b>{a.types}</b><span>types</span></div>

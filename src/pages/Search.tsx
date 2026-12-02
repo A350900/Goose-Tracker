@@ -1,4 +1,5 @@
 import type { SearchResult } from '../../shared/types.ts'
+import { Flag } from '../components/Flag.tsx'
 import { AirlineLogo } from '../components/AirlineLogo.tsx'
 import { SearchBox } from '../components/SearchBox.tsx'
 import { ErrorState, Loading } from '../components/States.tsx'
@@ -30,7 +31,7 @@ export function Search() {
                 <h2>Airlines</h2>
                 <ul className="result-list">
                   {data.airlines.map((a) => (
-                    <li key={a.icao}><Link href={`/airlines/${a.icao}`}><AirlineLogo code={a.icao} name={a.name} color={a.color} variant="inline" />{a.name}</Link><span className="muted">{a.iata} / {a.icao} · {fmt(a.total)} aircraft</span></li>
+                    <li key={a.icao}><Link href={`/airlines/${a.icao}`}><AirlineLogo code={a.icao} name={a.name} color={a.color} variant="inline" />{a.name}</Link><span className="muted"><Flag code={a.countryCode} />{a.iata} / {a.icao} · {fmt(a.total)} aircraft</span></li>
                   ))}
                 </ul>
               </section>
@@ -50,7 +51,7 @@ export function Search() {
                 <h2>Airports</h2>
                 <ul className="result-list">
                   {data.airports.map((x) => (
-                    <li key={x.iata}><Link href={`/airports/${x.iata}`}><span className="mono result-code">{x.iata}</span>{x.name}</Link><span className="muted">{x.city} · hub for {x.airlines} airline{x.airlines > 1 ? 's' : ''}</span></li>
+                    <li key={x.iata}><Link href={`/airports/${x.iata}`}><span className="mono result-code">{x.iata}</span>{x.name}</Link><span className="muted"><Flag code={x.country} />{x.city} · hub for {x.airlines} airline{x.airlines > 1 ? 's' : ''}</span></li>
                   ))}
                 </ul>
               </section>

@@ -24,7 +24,7 @@ some aircraft to be missing or listed under an old operator.
 
 ## Adding an airline
 
-Add an entry to `airlines.json` (`icao` is the 3-letter ICAO code, `fleet` maps a type `id`
+Add an entry to `airlines.json` (`icao` is the 3-letter ICAO code, `countryCode` the 2-letter country code for the flag, `fleet` maps a type `id`
 from `types.json` to a count; `hubs` lists IATA airport codes, largest first). The page picks it
 up on the next request. Every hub gets an airport page automatically (`airports-world.json` has
 almost every airport with an IATA code).

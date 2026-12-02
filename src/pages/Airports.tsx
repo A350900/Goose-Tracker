@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react'
 import type { Airport } from '../../shared/types.ts'
+import { Flag } from '../components/Flag.tsx'
 import { AirportLogo } from '../components/AirportLogo.tsx'
 import { ErrorState, Loading } from '../components/States.tsx'
 import { useApi } from '../lib/api.ts'
@@ -66,7 +67,7 @@ export function Airports() {
                   <span className="airport-time" title={`Local time (${a.tz})`}>{timeIn(a.tz, now)}</span>
                 </div>
                 <strong className="airport-card-name" title={a.name}>{a.name}</strong>
-                <span className="muted airport-card-city" title={`${a.city}, ${countryName(a.country)}`}>{a.city}, {countryName(a.country)}</span>
+                <span className="muted airport-card-city" title={`${a.city}, ${countryName(a.country)}`}><Flag code={a.country} />{a.city}, {countryName(a.country)}</span>
                 <div className="airport-card-airlines">
                   {a.airlineCodes.map((c) => (
                     <b key={c} title={airlines[c]?.name}>{c}</b>

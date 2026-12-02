@@ -1,4 +1,5 @@
 import type { TypeDetail } from '../../shared/types.ts'
+import { Flag } from '../components/Flag.tsx'
 import { AirlineLogo } from '../components/AirlineLogo.tsx'
 import { ErrorState, Loading, SampleBadge } from '../components/States.tsx'
 import { fmt, useApi } from '../lib/api.ts'
@@ -39,7 +40,7 @@ export function Type({ id }: { id: string }) {
                 {t.operatorList.map(({ airline: a, count }) => (
                   <tr key={a.icao}>
                     <td><Link href={`/airlines/${a.icao}`} className="with-mark"><AirlineLogo code={a.icao} name={a.name} color={a.color} variant="inline" />{a.name}</Link></td>
-                    <td className="muted">{a.country}</td>
+                    <td className="muted"><Flag code={a.countryCode} />{a.country}</td>
                     <td className="num">{fmt(count)}</td>
                     <td className="bar-col"><span className="bar"><span style={{ width: `${(count / max) * 100}%` }} /></span></td>
                   </tr>

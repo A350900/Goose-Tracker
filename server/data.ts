@@ -47,9 +47,10 @@ function check(airlines: Airline[], typeIds: Set<string>): string[] {
   const seen = new Map<string, string>()
   airlines.forEach((a, i) => {
     const who = a?.name ? `${a.name}` : `airline #${i + 1}`
-    for (const f of ['icao', 'iata', 'name', 'country', 'region', 'color'] as const) {
+    for (const f of ['icao', 'iata', 'name', 'country', 'countryCode', 'region', 'color'] as const) {
       if (typeof a?.[f] !== 'string' || !a[f]) problems.push(`${who}: "${f}" is missing`)
     }
+    if (a?.countryCode && !/^[A-Z]{2}$/.test(a.countryCode)) problems.push(`${who}: "countryCode" should be 2 capital letters, like "US" (got "${a.countryCode}")`)
     if (a?.icao && !/^[A-Z0-9]{3}$/.test(a.icao)) problems.push(`${who}: "icao" should be 3 capital letters, like "DAL" (got "${a.icao}")`)
     if (!Array.isArray(a?.hubs) || !a.hubs.length) problems.push(`${who}: "hubs" should be a list of airport codes, largest first, like ["ATL", "DTW"]`)
     else if (a.hubs.some((h) => !/^[A-Z]{3}$/.test(h))) problems.push(`${who}: hubs should be 3-letter airport codes, like "ATL" (got ${JSON.stringify(a.hubs)})`)
