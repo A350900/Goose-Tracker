@@ -14,14 +14,21 @@ export function HeroSlideshow({ children }: { children: ReactNode }) {
   )
   const [index, setIndex] = useState(0)
   const [paused, setPaused] = useState(() => matchMedia('(prefers-reduced-motion: reduce)').matches)
-  const [hovered, setHovered] = useState(false)
+  // Paused automatically while the browser tab is in the background (timers there are
+  // throttled, so the photo would otherwise sit still for a while after coming back).
+  const [hidden, setHidden] = useState(() => document.hidden)
+  useEffect(() => {
+    const on = () => setHidden(document.hidden)
+    document.addEventListener('visibilitychange', on)
+    return () => document.removeEventListener('visibilitychange', on)
+  }, [])
   const n = slides.length
   const go = useCallback((i: number) => n && setIndex(((i % n) + n) % n), [n])
 
-  // Advance on a timer. Pausing (button or hovering the photo) freezes the
+  // Advance on a timer. Pausing (the button, or the tab going to the background) freezes the
   // countdown; resuming continues where it stopped. A new slide gets a full interval.
   // The progress bar under the dots is a CSS animation paused/resumed the same way.
-  const stopped = paused || hovered
+  const stopped = paused || hidden
   const remaining = useRef(SLIDE_SECONDS * 1000)
   useEffect(() => {
     remaining.current = SLIDE_SECONDS * 1000
@@ -48,7 +55,7 @@ export function HeroSlideshow({ children }: { children: ReactNode }) {
         if (e.key === 'ArrowRight') go(index + 1)
       }}
     >
-      <div className={`hero-slides${stopped ? ' is-paused' : ''}`} onMouseEnter={() => setHovered(true)} onMouseLeave={() => setHovered(false)}>
+      <div className={`hero-slides${stopped ? ' is-paused' : ''}`}>
         {slides.map((s, i) => (
           <img
             key={`${s.icao}-${i}`}
