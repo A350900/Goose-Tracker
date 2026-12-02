@@ -21,6 +21,8 @@ export function Type({ id }: { id: string }) {
           <Link href="/types" className="crumb">← Aircraft types</Link>
           <div className="airline-hero-logos">
             <ManufacturerLogo maker={t.maker} className="airline-hero-logo" />
+            {/* the type's picture from aircraft-images/, top right */}
+            {t.image && <img className="type-hero-picture" src={t.image} alt={t.name} />}
           </div>
           <div className="airline-hero-row">
             <div>
