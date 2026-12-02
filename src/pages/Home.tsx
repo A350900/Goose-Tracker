@@ -132,7 +132,7 @@ export function Home() {
           <div className="section-head">
             <div>
               <p className="eyebrow">Busiest airports</p>
-              <h2>The world's busiest hubs</h2>
+              <h2>Who has the world's busiest hubs</h2>
             </div>
             <Link href="/airports" className="more">All airports <Arrow /></Link>
           </div>
