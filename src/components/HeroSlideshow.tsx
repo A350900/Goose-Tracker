@@ -6,8 +6,8 @@ import { ChevronLeft, ChevronRight, Pause, Play } from './Icons.tsx'
 
 /** Full-bleed crossfading slideshow; `children` is drawn on top (headline, search). */
 export function HeroSlideshow({ children }: { children: ReactNode }) {
-  // Photos come from public/fleet/<ICAO>.<ext>; the server tells us which exist.
-  const images = useApi<Record<string, string>>('/api/images').data
+  // Pictures come from public/slideshow/<ICAO>.<ext>; the server tells us which exist.
+  const images = useApi<Record<string, string>>('/api/images/slideshow').data
   const slides = useMemo(
     () => (images ? SLIDES.filter((s) => images[s.icao.toUpperCase()]).map((s) => ({ ...s, src: images[s.icao.toUpperCase()] })) : []),
     [images],

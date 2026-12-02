@@ -70,9 +70,11 @@ public/brand/    logos and app icon      public/fleet/  aircraft photos, named b
 scripts/         goose.mjs (the `goose` command), import-opensky.mjs
 ```
 
-**Aircraft photos:** `public/fleet/<ICAO type code>.webp` (or `.jpg` / `.png`), e.g. `A35K.webp`,
-`A21N.png`. Drop one in and it appears on that type's page and the homepage cards, no restart.
-Replace a file to change a photo. Details: `public/fleet/README.md`.
+**Aircraft pictures** live in three separate folders, so changing one never affects the others.
+Name files after the aircraft: ICAO type code (`A35K.webp`) or type id (`A321XLR.png`); .webp/.jpg/.png.
+- `public/fleet/`: the homepage "Who flies what" tiles. Which tiles appear: `src/config/tiles.ts`.
+- `public/slideshow/`: the homepage slideshow. Which slides: `src/config/slides.ts`.
+- `aircraft-images/`: one picture per type for the Aircraft types page (not uploaded to GitHub).
 
 **Airline logos:** downloaded from Wikipedia (Wikimedia Commons, found through Wikidata by
 ICAO code) in the background and kept in `.cache/media/` on your computer, same as Yún Traffic.
@@ -93,7 +95,7 @@ each aircraft type page). See `manufacturer-logos/README.md`. Not uploaded to Gi
 Wikidata). Your own photo wins: `custom-media/airport-photos/<ICAO>.jpg`, e.g. `KLAX.jpg`.
 
 **Slideshow:** `src/config/slides.ts` lists the slides by ICAO code (`A35K`, `B3XM`, `A21N`);
-each uses that code's photo from `public/fleet/`.
+each uses that code's picture from `public/slideshow/`.
 
 ## Data
 

@@ -369,6 +369,8 @@ main > .section:first-child { padding-top: 36px; }
 .type-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
 .type-card { position: relative; border-radius: var(--radius); overflow: hidden; aspect-ratio: 16 / 10; background: var(--plum); color: var(--cream); box-shadow: var(--shadow); }
 .type-card img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+/* a tile without a picture yet (add one to public/fleet/) */
+.type-card.no-picture { background: radial-gradient(120% 90% at 85% 20%, var(--plum-2), var(--plum) 60%, #1d102e); }
 .type-card:hover img { transform: scale(1.05); }
 .type-card div { position: absolute; inset: auto 0 0; padding: 40px 18px 16px; background: linear-gradient(transparent, #2a1840e6); display: flex; flex-direction: column; }
 .type-card strong { font-size: 18px; }
@@ -478,6 +480,10 @@ main > .section:first-child { padding-top: 36px; }
 .fleetbar-legend i { width: 12px; height: 12px; border-radius: 3px; }
 .fleetbar-legend small { color: var(--muted); }
 
+.type-row-name { display: flex; align-items: center; gap: 12px; }
+.type-thumb { flex: none; display: grid; place-items: center; width: 84px; height: 52px; border-radius: 8px; overflow: hidden; background: var(--tint); color: var(--muted); }
+.type-thumb img { width: 100%; height: 100%; object-fit: cover; }
+.type-thumb svg { width: 20px; height: 20px; opacity: 0.6; }
 .maker-logo { display: block; object-fit: contain; object-position: left center; opacity: 0; transition: opacity 0.2s; }
 .maker-logo.is-ready { opacity: 1; }
 .maker-badge { display: inline-grid; place-items: center; height: 48px; padding: 0 16px; border-radius: 10px; background: var(--strong-bg); color: var(--strong-fg); font-size: 22px; font-weight: 700; letter-spacing: 0.02em; }

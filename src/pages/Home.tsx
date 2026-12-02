@@ -6,6 +6,7 @@ import { HeroSlideshow } from '../components/HeroSlideshow.tsx'
 import { Arrow } from '../components/Icons.tsx'
 import { ScrollList } from '../components/ScrollList.tsx'
 import { SearchBox } from '../components/SearchBox.tsx'
+import { TILES } from '../config/tiles.ts'
 import { SampleBadge } from '../components/States.tsx'
 import { TopNav } from '../components/TopNav.tsx'
 import { fmt, useApi } from '../lib/api.ts'
@@ -24,12 +25,9 @@ export function Home() {
   // top 30; the list box shows 10 at a time and scrolls
   const top = airlines.data?.slice(0, 30) ?? []
   const max = top[0]?.total ?? 1
-  // Types with a photo in public/fleet that someone flies; one card per photo
-  // (types sharing an ICAO code, like the A321neo and A321XLR, share one).
-  const featured = [...(types.data ?? [])]
-    .filter((t) => t.image && t.total > 0)
-    .sort((a, b) => b.total - a.total)
-    .filter((t, i, all) => all.findIndex((x) => x.image === t.image) === i)
+  // "Who flies what" tiles: the list in config/tiles.ts, pictures from public/fleet/
+  const tilePics = useApi<Record<string, string>>('/api/images/tiles').data ?? {}
+  const tiles = TILES.map((id) => (types.data ?? []).find((t) => t.id === id)).filter((t): t is TypeSummary => !!t)
   // The airline hubs that rank highest among the world's busiest airports
   const busiest = (airports.data ?? []).filter((a) => a.rank).sort((a, b) => a.rank! - b.rank!).slice(0, 30)
 
@@ -121,15 +119,18 @@ export function Home() {
             <Link href="/types" className="more">All types <Arrow /></Link>
           </div>
           <div className="type-cards">
-            {featured.map((t) => (
-              <Link key={t.id} href={`/types/${t.id}`} className="type-card">
-                <img src={t.image} alt={t.name} loading="lazy" />
+            {tiles.map((t) => {
+              const pic = tilePics[t.id.toUpperCase()] ?? tilePics[t.icao.toUpperCase()]
+              return (
+              <Link key={t.id} href={`/types/${t.id}`} className={`type-card${pic ? '' : ' no-picture'}`}>
+                {pic && <img src={pic} alt={t.name} loading="lazy" />}
                 <div>
                   <strong>{t.name}</strong>
                   <span>{fmt(t.total)} aircraft · {t.operators} airlines</span>
                 </div>
               </Link>
-            ))}
+              )
+            })}
           </div>
         </section>
 

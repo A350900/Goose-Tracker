@@ -24,3 +24,7 @@ airport-logos/*
 # Your own manufacturer logos (only the README is in git)
 manufacturer-logos/*
 !manufacturer-logos/README.md
+
+# Your own aircraft type pictures (only the README is in git)
+aircraft-images/*
+!aircraft-images/README.md

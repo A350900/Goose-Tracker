@@ -1,17 +1,12 @@
-# Aircraft photos
+# Homepage tile pictures
 
-Name each photo after the aircraft's **ICAO type code**, in capitals:
+Pictures for the homepage "Who flies what" tiles, and nothing else. Which tiles appear is set in
+`src/config/tiles.ts`, so adding or removing pictures here never changes the tiles themselves; a tile
+without a picture shows a plain background.
 
-| File | Used for |
-|---|---|
-| `A35K.webp` | Airbus A350-1000 |
-| `A359.webp` | Airbus A350-900 |
-| `A21N.png`  | Airbus A321neo and A321XLR (they share a code) |
-| `B3XM.jpg`  | Boeing 737 MAX 10 |
+- **Name each file after the aircraft**: its ICAO type code (`A359.webp`, `B789.jpg`), or its type id
+  when two types share a code (`A321XLR.png` is used for the A321XLR tile, `A21N.png` for the A321neo).
+- `.webp`, `.jpg`, `.png` and `.avif` all work. If two files have the same name, `.webp` wins, then `.jpg`, `.png`.
+- Replace a file to change a tile's picture; it shows up without a restart.
 
-- `.webp`, `.jpg`, `.jpeg`, `.png` and `.avif` all work. If two files have the same code, `.webp` wins, then `.jpg`, `.png`.
-- The code for each type is in `data/types.json` (`"icao"`), and on each type's page on the site.
-- Drop a file in and it shows up by itself on the homepage cards and that type's page; no restart.
-- Wide landscape photos work best (about 16:9, at least 1600 px wide).
-
-The homepage slideshow picks its photos by code too: see `src/config/slides.ts`.
+The slideshow has its own folder (`public/slideshow/`), and the Aircraft types page uses `aircraft-images/`.

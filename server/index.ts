@@ -4,7 +4,7 @@ import { createReadStream, existsSync, readFileSync, statSync } from 'node:fs'
 import { extname, join, normalize } from 'node:path'
 import { gzipSync } from 'node:zlib'
 import * as data from './data.ts'
-import { FLEET_DIR, fleetImages } from './images.ts'
+import { imageFile, images, type ImageSet } from './images.ts'
 import { fetchMissingLogos, logoList, reportOwnLogos } from './logos.ts'
 import { airportPhoto, fetchMissingAirportPhotos } from './airportPhotos.ts'
 import { airportLogoList, fetchMissingAirportLogos, reportOwnAirportLogos } from './airportLogos.ts'
@@ -31,7 +31,7 @@ const notFound = (req: IncomingMessage, res: ServerResponse) => send(req, res, 4
 /** GET routes: [pattern, handler(match, url)] */
 const ROUTES: [RegExp, (m: RegExpMatchArray, url: URL) => unknown][] = [
   [/^\/api\/health$/, () => data.health()],
-  [/^\/api\/images$/, () => fleetImages()],
+  [/^\/api\/images\/(tiles|slideshow|types)$/, (m) => images(m[1] as ImageSet)],
   [/^\/api\/logos$/, () => logoList()],
   [/^\/api\/airport-logos$/, () => airportLogoList()],
   [/^\/api\/alliance-logos$/, () => allianceLogos()],
@@ -58,13 +58,6 @@ const gzipCache = new Map<string, Buffer>()
 
 /** Serves the built frontend (`npm run build`) in production. */
 function serveStatic(req: IncomingMessage, res: ServerResponse, pathname: string) {
-  // Aircraft photos come straight from public/fleet, so ones added after `npm run build` still work.
-  if (pathname.startsWith('/fleet/')) {
-    const photo = normalize(join(FLEET_DIR, decodeURIComponent(pathname.slice(7))))
-    if (!photo.startsWith(FLEET_DIR) || !existsSync(photo)) return res.writeHead(404).end()
-    res.writeHead(200, { 'Content-Type': MIME[extname(photo).toLowerCase()] ?? 'application/octet-stream', 'Cache-Control': 'public, max-age=3600' })
-    return createReadStream(photo).pipe(res)
-  }
   let file = normalize(join(DIST, decodeURIComponent(pathname)))
   if (!file.startsWith(DIST)) return res.writeHead(403).end()
   if (!existsSync(file) || statSync(file).isDirectory()) file = join(DIST, 'index.html')
@@ -87,6 +80,13 @@ function serveStatic(req: IncomingMessage, res: ServerResponse, pathname: string
 
 createServer((req, res) => {
   const url = new URL(req.url ?? '/', 'http://localhost')
+  // Aircraft pictures come straight from their folders (public/fleet, public/slideshow,
+  // aircraft-images), so ones added after `npm run build` still work.
+  const picture = imageFile(url.pathname)
+  if (picture) {
+    res.writeHead(200, { 'Content-Type': picture.type, 'Cache-Control': url.searchParams.has('v') ? 'public, max-age=31536000, immutable' : 'no-cache' })
+    return createReadStream(picture.file).pipe(res)
+  }
   if (!url.pathname.startsWith('/api/')) return serveStatic(req, res, url.pathname)
   if (req.method !== 'GET') return send(req, res, 405, { error: 'GET only' })
   // Manufacturer logo files (manufacturer-logos/)

@@ -1,10 +1,10 @@
-// Homepage slideshow. Each slide shows the photo public/fleet/<icao>.<ext>
+// Homepage slideshow. Each slide shows the picture public/slideshow/<icao>.<ext>
 // (e.g. A35K.webp), so to change a slide's photo just replace that file.
 // To add a slide, add a line here with the aircraft's ICAO type code.
 // Slides whose photo is missing are skipped.
 
 export interface Slide {
-  /** ICAO type code; also the photo's file name in public/fleet/ */
+  /** ICAO type code (or type id); also the picture's file name in public/slideshow/ */
   icao: string
   /** Name shown on the slide */
   title: string

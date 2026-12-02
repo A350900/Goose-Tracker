@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react'
 import type { TypeSummary } from '../../shared/types.ts'
+import { PlaneIcon } from '../components/Icons.tsx'
 import { ErrorState, Loading } from '../components/States.tsx'
 import { fmt, useApi } from '../lib/api.ts'
 import { Link } from '../lib/router.tsx'
@@ -45,8 +46,14 @@ export function Types() {
                 {list.map((t) => (
                   <tr key={t.id}>
                     <td>
-                      <Link href={`/types/${t.id}`}>{t.name}</Link>
-                      {t.inProduction && <span className="badge badge-soft">in production</span>}
+                      <div className="type-row-name">
+                        {/* the type's picture from aircraft-images/ (a plane icon until there is one) */}
+                        <Link href={`/types/${t.id}`} className="type-thumb" tabIndex={-1} aria-hidden="true">
+                          {t.image ? <img src={t.image} alt="" loading="lazy" /> : <PlaneIcon />}
+                        </Link>
+                        <Link href={`/types/${t.id}`}>{t.name}</Link>
+                        {t.inProduction && <span className="badge badge-soft">in production</span>}
+                      </div>
                     </td>
                     <td className="mono">{t.icao}</td>
                     <td>{t.seats}</td>
