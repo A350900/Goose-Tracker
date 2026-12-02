@@ -57,6 +57,7 @@ export function HeroSlideshow({ children }: { children: ReactNode }) {
         {/* Walking geese standing on the stats bar below, only in the gap between the
             search and the slideshow controls (this lane is exactly that gap). */}
         <div className="goose-lane" aria-hidden="true">
+          <img className="goose-walker goose-d" src="/brand/goose-coral.png" alt="" width={103} height={120} />
           <img className="goose-walker goose-a" src="/brand/goose-coral.png" alt="" width={103} height={120} />
           <img className="goose-walker goose-b" src="/brand/goose-coral.png" alt="" width={103} height={120} />
           <img className="goose-walker goose-c" src="/brand/goose-coral.png" alt="" width={103} height={120} />

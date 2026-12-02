@@ -153,11 +153,13 @@ code { font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 0.9em;
 .goose-lane { flex: 1; align-self: stretch; position: relative; min-width: 0; container-type: inline-size; pointer-events: none; }
 /* feet on the stats bar's top edge, 48px below the bottom of the hero text and controls */
 .goose-lane .goose-walker { position: absolute; bottom: -48px; transform: translateX(-50%); }
-.goose-a { left: 12%; width: 33px; }
-.goose-b { left: 41%; width: 40px; transform: translateX(-50%) scaleX(-1) !important; }
+.goose-d { left: 16px; width: 27px; }
+.goose-a { left: 50px; width: 33px; }
+.goose-b { left: max(118px, 45%); width: 40px; transform: translateX(-50%) scaleX(-1) !important; }
 .goose-c { left: 86%; width: 36px; }
-/* a narrow gap fits fewer geese */
-@container (max-width: 170px) { .goose-c { display: none; } .goose-b { left: 72%; } .goose-a { left: 22%; } }
+/* a narrower gap fits fewer geese (the usual gap is 150px: three) */
+@container (max-width: 210px) { .goose-c { display: none; } }
+@container (max-width: 140px) { .goose-d { display: none; } .goose-a { left: 22%; } .goose-b { left: 72%; } }
 @container (max-width: 90px) { .goose-a { display: none; } .goose-b { left: 50%; } }
 @container (max-width: 44px) { .goose-b { display: none; } }
 
