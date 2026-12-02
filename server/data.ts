@@ -1,5 +1,6 @@
 // Loads data/*.json and keeps it fresh: edit a file and the next request sees it.
 import { existsSync, readFileSync, statSync } from 'node:fs'
+import { fleetImages } from './images.ts'
 import { join } from 'node:path'
 import type {
   Aircraft, Airline, AirlineDetail, AirlineSummary, AircraftType, SearchResult, Stats, TypeDetail, TypeSummary,
@@ -67,7 +68,7 @@ function typeSummary(t: AircraftType, d: Db): TypeSummary {
     const n = a.fleet[t.id] ?? 0
     if (n) { total += n; operators++ }
   }
-  return { ...t, total, operators }
+  return { ...t, image: fleetImages()[t.icao.toUpperCase()], total, operators }
 }
 
 export function stats(): Stats {

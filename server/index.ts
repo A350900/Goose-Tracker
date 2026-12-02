@@ -4,6 +4,7 @@ import { createReadStream, existsSync, readFileSync, statSync } from 'node:fs'
 import { extname, join, normalize } from 'node:path'
 import { gzipSync } from 'node:zlib'
 import * as data from './data.ts'
+import { FLEET_DIR, fleetImages } from './images.ts'
 
 const PORT = Number(process.env.PORT ?? 8788)
 const DIST = join(import.meta.dirname, '..', 'dist')
@@ -24,6 +25,7 @@ const notFound = (req: IncomingMessage, res: ServerResponse) => send(req, res, 4
 /** GET routes: [pattern, handler(match, url)] */
 const ROUTES: [RegExp, (m: RegExpMatchArray, url: URL) => unknown][] = [
   [/^\/api\/health$/, () => data.health()],
+  [/^\/api\/images$/, () => fleetImages()],
   [/^\/api\/stats$/, () => data.stats()],
   [/^\/api\/airlines$/, () => data.airlines()],
   [/^\/api\/airlines\/([A-Za-z0-9]{2,3})$/, (m) => data.airline(m[1])],
@@ -35,7 +37,7 @@ const ROUTES: [RegExp, (m: RegExpMatchArray, url: URL) => unknown][] = [
 
 const MIME: Record<string, string> = {
   '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.png': 'image/png',
-  '.webp': 'image/webp', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.json': 'application/json',
+  '.webp': 'image/webp', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.avif': 'image/avif', '.svg': 'image/svg+xml', '.json': 'application/json',
   '.ico': 'image/x-icon', '.webmanifest': 'application/manifest+json', '.woff2': 'font/woff2',
 }
 const COMPRESSIBLE = new Set(['.html', '.js', '.css', '.json', '.svg', '.webmanifest'])
@@ -43,6 +45,13 @@ const gzipCache = new Map<string, Buffer>()
 
 /** Serves the built frontend (`npm run build`) in production. */
 function serveStatic(req: IncomingMessage, res: ServerResponse, pathname: string) {
+  // Aircraft photos come straight from public/fleet, so ones added after `npm run build` still work.
+  if (pathname.startsWith('/fleet/')) {
+    const photo = normalize(join(FLEET_DIR, decodeURIComponent(pathname.slice(7))))
+    if (!photo.startsWith(FLEET_DIR) || !existsSync(photo)) return res.writeHead(404).end()
+    res.writeHead(200, { 'Content-Type': MIME[extname(photo).toLowerCase()] ?? 'application/octet-stream', 'Cache-Control': 'public, max-age=3600' })
+    return createReadStream(photo).pipe(res)
+  }
   let file = normalize(join(DIST, decodeURIComponent(pathname)))
   if (!file.startsWith(DIST)) return res.writeHead(403).end()
   if (!existsSync(file) || statSync(file).isDirectory()) file = join(DIST, 'index.html')

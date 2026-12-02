@@ -63,11 +63,16 @@ data/            airlines.json, types.json (see data/README.md); generated/ from
 server/          API server (index.ts) and data loading (data.ts); reloads data files when they change
 shared/          types used by both server and site
 src/             the site: pages/, components/, config/slides.ts (homepage slideshow)
-public/brand/    logos and app icon      public/fleet/  slideshow photos
+public/brand/    logos and app icon      public/fleet/  aircraft photos, named by ICAO code
 scripts/         goose.mjs (the `goose` command), import-opensky.mjs
 ```
 
-**Slideshow:** drop an image in `public/fleet/` and add a line to `src/config/slides.ts`.
+**Aircraft photos:** `public/fleet/<ICAO type code>.webp` (or `.jpg` / `.png`), e.g. `A35K.webp`,
+`A21N.png`. Drop one in and it appears on that type's page and the homepage cards, no restart.
+Replace a file to change a photo. Details: `public/fleet/README.md`.
+
+**Slideshow:** `src/config/slides.ts` lists the slides by ICAO code (`A35K`, `B3XM`, `A21N`);
+each uses that code's photo from `public/fleet/`.
 
 ## Data
 

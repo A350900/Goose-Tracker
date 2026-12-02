@@ -16,7 +16,12 @@ export function Home() {
 
   const top = airlines.data?.slice(0, 10) ?? []
   const max = top[0]?.total ?? 1
-  const featured = (types.data ?? []).filter((t) => t.image && t.total > 0)
+  // Types with a photo in public/fleet that someone flies; one card per photo
+  // (types sharing an ICAO code, like the A321neo and A321XLR, share one).
+  const featured = [...(types.data ?? [])]
+    .filter((t) => t.image && t.total > 0)
+    .sort((a, b) => b.total - a.total)
+    .filter((t, i, all) => all.findIndex((x) => x.image === t.image) === i)
   const popular = [...(types.data ?? [])].sort((a, b) => b.total - a.total).slice(0, 8)
 
   return (
