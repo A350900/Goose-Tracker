@@ -140,6 +140,7 @@ export function Home() {
             <li className="ranking-head" aria-hidden="true">
               <span />
               <span>Airport</span>
+              <span>City</span>
               <span>Hub for</span>
               <span className="ranking-val">Local time</span>
             </li>
@@ -150,9 +151,9 @@ export function Home() {
                   <span className="ranking-name">
                     <span className="ranking-airport-logo"><AirportLogo iata={a.iata} name={a.name} /></span>
                     <span className="ranking-airport-code">{a.iata}</span>
-                    {a.city}
-                    <small>{countryName(a.country)}</small>
+                    <span className="ranking-airport-name" title={a.name}>{a.name}</span>
                   </span>
+                  <span className="ranking-city">{a.city}, {countryName(a.country)}</span>
                   <span className="ranking-hubs">
                     {a.airlineCodes.map((c) => <b key={c}>{c}</b>)}
                   </span>
