@@ -6,8 +6,8 @@
 //                      the Aircraft types page (not uploaded)  -> /api/aircraft-image/<file>
 //
 // Name each file after the aircraft: its ICAO type code (A35K.webp, B789.jpg) or, for a
-// type that shares a code with another, its type id (A321XLR.png beats A21N.png for the
-// XLR). .webp, .jpg, .jpeg, .png and .avif all work. Re-scanned at most every 2 seconds,
+// type that shares a code with another, its type id (777-300ER.png; the type id beats the
+// ICAO code). .webp, .jpg, .jpeg, .png and .avif all work. Re-scanned at most every 2 seconds,
 // so new or replaced pictures show up without a restart.
 import { existsSync, readdirSync, statSync } from 'node:fs'
 import { extname, join, normalize } from 'node:path'
@@ -40,7 +40,7 @@ export function images(set: ImageSet): Record<string, string> {
       if (rank === -1) continue
       const name = file.slice(0, -ext.length).toUpperCase()
       if (!/^[A-Z0-9][A-Z0-9-]{1,15}$/.test(name)) {
-        if (!warned.has(label + file)) console.warn(`[images] ${label}/${file}: name it after the aircraft (e.g. A35K${ext} or A321XLR${ext}); ignored`)
+        if (!warned.has(label + file)) console.warn(`[images] ${label}/${file}: name it after the aircraft (e.g. A35K${ext} or 777-300ER${ext}); ignored`)
         warned.add(label + file)
         continue
       }

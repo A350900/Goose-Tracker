@@ -30,6 +30,7 @@ export function Type({ id }: { id: string }) {
               <h1>{t.name}</h1>
               <p className="muted airline-where">
                 {t.maker}<span className="sep">|</span>{BODY[t.body]}<span className="sep">|</span>{t.inProduction ? 'In production' : 'Production ended'}
+                {t.variants && <><span className="sep">|</span>Includes {t.variants}</>}
               </p>
             </div>
             <dl className="mini-stats">

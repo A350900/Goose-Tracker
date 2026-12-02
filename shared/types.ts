@@ -13,6 +13,10 @@ export interface AircraftType {
   rangeKm: number
   firstFlight: number
   inProduction: boolean
+  /** Variants counted under this type, e.g. "A321LR, A321XLR" */
+  variants?: string
+  /** Other type ids that lead here (old links, search) */
+  aliases?: string[]
   image?: string
 }
 

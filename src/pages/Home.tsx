@@ -44,7 +44,7 @@ export function Home() {
           <p className="hero-sub">Track the fleets of the world's major airlines by airline, aircraft type or registration.</p>
           <SearchBox placeholder="Search an airline, type or registration" />
           <div className="hero-chips">
-            {['A350-900', '787-9', 'A321XLR', '777-300ER'].map((q) => (
+            {['A350-900', '787-9', 'A321neo', '777-300ER'].map((q) => (
               <Link key={q} href={`/types/${q.toLowerCase()}`}>{q}</Link>
             ))}
           </div>

@@ -174,7 +174,8 @@ export function types(): TypeSummary[] {
 
 export function type(id: string): TypeDetail | null {
   const d = load()
-  const t = d.typeById.get(id.toLowerCase())
+  const key = id.toLowerCase()
+  const t = d.typeById.get(key) ?? d.types.find((x) => x.aliases?.includes(key))
   if (!t) return null
   const operatorList = d.airlines
     .filter((a) => a.fleet[t.id])
@@ -196,7 +197,7 @@ export function search(q: string): SearchResult {
   const hit = (...fields: string[]) => fields.some((f) => f.toLowerCase().includes(s) || f.toLowerCase().replace(/[^a-z0-9]/g, '').includes(compact))
   return {
     airlines: d.airlines.filter((a) => hit(a.name, a.icao, a.iata, a.country, ...(a.hubs ?? []))).map((a) => summarize(a, d)).slice(0, 10),
-    types: d.types.filter((t) => hit(t.name, t.icao, t.id, t.family)).map((t) => typeSummary(t, d)).slice(0, 10),
+    types: d.types.filter((t) => hit(t.name, t.icao, t.id, t.family, t.variants ?? '', ...(t.aliases ?? []))).map((t) => typeSummary(t, d)).slice(0, 10),
     airports: airports().filter((a) => hit(a.iata, a.icao, a.name, a.city)).slice(0, 10),
     aircraft: compact.length >= 3 ? d.aircraft.filter((a) => hit(a.reg, a.icao24, a.serial)).slice(0, 20) : [],
   }

@@ -3,8 +3,7 @@
 One picture per aircraft type, shown on the site's Aircraft types page.
 
 - **Name each file after the aircraft**: its ICAO type code (`A359.jpg`, `B789.png`, `B38M.webp`), or
-  its type id when two types share a code (`A321XLR.jpg` is used for the A321XLR, `A21N.jpg` for
-  the A321neo). Upper or lower case both work.
+  its type id (`777-300ER.jpg`); a type-id file beats an ICAO-code file. Upper or lower case both work.
 - **Formats**: WebP, JPG, PNG or AVIF. Wide landscape photos work best.
 - Refresh the page after adding one (no restart needed).
 

@@ -17,7 +17,7 @@ export interface Slide {
 export const SLIDES: Slide[] = [
   { icao: 'A35K', title: 'Airbus A350-1000', href: '/types/a350-1000', focus: '40% 50%' },
   { icao: 'B3XM', title: 'Boeing 737 MAX 10', href: '/types/737-max-10', focus: '40% 50%' },
-  { icao: 'A21N', title: 'Airbus A321XLR', href: '/types/a321xlr', focus: '35% 50%' },
+  { icao: 'A21N', title: 'Airbus A321XLR', href: '/types/a321neo', focus: '35% 50%' },
 ]
 
 export const SLIDE_SECONDS = 6

@@ -71,7 +71,7 @@ scripts/         goose.mjs (the `goose` command), import-opensky.mjs
 ```
 
 **Aircraft pictures** live in three separate folders, so changing one never affects the others.
-Name files after the aircraft: ICAO type code (`A35K.webp`) or type id (`A321XLR.png`); .webp/.jpg/.png.
+Name files after the aircraft: ICAO type code (`A35K.webp`) or type id (`777-300ER.png`); .webp/.jpg/.png.
 - `public/fleet/`: the homepage "Who flies what" tiles. Which tiles appear: `src/config/tiles.ts`.
 - `public/slideshow/`: the homepage slideshow. Which slides: `src/config/slides.ts`.
 - `aircraft-images/`: one picture per type for the Aircraft types page (not uploaded to GitHub).
