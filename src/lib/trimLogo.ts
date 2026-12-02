@@ -40,11 +40,11 @@ async function trim(src: string): Promise<string> {
 
   // The background is whatever the top-left corner is: transparent, or a plain colour (e.g. white JPGs).
   const [br, bg, bb, ba] = [data[0], data[1], data[2], data[3]]
-  const transparentBg = ba < 16
+  const transparentBg = ba < 40
   const isBackground = (i: number) =>
     transparentBg
-      ? data[i + 3] < 16
-      : Math.abs(data[i] - br) + Math.abs(data[i + 1] - bg) + Math.abs(data[i + 2] - bb) < 36 && data[i + 3] > 200
+      ? data[i + 3] < 40 // faint shadows / glows count as empty space
+      : Math.abs(data[i] - br) + Math.abs(data[i + 1] - bg) + Math.abs(data[i + 2] - bb) < 48 && data[i + 3] > 200
 
   let top = h
   let left = w
@@ -73,6 +73,12 @@ async function trim(src: string): Promise<string> {
       else if (lightest > 200) data[i + 3] = Math.round(data[i + 3] * ((235 - lightest) / 35))
     }
     ctx.putImageData(new ImageData(data, w, h), 0, 0)
+  } else if (transparentBg) {
+    // faint shadows / glows around the logo: make them fully transparent
+    let faint = false
+    for (let i = 3; i < data.length; i += 4) if (data[i] > 0 && data[i] < 40) { data[i] = 0; faint = true }
+    if (faint) ctx.putImageData(new ImageData(data, w, h), 0, 0)
+    else if (cw > w * (1 - MIN_CROP) && ch > h * (1 - MIN_CROP)) return src // already tight
   } else if (cw > w * (1 - MIN_CROP) && ch > h * (1 - MIN_CROP)) return src // already tight
 
   const pad = Math.round(Math.max(cw, ch) * 0.02) // keep a hair of breathing room

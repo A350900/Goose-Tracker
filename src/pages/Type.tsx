@@ -1,9 +1,12 @@
 import type { TypeDetail } from '../../shared/types.ts'
 import { Flag } from '../components/Flag.tsx'
 import { AirlineLogo } from '../components/AirlineLogo.tsx'
+import { ManufacturerLogo } from '../components/ManufacturerLogo.tsx'
 import { ErrorState, Loading, SampleBadge } from '../components/States.tsx'
 import { fmt, useApi } from '../lib/api.ts'
 import { Link } from '../lib/router.tsx'
+
+const BODY = { narrow: 'Narrowbody', wide: 'Widebody', regional: 'Regional' } as const
 
 export function Type({ id }: { id: string }) {
   const { data: t, error, loading } = useApi<TypeDetail>(`/api/types/${encodeURIComponent(id)}`)
@@ -12,11 +15,27 @@ export function Type({ id }: { id: string }) {
   const max = t.operatorList[0]?.count ?? 1
   return (
     <main className="light page">
-      <div className={`type-hero${t.image ? ' has-image' : ''}`} style={t.image ? { backgroundImage: `url(${t.image})` } : undefined}>
-        <div className="container">
+      {/* same header layout as the airline and airport pages */}
+      <div className="airline-hero type-page-hero" style={{ ['--brand' as string]: 'var(--coral)' }}>
+        <div className="container airline-hero-inner">
           <Link href="/types" className="crumb">← Aircraft types</Link>
-          <p className="eyebrow">{t.maker} · {t.family} family</p>
-          <h1>{t.name}</h1>
+          <div className="airline-hero-logos">
+            <ManufacturerLogo maker={t.maker} className="airline-hero-logo" />
+          </div>
+          <div className="airline-hero-row">
+            <div>
+              <span className="codes"><b>{t.icao}</b> {t.family} family</span>
+              <h1>{t.name}</h1>
+              <p className="muted airline-where">
+                {t.maker}<span className="sep">|</span>{BODY[t.body]}<span className="sep">|</span>{t.inProduction ? 'In production' : 'Production ended'}
+              </p>
+            </div>
+            <dl className="mini-stats">
+              <div><dt>Aircraft</dt><dd>{fmt(t.total)}</dd></div>
+              <div><dt>Airlines</dt><dd>{t.operators}</dd></div>
+              <div><dt>First flight</dt><dd>{t.firstFlight}</dd></div>
+            </dl>
+          </div>
         </div>
       </div>
       <div className="container">
@@ -25,8 +44,8 @@ export function Type({ id }: { id: string }) {
           <div><dt>Typical seats</dt><dd>{t.seats}</dd></div>
           <div><dt>Range</dt><dd>{fmt(t.rangeKm)} km</dd></div>
           <div><dt>First flight</dt><dd>{t.firstFlight}</dd></div>
-          <div><dt>Body</dt><dd>{{ narrow: "Narrowbody", wide: "Widebody", regional: "Regional" }[t.body]}</dd></div>
-          <div><dt>Production</dt><dd>{t.inProduction ? 'In production' : 'Ended'}</dd></div>
+          <div><dt>Body</dt><dd>{BODY[t.body]}</dd></div>
+          <div><dt>Manufacturer</dt><dd>{t.maker}</dd></div>
         </dl>
         <section className="card">
           <div className="card-head">

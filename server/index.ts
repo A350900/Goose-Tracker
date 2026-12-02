@@ -10,6 +10,7 @@ import { airportPhoto, fetchMissingAirportPhotos } from './airportPhotos.ts'
 import { airportLogoList, fetchMissingAirportLogos, reportOwnAirportLogos } from './airportLogos.ts'
 import { mediaFile, type MediaKind } from './media.ts'
 import { allianceLogos } from './alliances.ts'
+import { manufacturerFile, manufacturerLogos } from './manufacturers.ts'
 
 const PORT = Number(process.env.PORT ?? 8788)
 const DIST = join(import.meta.dirname, '..', 'dist')
@@ -34,6 +35,7 @@ const ROUTES: [RegExp, (m: RegExpMatchArray, url: URL) => unknown][] = [
   [/^\/api\/logos$/, () => logoList()],
   [/^\/api\/airport-logos$/, () => airportLogoList()],
   [/^\/api\/alliance-logos$/, () => allianceLogos()],
+  [/^\/api\/manufacturer-logos$/, () => manufacturerLogos([...new Set(data.types().map((t) => t.maker))])],
   [/^\/api\/stats$/, () => data.stats()],
   [/^\/api\/airlines$/, () => data.airlines()],
   [/^\/api\/airlines\/([A-Za-z0-9]{2,3})$/, (m) => data.airline(m[1])],
@@ -87,6 +89,14 @@ createServer((req, res) => {
   const url = new URL(req.url ?? '/', 'http://localhost')
   if (!url.pathname.startsWith('/api/')) return serveStatic(req, res, url.pathname)
   if (req.method !== 'GET') return send(req, res, 405, { error: 'GET only' })
+  // Manufacturer logo files (manufacturer-logos/)
+  const maker = url.pathname.match(/^\/api\/manufacturer-logo\/(.+)$/)
+  if (maker) {
+    const file = manufacturerFile(decodeURIComponent(maker[1]))
+    if (!file) return send(req, res, 404, { error: 'no logo' })
+    res.writeHead(200, { 'Content-Type': MIME[extname(file).toLowerCase()] ?? 'application/octet-stream', 'Cache-Control': url.searchParams.has('v') ? 'public, max-age=31536000, immutable' : 'no-cache' })
+    return createReadStream(file).pipe(res)
+  }
   // Airline logo files, served from this computer (downloaded, or yours in logos/)
   const media = url.pathname.match(/^\/api\/media\/(airline-logos|airline-icons|airport-photos|airport-logos)\/([A-Z0-9]{3,4})$/i)
   if (media) {

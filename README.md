@@ -86,6 +86,9 @@ MIT). Airlines say which flag to use with `countryCode` in `data/airlines.json`;
 `KLAX.svg`) or by Wikipedia file name (`Heathrow_Logo.svg`); Wikipedia's logo is the fallback.
 See `airport-logos/README.md`. Not uploaded to GitHub.
 
+**Manufacturer logos:** `manufacturer-logos/Airbus.svg`, `Boeing.png`… (named after the maker; shown on
+each aircraft type page). See `manufacturer-logos/README.md`. Not uploaded to GitHub.
+
 **Airport photos:** downloaded from Wikimedia Commons the same way (an airport's main image on
 Wikidata). Your own photo wins: `custom-media/airport-photos/<ICAO>.jpg`, e.g. `KLAX.jpg`.
 

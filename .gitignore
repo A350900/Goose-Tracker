@@ -20,3 +20,7 @@ custom-media/
 # Your own airport logos (only the README is in git)
 airport-logos/*
 !airport-logos/README.md
+
+# Your own manufacturer logos (only the README is in git)
+manufacturer-logos/*
+!manufacturer-logos/README.md
