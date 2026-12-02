@@ -48,13 +48,13 @@ export function HeroSlideshow({ children }: { children: ReactNode }) {
         if (e.key === 'ArrowRight') go(index + 1)
       }}
     >
-      <div className="hero-slides" onMouseEnter={() => setHovered(true)} onMouseLeave={() => setHovered(false)}>
+      <div className={`hero-slides${stopped ? ' is-paused' : ''}`} onMouseEnter={() => setHovered(true)} onMouseLeave={() => setHovered(false)}>
         {slides.map((s, i) => (
           <img
             key={`${s.icao}-${i}`}
             src={s.src}
             alt=""
-            className={`hero-slide${i === index ? ' is-active' : ''}${paused ? ' is-still' : ''}`}
+            className={`hero-slide${i === index ? ' is-active' : ''}`}
             style={{ objectPosition: s.focus }}
             fetchPriority={i === 0 ? 'high' : 'low'}
             aria-hidden={i !== index}
