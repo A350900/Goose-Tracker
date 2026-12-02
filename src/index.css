@@ -424,14 +424,19 @@ main > .section:first-child { padding-top: 36px; }
 .airline-card-logo .airline-logo { max-height: 60px; max-width: 100%; object-position: center; }
 .airline-hero-logo { max-height: 64px; max-width: 320px; margin-bottom: 14px; }
 .airline-hero .airline-badge { display: grid; width: fit-content; margin-bottom: 14px; }
-.airline-card-top { display: flex; justify-content: space-between; align-items: center; min-height: 22px; }
+.airline-card-top { display: flex; justify-content: space-between; align-items: center; min-height: 32px; }
 .codes { font-family: ui-monospace, monospace; font-size: 13px; color: var(--muted); }
 .codes b { color: var(--ink); }
-.alliance-logo { display: block; height: 22px; width: auto; max-width: 110px; object-fit: contain; opacity: 0; transition: opacity 0.2s; }
+.alliance-logo { display: block; height: 22px; width: auto; max-width: 120px; object-fit: contain; opacity: 0; transition: opacity 0.2s; flex: none; }
 .alliance-logo.is-ready { opacity: 1; }
-.alliance-logo.in-line { display: inline-block; height: 20px; vertical-align: -0.3em; }
-.alliance-logo.in-table { height: 20px; }
-.alliance-logo.in-suggest { height: 16px; display: inline-block; margin-right: 6px; }
+/* logo + name side by side */
+.alliance-with-name { display: inline-flex; align-items: center; gap: 8px; vertical-align: middle; }
+.alliance-with-name.in-line { gap: 10px; }
+.alliance-with-name.in-line .alliance-logo { height: 40px; max-width: 160px; }
+.alliance-with-name.in-table .alliance-logo { height: 30px; max-width: 120px; }
+.alliance-with-name.in-card { font-size: 12px; font-weight: 600; color: var(--muted); }
+.alliance-with-name.in-card .alliance-logo { height: 30px; max-width: 90px; }
+.alliance-logo.in-suggest { height: 22px; display: inline-block; margin-right: 8px; }
 .in-suggest.alliance, .in-table.alliance, .in-line.alliance { background: none; padding: 0; font-size: inherit; font-weight: inherit; color: inherit; }
 .alliance { font-size: 11px; font-weight: 600; padding: 3px 8px; border-radius: 999px; background: var(--tint); color: var(--muted); }
 .airline-card-nums { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line); }

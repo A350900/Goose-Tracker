@@ -134,7 +134,7 @@ export function Airlines() {
                 </div>
                 <div className="airline-card-top">
                   <span className="codes"><b>{a.iata}</b> {a.icao}</span>
-                  {a.alliance && <AllianceLogo name={a.alliance} />}
+                  {a.alliance && <AllianceLogo name={a.alliance} className="in-card" withName />}
                 </div>
                 <strong>{a.name}</strong>
                 <span className="muted airline-where"><span className="nowrap"><Flag code={a.countryCode} />{a.country}</span><span className="sep">|</span><span className="nowrap">Hubs: {a.hubs.slice(0, 3).join(', ')}</span></span>

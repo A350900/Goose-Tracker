@@ -71,7 +71,7 @@ export function Airport({ code }: { code: string }) {
                 <tr key={al.icao}>
                   <td><Link href={`/airlines/${al.icao}`} className="with-mark"><AirlineLogo code={al.icao} name={al.name} color={al.color} variant="inline" />{al.name}</Link></td>
                   <td>{position === 1 ? <span className="badge badge-main">Main hub</span> : <span className="muted">{ordinal(position)} largest of {hubs}</span>}</td>
-                  <td className="muted">{al.alliance ? <AllianceLogo name={al.alliance} className="in-table" /> : '–'}</td>
+                  <td className="muted">{al.alliance ? <AllianceLogo name={al.alliance} className="in-table" withName /> : '–'}</td>
                   <td>
                     <div className="hub-links">
                       {al.hubs.filter((h) => h !== a.iata).slice(0, 4).map((h) => <Link key={h} href={`/airports/${h}`}>{h}</Link>)}

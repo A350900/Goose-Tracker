@@ -10,8 +10,11 @@ const load = () =>
     .catch(() => ({}))
     .then((d: Record<string, string>) => (cache = d)))
 
-/** `quiet`: show nothing (instead of the name) when there's no logo. */
-export function AllianceLogo({ name, className = '', quiet = false }: { name: string; className?: string; quiet?: boolean }) {
+/**
+ * `quiet`: show nothing (instead of the name) when there's no logo.
+ * `withName`: the logo followed by the alliance's name.
+ */
+export function AllianceLogo({ name, className = '', quiet = false, withName = false }: { name: string; className?: string; quiet?: boolean; withName?: boolean }) {
   const [logos, setLogos] = useState(cache)
   const [broken, setBroken] = useState(false)
   useEffect(() => {
@@ -20,5 +23,6 @@ export function AllianceLogo({ name, className = '', quiet = false }: { name: st
   const src = logos?.[name]
   const trimmed = useTrimmed(src)
   if (!src || broken) return quiet ? null : <span className={`alliance ${className}`}>{name}</span>
-  return <img className={`alliance-logo${trimmed ? ' is-ready' : ''} ${className}`} src={trimmed ?? src} alt={name} title={name} onError={() => setBroken(true)} />
+  const img = <img className={`alliance-logo${trimmed ? ' is-ready' : ''} ${className}`} src={trimmed ?? src} alt={withName ? '' : name} title={name} onError={() => setBroken(true)} />
+  return withName ? <span className={`alliance-with-name ${className}`}>{img}<span>{name}</span></span> : img
 }
