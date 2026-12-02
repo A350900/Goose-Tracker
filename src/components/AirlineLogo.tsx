@@ -1,6 +1,7 @@
 // Airline logos from /api/logos (Wikipedia, or your own files in logos/).
 // Fetched once per page load and shared by every logo on the page.
 import { useEffect, useState } from 'react'
+import { trimLogo } from '../lib/trimLogo.ts'
 
 type LogoInfo = { logo?: string; icon?: string; credit?: string }
 let cache: Record<string, LogoInfo> | null = null
@@ -22,6 +23,20 @@ function useLogo(code: string): LogoInfo | undefined {
   return logos?.[code]
 }
 
+/** The logo with its empty margins cropped off; null until that's ready. */
+function useTrimmed(src: string | undefined): string | null {
+  const [out, setOut] = useState<{ src: string; trimmed: string } | null>(null)
+  useEffect(() => {
+    if (!src) return
+    let live = true
+    void trimLogo(src).then((trimmed) => live && setOut({ src, trimmed }))
+    return () => {
+      live = false
+    }
+  }, [src])
+  return src && out?.src === src ? out.trimmed : null
+}
+
 /**
  * `inline`: the full logo, small, in a fixed-width slot before a name in lists
  * (so names line up); a dot in the airline's colour if there is no logo.
@@ -33,18 +48,30 @@ function useLogo(code: string): LogoInfo | undefined {
 export function AirlineLogo({ code, name, color, variant = 'mark', badge, className = '' }: { code: string; name: string; color: string; variant?: 'inline' | 'mark' | 'full'; badge?: string; className?: string }) {
   const info = useLogo(code)
   const [broken, setBroken] = useState(false)
+  const fullSrc = info?.logo ?? info?.icon
+  const trimmed = useTrimmed(variant === 'mark' ? undefined : fullSrc)
   if (variant === 'inline') {
-    const src = info?.logo ?? info?.icon
     return (
       <span className={`airline-inline ${className}`}>
-        {src && !broken ? <img src={src} alt="" onError={() => setBroken(true)} /> : <i className="dot" style={{ background: color }} />}
+        {fullSrc && !broken ? (
+          <img src={trimmed ?? fullSrc} alt="" className={trimmed ? 'is-ready' : ''} onError={() => setBroken(true)} />
+        ) : (
+          <i className="dot" style={{ background: color }} />
+        )}
       </span>
     )
   }
   if (variant === 'full') {
-    const src = info?.logo ?? info?.icon
-    if (!src || broken) return badge ? <span className={`airline-badge ${className}`} style={{ background: color }} title={`No logo yet for ${name}`}>{badge}</span> : null
-    return <img className={`airline-logo ${className}`} src={src} alt={`${name} logo`} title={info?.credit ? `Logo: ${info.credit}` : undefined} onError={() => setBroken(true)} />
+    if (!fullSrc || broken) return badge ? <span className={`airline-badge ${className}`} style={{ background: color }} title={`No logo yet for ${name}`}>{badge}</span> : null
+    return (
+      <img
+        className={`airline-logo ${className}${trimmed ? ' is-ready' : ''}`}
+        src={trimmed ?? fullSrc}
+        alt={`${name} logo`}
+        title={info?.credit ? `Logo: ${info.credit}` : undefined}
+        onError={() => setBroken(true)}
+      />
+    )
   }
   const src = info?.icon ?? info?.logo
   if (!src || broken) return <i className={`dot ${className}`} style={{ background: color }} />
