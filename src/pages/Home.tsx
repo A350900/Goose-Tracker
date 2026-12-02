@@ -70,7 +70,7 @@ export function Home() {
             <li className="ranking-head" aria-hidden="true">
               <span />
               <span>Airline</span>
-              <span>Hubs</span>
+              <span>3 largest hubs</span>
               <span>Fleet size</span>
               <span className="ranking-val">Aircraft</span>
             </li>
@@ -84,7 +84,7 @@ export function Home() {
                     <small>{a.country}</small>
                   </span>
                   <span className="ranking-hubs">
-                    {a.hubs.map((h) => <b key={h}>{h}</b>)}
+                    {a.hubs.slice(0, 3).map((h) => <b key={h}>{h}</b>)}
                   </span>
                   <span className="ranking-bar"><span style={{ width: `${(a.total / max) * 100}%` }} /></span>
                   <span className="ranking-val">{fmt(a.total)}</span>

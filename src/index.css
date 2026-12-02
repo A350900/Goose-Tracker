@@ -158,7 +158,14 @@ code { font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 0.9em;
 .ranking-hubs b:first-child { background: var(--plum); color: var(--cream); }
 .airline-where .sep { margin: 0 8px; opacity: 0.45; }
 .nowrap { white-space: nowrap; }
-.airline-card .airline-where { font-size: 12.5px; }
+.hub-list { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 12px; }
+.hub-list-label { font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-right: 4px; }
+.hub-list b, .ranking-hubs b { font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-weight: 600; border-radius: 6px; background: #2a18400d; color: var(--ink); }
+.hub-list b { font-size: 13px; padding: 4px 8px; }
+.hub-list b.is-main { background: var(--plum); color: var(--cream); }
+.airline-card { container-type: inline-size; }
+/* "Country | Hubs: …" stays on one line: the text shrinks a little on narrow cards */
+.airline-card .muted.airline-where { font-size: clamp(10px, 5.3cqi, 13px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .airline-card .airline-where .sep { margin: 0 6px; }
 .ranking a:hover { background: var(--page); }
 .ranking-pos { font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; }

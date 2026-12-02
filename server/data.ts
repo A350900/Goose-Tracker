@@ -89,7 +89,7 @@ function load(): Db {
   for (const p of problems) console.warn(`[data] ${p}`)
   // Leave out entries that would break pages; everything else still shows.
   const airlines = (a.airlines as Airline[]).filter((x) => x?.icao && x.name && x.fleet && typeof x.fleet === 'object')
-  for (const x of airlines) x.hubs = Array.isArray(x.hubs) ? x.hubs.filter((h) => typeof h === 'string').slice(0, 3) : []
+  for (const x of airlines) x.hubs = Array.isArray(x.hubs) ? x.hubs.filter((h) => typeof h === 'string') : []
   for (const x of airlines) x.fleet = Object.fromEntries(Object.entries(x.fleet).filter(([id, n]) => typeIds.has(id) && typeof n === 'number'))
   let aircraft: Aircraft[] = []
   let aircraftSource: string | null = null

@@ -61,7 +61,7 @@ export function Airlines() {
                   {a.alliance && <span className="alliance">{a.alliance}</span>}
                 </div>
                 <strong>{a.name}</strong>
-                <span className="muted airline-where"><span className="nowrap">{a.country}</span><span className="sep">|</span><span className="nowrap">Hubs: {a.hubs.join(', ')}</span></span>
+                <span className="muted airline-where"><span className="nowrap">{a.country}</span><span className="sep">|</span><span className="nowrap">Hubs: {a.hubs.slice(0, 3).join(', ')}</span></span>
                 <div className="airline-card-nums">
                   <div><b>{fmt(a.total)}</b><span>aircraft</span></div>
                   <div><b>{a.types}</b><span>types</span></div>
