@@ -1,6 +1,7 @@
 import { useState, type ReactNode } from 'react'
 import { Link, useLocation } from '../lib/router.tsx'
-import { Menu, PlaneIcon, TagIcon, TailIcon, TowerIcon } from './Icons.tsx'
+import { useTheme } from '../lib/theme.ts'
+import { Menu, MoonIcon, PlaneIcon, SunIcon, TagIcon, TailIcon, TowerIcon } from './Icons.tsx'
 import { WorldClocks } from './WorldClocks.tsx'
 
 const LINKS: { href: string; label: string; icon: ReactNode }[] = [
@@ -13,6 +14,7 @@ const LINKS: { href: string; label: string; icon: ReactNode }[] = [
 export function TopNav() {
   const { path } = useLocation()
   const [open, setOpen] = useState(false)
+  const [theme, setTheme] = useTheme()
   return (
     <header className="nav">
       <div className="container nav-inner">
@@ -34,6 +36,14 @@ export function TopNav() {
             </Link>
           ))}
         </nav>
+        <button
+          className="nav-btn theme-toggle"
+          onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
+          aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+          title={theme === 'dark' ? 'Light mode' : 'Dark mode'}
+        >
+          {theme === 'dark' ? <SunIcon /> : <MoonIcon />}
+        </button>
       </div>
     </header>
   )

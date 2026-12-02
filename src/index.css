@@ -22,8 +22,9 @@
   /* "selected" chips (main hub, filters): cream on dark */
   --strong-bg: var(--cream);
   --strong-fg: var(--plum);
-  /* light plate behind airline/airport logos, which are mostly dark */
-  --logo-plate: #f6efea;
+  /* registration box on the homepage */
+  --cta-bg: linear-gradient(120deg, var(--paper-2), var(--paper));
+  --cta-fg: var(--ink);
   --radius: 16px;
   --shadow: 0 1px 2px #0000004d, 0 10px 28px #0000004d;
   font-family: 'Space Grotesk Variable', 'Space Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -31,6 +32,30 @@
   background: var(--plum);
   -webkit-font-smoothing: antialiased;
 }
+/* Light theme (the toggle in the top bar; dark is the default): the sand palette. */
+:root[data-theme='light'] {
+  --page: #e6dad2;
+  --page-2: #dccfc6;
+  --paper: #f3ebe5;
+  --paper-2: #efe5de;
+  --ink: #2a1840;
+  --muted: #5d5070;
+  --line: #2a184024;
+  --tint: #2a18400d;
+  --tint-2: #2a18401f;
+  --accent-text: #c4502f;
+  --strong-bg: var(--plum);
+  --strong-fg: var(--cream);
+  --cta-bg: var(--plum);
+  --cta-fg: var(--cream);
+  --shadow: 0 1px 2px #2a18400d, 0 8px 24px #2a18400f;
+  color-scheme: light;
+}
+:root { color-scheme: dark; }
+/* the footer logo comes in a light (dark theme) and a dark (light theme) version */
+.only-light { display: none !important; }
+:root[data-theme='light'] .only-light { display: block !important; }
+:root[data-theme='light'] .only-dark { display: none !important; }
 * { box-sizing: border-box; }
 body { margin: 0; }
 h1, h2, h3, p, dl, dd, ol, ul { margin: 0; }
@@ -48,7 +73,7 @@ code { font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 0.9em;
 .muted { color: var(--muted); }
 .mono { font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 0.92em; }
 .num { text-align: right; font-variant-numeric: tabular-nums; }
-.airline-mark { display: inline-grid; place-items: center; width: 24px; height: 24px; margin-right: 10px; flex: none; border-radius: 6px; background: #fff; box-shadow: 0 0 0 1px var(--line); overflow: hidden; }
+.airline-mark { display: inline-grid; place-items: center; width: 24px; height: 24px; margin-right: 10px; flex: none; border-radius: 6px; background: none; overflow: hidden; }
 .airline-mark img { max-width: 20px; max-height: 20px; object-fit: contain; }
 .airline-inline { display: inline-flex; align-items: center; width: 104px; height: 32px; margin-right: 14px; flex: none; }
 .airline-inline img { max-width: 104px; max-height: 32px; object-fit: contain; object-position: left center; }
@@ -84,6 +109,8 @@ code { font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 0.9em;
 .nav-btn:hover { background: #ffffff1c; border-color: #ffffff40; }
 .nav-btn.is-current { background: var(--coral); border-color: var(--coral); color: var(--plum); }
 .nav-btn.is-current svg { color: var(--plum); }
+.theme-toggle { width: 36px; padding: 0; justify-content: center; margin-left: 8px; flex: none; }
+.theme-toggle svg { width: 17px; height: 17px; }
 
 /* World clocks (as in Yún Traffic): clocks that don't fit wrap onto a hidden
    second row, so narrow windows drop whole clocks rather than cutting one off. */
@@ -211,7 +238,7 @@ main > .section:first-child { padding-top: 36px; }
 .scroll-list { position: relative; }
 .scroll-list-rail { position: absolute; top: 40px; bottom: 12px; right: 8px; width: 6px; border-radius: 999px; background: var(--tint); cursor: pointer; }
 .scroll-list-rail.is-measuring { visibility: hidden; }
-.scroll-list-thumb { position: absolute; left: 0; right: 0; border-radius: 999px; background: var(--cream); opacity: 0.45; cursor: grab; transition: opacity 0.15s, background 0.15s; touch-action: none; }
+.scroll-list-thumb { position: absolute; left: 0; right: 0; border-radius: 999px; background: var(--strong-bg); opacity: 0.45; cursor: grab; transition: opacity 0.15s, background 0.15s; touch-action: none; }
 .scroll-list-rail:hover .scroll-list-thumb { opacity: 0.8; }
 .scroll-list-thumb:active { cursor: grabbing; background: var(--coral); opacity: 1; }
 /* a soft fade at the bottom while there's more below */
@@ -270,7 +297,7 @@ main > .section:first-child { padding-top: 36px; }
 .airport-logo.is-ready { opacity: 1; }
 .airport-logo-none { opacity: 1; color: var(--tint-2); }
 .airport-logo-none svg { width: 30px; height: 30px; }
-.airport-hero-logo { display: flex; width: fit-content; align-items: center; height: 72px; padding: 10px 16px; margin-bottom: 16px; border-radius: 14px; background: var(--paper); }
+.airport-hero-logo { display: flex; width: fit-content; align-items: center; height: 72px; padding: 0; margin-bottom: 16px; border-radius: 0; background: none; }
 .airport-hero-logo .airport-logo { max-height: 52px; max-width: 280px; }
 .airport-hero-logo:has(.airport-logo-none) { display: none; }
 .airport-code { font-size: 30px; font-weight: 700; letter-spacing: 0.02em; color: var(--ink); }
@@ -312,7 +339,7 @@ main > .section:first-child { padding-top: 36px; }
 .ranking-name small { color: var(--muted); font-weight: 400; margin-left: 10px; white-space: nowrap; }
 .ranking-bar, .bar { display: block; height: 10px; background: var(--tint); border-radius: 999px; overflow: hidden; }
 .ranking-bar span, .bar span { display: block; height: 100%; background: var(--coral); border-radius: 999px; }
-.ranking a:hover .ranking-bar span { background: var(--cream); }
+.ranking a:hover .ranking-bar span { background: var(--strong-bg); }
 .ranking-val { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
 
 .chips { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 14px; }
@@ -328,7 +355,7 @@ main > .section:first-child { padding-top: 36px; }
 .type-card strong { font-size: 18px; }
 .type-card span { font-size: 13px; opacity: 0.85; }
 
-.cta { display: grid; grid-template-columns: 1.2fr 1fr; gap: 32px; align-items: center; background: linear-gradient(120deg, var(--paper-2), var(--paper)); border: 1px solid var(--line); color: var(--cream); border-radius: 24px; padding: 36px 40px; }
+.cta { display: grid; grid-template-columns: 1.2fr 1fr; gap: 32px; align-items: center; background: var(--cta-bg); border: 1px solid var(--line); color: var(--cta-fg); border-radius: 24px; padding: 36px 40px; }
 .cta h2 { font-size: 26px; letter-spacing: -0.02em; margin-bottom: 8px; }
 .cta p { opacity: 0.85; }
 .cta code { background: #ffffff1a; }
@@ -361,7 +388,7 @@ main > .section:first-child { padding-top: 36px; }
 .active-filters-count { font-size: 13px; font-weight: 600; color: var(--muted); margin-right: 4px; }
 .filter-chip { display: inline-flex; align-items: center; gap: 5px; padding: 5px 8px 5px 12px; border-radius: 999px; border: 0; background: var(--strong-bg); color: var(--strong-fg); font-size: 13px; font-weight: 600; }
 .filter-chip span { font-weight: 400; opacity: 0.7; }
-.filter-chip i { display: inline-grid; place-items: center; width: 18px; height: 18px; margin-left: 2px; border-radius: 50%; background: #2a18401f; font-style: normal; font-size: 14px; line-height: 1; }
+.filter-chip i { display: inline-grid; place-items: center; width: 18px; height: 18px; margin-left: 2px; border-radius: 50%; background: color-mix(in srgb, var(--strong-fg) 14%, transparent); font-style: normal; font-size: 14px; line-height: 1; }
 .filter-chip:hover i { background: var(--coral); color: var(--plum); }
 .active-filters-clear { border: 0; background: none; padding: 4px 6px; font-size: 13px; font-weight: 600; color: var(--accent-text); text-decoration: underline; }
 .segmented { display: flex; flex-wrap: wrap; gap: 2px; background: var(--tint); padding: 3px; border-radius: 999px; }
@@ -486,11 +513,3 @@ main > .section:first-child { padding-top: 36px; }
   .type-card img, .airline-card { transition: none; }
 }
 
-/* ---------------------------------------------------------------- logos on the dark theme
-   Most airline and airport logos are dark artwork, so they sit on a light plate. */
-.airline-card-logo { background: var(--logo-plate); border-radius: 12px; padding: 8px 12px; height: 76px; }
-.airline-card-logo:has(.airline-badge) { background: none; }
-.airline-inline img, .ranking-airport-logo img.airport-logo, .filter-suggest-label .airline-inline img { background: var(--logo-plate); padding: 3px 6px; border-radius: 6px; }
-.airline-hero-logo:not(.airline-badge) { background: var(--logo-plate); padding: 8px 14px; border-radius: 12px; box-sizing: content-box; }
-.airport-card-logo:has(img) { background: var(--logo-plate); border-radius: 12px; padding: 8px 12px; height: 64px; }
-.airport-hero-logo { background: var(--logo-plate); }
