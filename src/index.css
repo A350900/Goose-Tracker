@@ -71,10 +71,10 @@ code { font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 0.9em;
   linear-gradient(90deg, #2a1840b3 0%, #2a184000 60%); }
 .hero-bottom { position: absolute; left: 0; right: 0; bottom: 76px; z-index: 2; display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; pointer-events: none; }
 .hero-bottom > * { pointer-events: auto; }
-.hero-content { max-width: 680px; flex: 1 1 auto; }
-.hero-title { font-size: clamp(40px, 6vw, 72px); line-height: 1; letter-spacing: -0.035em; font-weight: 800; }
+.hero-content { max-width: 540px; flex: 1 1 auto; }
+.hero-title { font-size: clamp(32px, 4.2vw, 52px); line-height: 1; letter-spacing: -0.035em; font-weight: 800; }
 .hero-title em { color: var(--coral); font-style: normal; }
-.hero-sub { margin: 18px 0 26px; font-size: clamp(16px, 1.6vw, 19px); opacity: 0.9; max-width: 560px; }
+.hero-sub { margin: 12px 0 20px; font-size: 16px; opacity: 0.9; max-width: 480px; }
 .hero-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
 .hero-chips a { font-size: 13px; font-weight: 600; padding: 6px 12px; border-radius: 999px; background: #ffffff1a; border: 1px solid #ffffff26; backdrop-filter: blur(6px); }
 .hero-chips a:hover { background: #ff7a5940; border-color: var(--coral); }
@@ -97,6 +97,10 @@ code { font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 0.9em;
 .search input { flex: 1; min-width: 0; border: 0; background: none; font: inherit; font-size: 17px; padding: 12px 0; color: inherit; outline: none; }
 .search button { border: 0; border-radius: 12px; background: var(--coral); color: var(--plum); font-weight: 700; padding: 13px 24px; }
 .search button:hover { background: var(--coral-2); }
+/* Homepage hero search: compact */
+.search-large { border-radius: 12px; padding: 4px 4px 4px 14px; max-width: 480px; }
+.search-large input { font-size: 15px; padding: 9px 0; }
+.search-large button { border-radius: 9px; padding: 9px 18px; font-size: 14px; }
 .search-small { box-shadow: none; border: 1.5px solid var(--line); border-radius: 999px; }
 .search-small input { font-size: 15px; padding: 8px 0; }
 .search-small button { border-radius: 999px; padding: 10px 20px; }
