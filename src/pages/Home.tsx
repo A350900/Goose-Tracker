@@ -1,4 +1,5 @@
 import type { AirlineSummary, Stats, TypeSummary } from '../../shared/types.ts'
+import { AirlineLogo } from '../components/AirlineLogo.tsx'
 import { HeroSlideshow } from '../components/HeroSlideshow.tsx'
 import { Arrow } from '../components/Icons.tsx'
 import { SearchBox } from '../components/SearchBox.tsx'
@@ -71,7 +72,7 @@ export function Home() {
                 <Link href={`/airlines/${a.icao}`}>
                   <span className="ranking-pos">{i + 1}</span>
                   <span className="ranking-name">
-                    <i className="dot" style={{ background: a.color }} />
+                    <AirlineLogo code={a.icao} name={a.name} color={a.color} />
                     {a.name}
                     <small>{a.country}</small>
                   </span>

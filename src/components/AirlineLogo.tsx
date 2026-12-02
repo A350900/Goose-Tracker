@@ -1,0 +1,46 @@
+// Airline logos from /api/logos (Wikipedia, or your own files in logos/).
+// Fetched once per page load and shared by every logo on the page.
+import { useEffect, useState } from 'react'
+
+type LogoInfo = { logo?: string; icon?: string; credit?: string }
+let cache: Record<string, LogoInfo> | null = null
+let pending: Promise<Record<string, LogoInfo>> | null = null
+
+function loadLogos() {
+  pending ??= fetch('/api/logos')
+    .then((r) => (r.ok ? r.json() : {}))
+    .catch(() => ({}))
+    .then((d: Record<string, LogoInfo>) => (cache = d))
+  return pending
+}
+
+function useLogo(code: string): LogoInfo | undefined {
+  const [logos, setLogos] = useState(cache)
+  useEffect(() => {
+    if (!logos) void loadLogos().then(setLogos)
+  }, [logos])
+  return logos?.[code]
+}
+
+/**
+ * `mark`: small square badge for lists (the airline's emblem, else its logo
+ * squeezed in, else a dot in its colour).
+ * `full`: the whole logo for cards and headers (else a badge with `badge`,
+ * usually the IATA code, in the airline's colour; nothing if no `badge`).
+ */
+export function AirlineLogo({ code, name, color, variant = 'mark', badge, className = '' }: { code: string; name: string; color: string; variant?: 'mark' | 'full'; badge?: string; className?: string }) {
+  const info = useLogo(code)
+  const [broken, setBroken] = useState(false)
+  if (variant === 'full') {
+    const src = info?.logo ?? info?.icon
+    if (!src || broken) return badge ? <span className={`airline-badge ${className}`} style={{ background: color }} title={`No logo yet for ${name}`}>{badge}</span> : null
+    return <img className={`airline-logo ${className}`} src={src} alt={`${name} logo`} title={info?.credit ? `Logo: ${info.credit}` : undefined} onError={() => setBroken(true)} />
+  }
+  const src = info?.icon ?? info?.logo
+  if (!src || broken) return <i className={`dot ${className}`} style={{ background: color }} />
+  return (
+    <span className={`airline-mark ${className}`}>
+      <img src={src} alt="" onError={() => setBroken(true)} />
+    </span>
+  )
+}

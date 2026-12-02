@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react'
 import type { AirlineSummary } from '../../shared/types.ts'
+import { AirlineLogo } from '../components/AirlineLogo.tsx'
 import { ErrorState, Loading, SampleBadge } from '../components/States.tsx'
 import { fmt, useApi } from '../lib/api.ts'
 import { Link, navigate, useLocation } from '../lib/router.tsx'
@@ -52,6 +53,9 @@ export function Airlines() {
           <div className="airline-grid">
             {list.map((a) => (
               <Link key={a.icao} href={`/airlines/${a.icao}`} className="airline-card" style={{ ['--brand' as string]: a.color }}>
+                <div className="airline-card-logo">
+                  <AirlineLogo code={a.icao} name={a.name} color={a.color} variant="full" badge={a.iata} />
+                </div>
                 <div className="airline-card-top">
                   <span className="codes"><b>{a.iata}</b> {a.icao}</span>
                   {a.alliance && <span className="alliance">{a.alliance}</span>}

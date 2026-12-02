@@ -5,6 +5,8 @@ import { extname, join, normalize } from 'node:path'
 import { gzipSync } from 'node:zlib'
 import * as data from './data.ts'
 import { FLEET_DIR, fleetImages } from './images.ts'
+import { fetchMissingLogos, logoList, reportOwnLogos } from './logos.ts'
+import { mediaFile, type MediaKind } from './media.ts'
 
 const PORT = Number(process.env.PORT ?? 8788)
 const DIST = join(import.meta.dirname, '..', 'dist')
@@ -26,6 +28,7 @@ const notFound = (req: IncomingMessage, res: ServerResponse) => send(req, res, 4
 const ROUTES: [RegExp, (m: RegExpMatchArray, url: URL) => unknown][] = [
   [/^\/api\/health$/, () => data.health()],
   [/^\/api\/images$/, () => fleetImages()],
+  [/^\/api\/logos$/, () => logoList()],
   [/^\/api\/stats$/, () => data.stats()],
   [/^\/api\/airlines$/, () => data.airlines()],
   [/^\/api\/airlines\/([A-Za-z0-9]{2,3})$/, (m) => data.airline(m[1])],
@@ -76,6 +79,17 @@ createServer((req, res) => {
   const url = new URL(req.url ?? '/', 'http://localhost')
   if (!url.pathname.startsWith('/api/')) return serveStatic(req, res, url.pathname)
   if (req.method !== 'GET') return send(req, res, 405, { error: 'GET only' })
+  // Airline logo files, served from this computer (downloaded, or yours in logos/)
+  const media = url.pathname.match(/^\/api\/media\/(airline-logos|airline-icons)\/([A-Z0-9]{3})$/i)
+  if (media) {
+    const file = mediaFile(media[1] as MediaKind, media[2].toUpperCase())
+    if (!file) return send(req, res, 404, { error: 'no logo' })
+    const ext = file.split('.').pop()?.toLowerCase()
+    // cached long only when asked for with ?v= (that changes with the file)
+    const cache = url.searchParams.has('v') ? 'public, max-age=31536000, immutable' : 'no-cache'
+    res.writeHead(200, { 'Content-Type': ext === 'png' ? 'image/png' : ext === 'svg' ? 'image/svg+xml' : ext === 'webp' ? 'image/webp' : ext === 'gif' ? 'image/gif' : 'image/jpeg', 'Cache-Control': cache })
+    return createReadStream(file).pipe(res)
+  }
   for (const [re, handler] of ROUTES) {
     const m = url.pathname.match(re)
     if (!m) continue
@@ -88,4 +102,9 @@ createServer((req, res) => {
     }
   }
   notFound(req, res)
-}).listen(PORT, () => console.log(`[api] Goose Tracker API on http://localhost:${PORT}`))
+}).listen(PORT, () => {
+  console.log(`[api] Goose Tracker API on http://localhost:${PORT}`)
+  reportOwnLogos()
+  // Download any missing airline logos in the background (Wikimedia asks for few requests).
+  setTimeout(() => void fetchMissingLogos(), 5_000)
+})

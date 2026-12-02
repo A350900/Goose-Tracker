@@ -17,6 +17,7 @@ goose stop      # stops it
 goose status
 goose update    # pull the latest changes from GitHub right now
 goose data      # download real aircraft registrations (OpenSky aircraft database)
+goose logos     # download airline logos now; lists airlines that still have none
 ```
 
 While running it also pulls new commits from GitHub every 30 seconds; the page updates itself.
@@ -70,6 +71,11 @@ scripts/         goose.mjs (the `goose` command), import-opensky.mjs
 **Aircraft photos:** `public/fleet/<ICAO type code>.webp` (or `.jpg` / `.png`), e.g. `A35K.webp`,
 `A21N.png`. Drop one in and it appears on that type's page and the homepage cards, no restart.
 Replace a file to change a photo. Details: `public/fleet/README.md`.
+
+**Airline logos:** downloaded from Wikipedia (Wikimedia Commons, found through Wikidata by
+ICAO code) in the background and kept in `.cache/media/` on your computer, same as Yún Traffic.
+Missing one? Put it in `logos/` named by the airline's ICAO code (`logos/VOI.png`) or by its
+Wikipedia file name. See `logos/README.md`. Neither folder is uploaded to GitHub.
 
 **Slideshow:** `src/config/slides.ts` lists the slides by ICAO code (`A35K`, `B3XM`, `A21N`);
 each uses that code's photo from `public/fleet/`.

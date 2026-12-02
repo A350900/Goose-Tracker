@@ -7,6 +7,7 @@
 //   goose status   is it running?
 //   goose update   get the latest changes from GitHub right now
 //   goose data     download real aircraft registrations (OpenSky aircraft database)
+//   goose logos    download airline logos now and list airlines that still have none
 //
 // While running it also checks GitHub every 30 seconds and pulls new
 // changes, which show up in the browser by themselves.
@@ -277,7 +278,8 @@ else if (cmd === 'start') await start()
 else if (cmd === 'stop') stop()
 else if (cmd === 'update') await update()
 else if (cmd === 'data') importData()
+else if (cmd === 'logos') sh('npm', ['run', 'logos', '--silent'], { stdio: 'inherit' })
 else if (cmd === 'status') console.log(runningPid() ? `Running: ${URL}` : 'Not running. Type "goose start".')
 else if (cmd === 'setup') setup()
 else if (cmd === 'remove') removeSetup()
-else console.log("Usage: goose start | goose stop | goose status | goose update | goose data")
+else console.log("Usage: goose start | goose stop | goose status | goose update | goose data | goose logos")

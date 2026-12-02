@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import type { AirlineDetail } from '../../shared/types.ts'
+import { AirlineLogo } from '../components/AirlineLogo.tsx'
 import { FleetBar } from '../components/FleetBar.tsx'
 import { ErrorState, Loading, SampleBadge } from '../components/States.tsx'
 import { fmt, useApi } from '../lib/api.ts'
@@ -23,6 +24,7 @@ export function Airline({ code }: { code: string }) {
           <Link href="/airlines" className="crumb">← Airlines</Link>
           <div className="airline-hero-row">
             <div>
+              <AirlineLogo code={a.icao} name={a.name} color={a.color} variant="full" badge={a.iata} className="airline-hero-logo" />
               <span className="codes"><b>{a.iata}</b> {a.icao}</span>
               <h1>{a.name}</h1>
               <p className="muted">{a.country} · {a.region} · hub {a.hub}{a.alliance ? ` · ${a.alliance}` : ''}</p>

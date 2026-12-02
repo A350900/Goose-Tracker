@@ -1,4 +1,5 @@
 import type { SearchResult } from '../../shared/types.ts'
+import { AirlineLogo } from '../components/AirlineLogo.tsx'
 import { SearchBox } from '../components/SearchBox.tsx'
 import { ErrorState, Loading } from '../components/States.tsx'
 import { fmt, useApi } from '../lib/api.ts'
@@ -29,7 +30,7 @@ export function Search() {
                 <h2>Airlines</h2>
                 <ul className="result-list">
                   {data.airlines.map((a) => (
-                    <li key={a.icao}><Link href={`/airlines/${a.icao}`}><i className="dot" style={{ background: a.color }} />{a.name}</Link><span className="muted">{a.iata} / {a.icao} · {fmt(a.total)} aircraft</span></li>
+                    <li key={a.icao}><Link href={`/airlines/${a.icao}`}><AirlineLogo code={a.icao} name={a.name} color={a.color} />{a.name}</Link><span className="muted">{a.iata} / {a.icao} · {fmt(a.total)} aircraft</span></li>
                   ))}
                 </ul>
               </section>

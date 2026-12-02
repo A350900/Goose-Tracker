@@ -11,3 +11,8 @@ logs
 !.vscode/extensions.json
 # Downloaded by `goose data` / `npm run data:import` (large; rebuilt on each computer)
 data/generated/
+
+# Your own airline logos (only the README is in git); downloaded ones live in .cache/
+logos/*
+!logos/README.md
+custom-media/

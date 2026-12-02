@@ -37,6 +37,12 @@ code { font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 0.9em;
 .muted { color: var(--muted); }
 .mono { font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 0.92em; }
 .num { text-align: right; font-variant-numeric: tabular-nums; }
+.airline-mark { display: inline-grid; place-items: center; width: 24px; height: 24px; margin-right: 10px; flex: none; border-radius: 6px; background: #fff; box-shadow: 0 0 0 1px var(--line); overflow: hidden; }
+.airline-mark img { max-width: 20px; max-height: 20px; object-fit: contain; }
+.airline-logo { display: block; object-fit: contain; object-position: left center; }
+.airline-badge { display: inline-grid; place-items: center; height: 34px; min-width: 48px; padding: 0 10px; border-radius: 8px; color: #fff; font-weight: 700; font-size: 16px; letter-spacing: 0.04em; }
+.airline-hero-logo.airline-badge { height: 48px; min-width: 64px; font-size: 20px; }
+.with-mark { display: inline-flex; align-items: center; }
 .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 10px; vertical-align: 0; flex: none; }
 .eyebrow { color: var(--coral); font-size: 12px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 6px; }
 .icon-btn { display: inline-grid; place-items: center; width: 36px; height: 36px; border-radius: 10px; border: 1px solid #ffffff2e; background: #2a184055; color: var(--cream); backdrop-filter: blur(8px); }
@@ -195,6 +201,9 @@ code { font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 0.9em;
 .airline-card:hover { transform: translateY(-2px); }
 .airline-card strong { font-size: 18px; margin-top: 6px; }
 .airline-card .muted { font-size: 14px; }
+.airline-card-logo { height: 34px; margin-bottom: 10px; display: flex; align-items: center; }
+.airline-card-logo .airline-logo { max-height: 34px; max-width: 170px; }
+.airline-hero-logo { max-height: 56px; max-width: 260px; margin-bottom: 14px; }
 .airline-card-top { display: flex; justify-content: space-between; align-items: center; min-height: 22px; }
 .codes { font-family: ui-monospace, monospace; font-size: 13px; color: var(--muted); }
 .codes b { color: var(--ink); }
