@@ -15,8 +15,9 @@ export interface LogoInfo {
 
 /** ICAO code -> airline name, for every airline on the site. */
 function names(): Record<string, string> {
-  const n = Object.fromEntries(airlines().map((a) => [a.icao, a.name]))
-  setAirlineNames(n)
+  const list = airlines()
+  const n = Object.fromEntries(list.map((a) => [a.icao, a.name]))
+  setAirlineNames(n, Object.fromEntries(list.filter((a) => a.aliases?.length).map((a) => [a.icao, a.aliases!])))
   return n
 }
 

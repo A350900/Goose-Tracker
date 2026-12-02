@@ -25,6 +25,8 @@ export interface Airline {
   alliance: string | null
   hub: string
   color: string
+  /** Other names, so logo files named the way Wikipedia names them are recognised (e.g. "ANA") */
+  aliases?: string[]
   /** type id -> number of aircraft */
   fleet: Record<string, number>
 }
