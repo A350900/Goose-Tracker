@@ -480,7 +480,10 @@ main > .section:first-child { padding-top: 36px; }
 .fleetbar-legend i { width: 12px; height: 12px; border-radius: 3px; }
 .fleetbar-legend small { color: var(--muted); }
 
-.type-hero-picture { display: block; height: 110px; max-width: min(420px, 45vw); object-fit: contain; object-position: right center; margin-left: auto; }
+/* type page: the aircraft's picture, the same size for every type (trimmed, then scaled to fit) */
+.type-hero-picture { flex: none; width: min(480px, 46vw); height: 160px; margin-left: auto; display: flex; align-items: center; justify-content: flex-end; }
+.type-hero-picture img { width: 100%; height: 100%; object-fit: contain; object-position: right center; opacity: 0; transition: opacity 0.2s; }
+.type-hero-picture img.is-ready { opacity: 1; }
 .type-row-name { display: flex; align-items: center; gap: 12px; }
 /* the type's picture: the whole image fits (no cropping), no frame behind it */
 .type-thumb { flex: none; display: grid; place-items: center; width: 132px; height: 52px; color: var(--muted); }

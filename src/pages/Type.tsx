@@ -2,6 +2,7 @@ import type { TypeDetail } from '../../shared/types.ts'
 import { Flag } from '../components/Flag.tsx'
 import { AirlineLogo } from '../components/AirlineLogo.tsx'
 import { ManufacturerLogo } from '../components/ManufacturerLogo.tsx'
+import { useTrimmed } from '../lib/trimLogo.ts'
 import { ErrorState, Loading, SampleBadge } from '../components/States.tsx'
 import { fmt, useApi } from '../lib/api.ts'
 import { Link } from '../lib/router.tsx'
@@ -10,6 +11,8 @@ const BODY = { narrow: 'Narrowbody', wide: 'Widebody', regional: 'Regional' } as
 
 export function Type({ id }: { id: string }) {
   const { data: t, error, loading } = useApi<TypeDetail>(`/api/types/${encodeURIComponent(id)}`)
+  // the picture with any empty margins cropped off, so every type's picture fills the same space
+  const picture = useTrimmed(t?.image)
   if (error) return <ErrorState message={error === 'Not found' ? `No aircraft type "${id}".` : error} />
   if (loading || !t) return <Loading />
   const max = t.operatorList[0]?.count ?? 1
@@ -22,7 +25,11 @@ export function Type({ id }: { id: string }) {
           <div className="airline-hero-logos">
             <ManufacturerLogo maker={t.maker} className="airline-hero-logo" />
             {/* the type's picture from aircraft-images/, top right */}
-            {t.image && <img className="type-hero-picture" src={t.image} alt={t.name} />}
+            {t.image && (
+              <div className="type-hero-picture">
+                <img className={picture ? 'is-ready' : ''} src={picture ?? t.image} alt={t.name} />
+              </div>
+            )}
           </div>
           <div className="airline-hero-row">
             <div>
