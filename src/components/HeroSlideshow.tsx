@@ -44,32 +44,34 @@ export function HeroSlideshow({ children }: { children: ReactNode }) {
         ))}
       </div>
       <div className="hero-shade" />
-      <div className="hero-content container">{children}</div>
-
-      <div className="hero-controls container">
-        <Link href={slide.href} className="hero-caption" aria-live="polite">
-          <strong>{slide.title}</strong>
-        </Link>
-        <div className="hero-buttons">
-          <div className="hero-dots" role="tablist" aria-label="Choose slide">
-            {SLIDES.map((s, i) => (
-              <button
-                key={s.src}
-                role="tab"
-                aria-selected={i === index}
-                aria-label={`${s.title} (${i + 1} of ${n})`}
-                className={i === index ? 'is-active' : ''}
-                onClick={() => go(i)}
-              >
-                <i style={i === index && !paused && !hovered ? { animationDuration: `${SLIDE_SECONDS}s` } : undefined} />
-              </button>
-            ))}
+      {/* One bottom row: headline + search on the left, slideshow controls on the right, sharing a bottom edge. */}
+      <div className="hero-bottom container">
+        <div className="hero-content">{children}</div>
+        <div className="hero-controls">
+          <Link href={slide.href} className="hero-caption" aria-live="polite">
+            <strong>{slide.title}</strong>
+          </Link>
+          <div className="hero-buttons">
+            <div className="hero-dots" role="tablist" aria-label="Choose slide">
+              {SLIDES.map((s, i) => (
+                <button
+                  key={s.src}
+                  role="tab"
+                  aria-selected={i === index}
+                  aria-label={`${s.title} (${i + 1} of ${n})`}
+                  className={i === index ? 'is-active' : ''}
+                  onClick={() => go(i)}
+                >
+                  <i style={i === index && !paused && !hovered ? { animationDuration: `${SLIDE_SECONDS}s` } : undefined} />
+                </button>
+              ))}
+            </div>
+            <button className="icon-btn" onClick={() => go(index - 1)} aria-label="Previous slide"><ChevronLeft /></button>
+            <button className="icon-btn" onClick={() => setPaused((p) => !p)} aria-label={paused ? 'Play slideshow' : 'Pause slideshow'}>
+              {paused ? <Play /> : <Pause />}
+            </button>
+            <button className="icon-btn" onClick={() => go(index + 1)} aria-label="Next slide"><ChevronRight /></button>
           </div>
-          <button className="icon-btn" onClick={() => go(index - 1)} aria-label="Previous slide"><ChevronLeft /></button>
-          <button className="icon-btn" onClick={() => setPaused((p) => !p)} aria-label={paused ? 'Play slideshow' : 'Pause slideshow'}>
-            {paused ? <Play /> : <Pause />}
-          </button>
-          <button className="icon-btn" onClick={() => go(index + 1)} aria-label="Next slide"><ChevronRight /></button>
         </div>
       </div>
     </section>
