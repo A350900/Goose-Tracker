@@ -14,7 +14,7 @@ export function Footer() {
             <Link href="/search">Registrations</Link>
           </nav>
           <Link href="/" className="footer-goose" aria-label="Goose Tracker home">
-            <img src="/brand/goose-walking.png" alt="Goose Tracker" width={1388} height={947} loading="lazy" />
+            <img src="/brand/goose-walking-light.png" alt="Goose Tracker" width={1388} height={947} loading="lazy" />
           </Link>
         </div>
         <p className="footer-note">
