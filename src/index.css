@@ -178,8 +178,17 @@ main > .section:first-child { padding-top: 36px; }
 
 .ranking { background: var(--paper); border-radius: var(--radius); box-shadow: var(--shadow); padding: 8px;
   /* show 10 rows (plus the headings) and scroll for the rest */
-  --row: 56px; max-height: calc(16px + 28px + var(--row) * 10); overflow-y: auto; overscroll-behavior: contain;
-  scrollbar-width: thin; scrollbar-color: #2a184033 transparent; }
+  --row: 56px; max-height: calc(16px + 28px + var(--row) * 10); overflow-y: scroll; overscroll-behavior: contain; }
+/* An always-visible scrollbar on the homepage lists (a styled scrollbar is never
+   auto-hidden, unlike the system's overlay scrollbars on macOS / Windows 11). */
+.ranking::-webkit-scrollbar { width: 10px; }
+.ranking::-webkit-scrollbar-track { background: #2a18400f; border-radius: 999px; margin: 36px 0 10px; }
+.ranking::-webkit-scrollbar-thumb { background: #2a18406b; border-radius: 999px; border: 2px solid transparent; background-clip: padding-box; }
+.ranking::-webkit-scrollbar-thumb:hover { background-color: var(--coral); }
+/* Firefox has no ::-webkit-scrollbar; give it a thin coloured one instead */
+@supports not selector(::-webkit-scrollbar) {
+  .ranking { scrollbar-width: thin; scrollbar-color: #2a18406b #2a18400f; }
+}
 .ranking-airports { --row: 52px; }
 .ranking > li:not(.ranking-head) > a { height: var(--row); }
 .ranking-head { position: sticky; top: -8px; z-index: 1; background: var(--paper); height: 28px; box-shadow: 0 -8px 0 var(--paper); }
