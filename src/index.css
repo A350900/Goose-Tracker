@@ -6,11 +6,12 @@
   --coral: #ff7a59;
   --coral-2: #ff946f;
   --cream: #fff4ee;
-  /* Dark theme: deep plum page, slightly lighter plum cards, cream text, coral accents. */
+  /* Dark theme: deep plum page with light text; cards, lists and tables are a medium
+     mauve with dark text (see the card scope below) so logos of every colour show. */
   --page: #170e23;
   --page-2: #120a1c;
-  --paper: #251636;
-  --paper-2: #2f1e44;
+  --paper: #bcaeae;
+  --paper-2: #c9bcbb;
   --ink: #f4ecef;
   --muted: #b5a6c6;
   --line: #ffffff1c;
@@ -52,6 +53,23 @@
   color-scheme: light;
 }
 :root { color-scheme: dark; }
+/* Dark theme, inside cards: dark text and dark tints on the medium mauve. Custom
+   properties inherit, so everything inside these boxes picks this up. */
+:root:not([data-theme='light']) :is(.card, .scroll-list, .airline-card, .airport-card, .spec-grid > div, .airline-hero,
+  .filter-suggest, .filter-box, .chip, .select select, .input, .cta, .search-small) {
+  --ink: #22122f;
+  --muted: #3c2e4a;
+  --line: #22122f2e;
+  --tint: #22122f14;
+  --tint-2: #22122f29;
+  --accent-text: #8f2f14;
+  --strong-bg: var(--plum);
+  --strong-fg: var(--cream);
+  --cta-fg: #22122f;
+  /* hover rows inside cards: a shade darker than the card */
+  --page: #ab9c9d;
+  color: var(--ink);
+}
 /* the footer logo comes in a light (dark theme) and a dark (light theme) version */
 .only-light { display: none !important; }
 :root[data-theme='light'] .only-light { display: block !important; }
@@ -359,7 +377,7 @@ main > .section:first-child { padding-top: 36px; }
 .cta h2 { font-size: 26px; letter-spacing: -0.02em; margin-bottom: 8px; }
 .cta p { opacity: 0.85; }
 .cta code { background: #ffffff1a; }
-.cta .search-small { border-color: transparent; }
+.cta .search-small { border-color: var(--line); background: var(--paper-2); }
 
 /* ---------------------------------------------------------------- inner pages */
 .page { padding-bottom: 80px; }
