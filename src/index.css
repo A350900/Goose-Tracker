@@ -203,8 +203,8 @@ code { font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 0.9em;
 .airline-card:hover { transform: translateY(-2px); }
 .airline-card strong { font-size: 18px; margin-top: 6px; }
 .airline-card .muted { font-size: 14px; }
-.airline-card-logo { height: 44px; margin-bottom: 12px; display: flex; align-items: center; }
-.airline-card-logo .airline-logo { max-height: 44px; max-width: 100%; }
+.airline-card-logo { height: 44px; margin-bottom: 12px; display: flex; align-items: center; justify-content: center; }
+.airline-card-logo .airline-logo { max-height: 44px; max-width: 100%; object-position: center; }
 .airline-hero-logo { max-height: 64px; max-width: 320px; margin-bottom: 14px; }
 .airline-card-top { display: flex; justify-content: space-between; align-items: center; min-height: 22px; }
 .codes { font-family: ui-monospace, monospace; font-size: 13px; color: var(--muted); }
