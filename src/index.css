@@ -431,8 +431,9 @@ main > .section:first-child { padding-top: 36px; }
 .alliance-logo.is-ready { opacity: 1; }
 /* logo + name side by side */
 .alliance-with-name { display: inline-flex; align-items: center; gap: 8px; vertical-align: middle; }
-.alliance-with-name.in-line { gap: 10px; flex-direction: row-reverse; } /* airline page: name, then logo */
-.alliance-with-name.in-line .alliance-logo { height: 40px; max-width: 160px; }
+.airline-hero-inner { position: relative; }
+/* airline page: the alliance logo, large, in the header's top-right corner */
+.alliance-logo.hero-corner { position: absolute; top: 0; right: clamp(18px, 4vw, 48px); height: 84px; max-width: 220px; }
 .alliance-with-name.in-table .alliance-logo { height: 30px; max-width: 120px; }
 .alliance-with-name.in-card { font-size: 12px; font-weight: 600; color: var(--muted); }
 .alliance-logo.in-card { height: 30px; max-width: 100px; }
