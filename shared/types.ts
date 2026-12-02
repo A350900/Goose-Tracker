@@ -69,6 +69,8 @@ export interface Stats {
   aircraft: number
   types: number
   countries: number
+  /** hub airports across all airlines */
+  hubs: number
   registrations: number
   asOf: string
   sample: boolean

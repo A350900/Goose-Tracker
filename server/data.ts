@@ -136,6 +136,7 @@ export function stats(): Stats {
     aircraft: d.airlines.reduce((s, a) => s + sum(a.fleet), 0),
     types: d.types.length,
     countries: new Set(d.airlines.map((a) => a.country)).size,
+    hubs: new Set(d.airlines.flatMap((a) => a.hubs)).size,
     registrations: d.aircraft.length,
     asOf: d.asOf,
     sample: true,

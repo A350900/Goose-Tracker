@@ -136,7 +136,7 @@ code { font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 0.9em;
 
 /* ---------------------------------------------------------------- stats strip */
 .stats-wrap { position: relative; z-index: 5; margin-top: -44px; }
-.stats { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); border-radius: var(--radius); overflow: hidden; background: #4a3563; gap: 1px; box-shadow: 0 20px 40px #1d102e55; }
+.stats { position: relative; display: grid; grid-template-columns: repeat(5, 1fr); border-radius: var(--radius); overflow: hidden; background: #4a3563; gap: 1px; box-shadow: 0 20px 40px #1d102e55; }
 .stats > div { background: var(--plum-2); color: var(--cream); padding: 22px 26px; }
 .stats dd { font-size: clamp(26px, 3vw, 34px); font-weight: 700; color: var(--coral); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
 .stats dt { font-size: 14px; opacity: 0.8; }
