@@ -46,12 +46,16 @@ export function Home() {
       </div>
 
       <div className="container">
+        <div className="stats-wrap">
+        {/* the walking goose, standing on top of the stats bar */}
+        <img className="goose-walker goose-on-stats" src="/brand/goose-coral.png" alt="" width={103} height={120} />
         <dl className="stats">
           <div><dt>Airlines</dt><dd>{stats.data ? fmt(stats.data.airlines) : '–'}</dd></div>
           <div><dt>Aircraft in fleets</dt><dd>{stats.data ? fmt(stats.data.aircraft) : '–'}</dd></div>
           <div><dt>Aircraft types</dt><dd>{stats.data ? fmt(stats.data.types) : '–'}</dd></div>
           <div><dt>Countries</dt><dd>{stats.data ? fmt(stats.data.countries) : '–'}</dd></div>
         </dl>
+        </div>
       </div>
 
       <main className="light">
