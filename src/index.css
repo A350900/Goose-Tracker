@@ -427,6 +427,12 @@ main > .section:first-child { padding-top: 36px; }
 .airline-card-top { display: flex; justify-content: space-between; align-items: center; min-height: 22px; }
 .codes { font-family: ui-monospace, monospace; font-size: 13px; color: var(--muted); }
 .codes b { color: var(--ink); }
+.alliance-logo { display: block; height: 22px; width: auto; max-width: 110px; object-fit: contain; opacity: 0; transition: opacity 0.2s; }
+.alliance-logo.is-ready { opacity: 1; }
+.alliance-logo.in-line { display: inline-block; height: 20px; vertical-align: -0.3em; }
+.alliance-logo.in-table { height: 20px; }
+.alliance-logo.in-suggest { height: 16px; display: inline-block; margin-right: 6px; }
+.in-suggest.alliance, .in-table.alliance, .in-line.alliance { background: none; padding: 0; font-size: inherit; font-weight: inherit; color: inherit; }
 .alliance { font-size: 11px; font-weight: 600; padding: 3px 8px; border-radius: 999px; background: var(--tint); color: var(--muted); }
 .airline-card-nums { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line); }
 .airline-card-nums div { display: flex; flex-direction: column; }

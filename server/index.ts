@@ -9,6 +9,7 @@ import { fetchMissingLogos, logoList, reportOwnLogos } from './logos.ts'
 import { airportPhoto, fetchMissingAirportPhotos } from './airportPhotos.ts'
 import { airportLogoList, fetchMissingAirportLogos, reportOwnAirportLogos } from './airportLogos.ts'
 import { mediaFile, type MediaKind } from './media.ts'
+import { allianceLogos } from './alliances.ts'
 
 const PORT = Number(process.env.PORT ?? 8788)
 const DIST = join(import.meta.dirname, '..', 'dist')
@@ -32,6 +33,7 @@ const ROUTES: [RegExp, (m: RegExpMatchArray, url: URL) => unknown][] = [
   [/^\/api\/images$/, () => fleetImages()],
   [/^\/api\/logos$/, () => logoList()],
   [/^\/api\/airport-logos$/, () => airportLogoList()],
+  [/^\/api\/alliance-logos$/, () => allianceLogos()],
   [/^\/api\/stats$/, () => data.stats()],
   [/^\/api\/airlines$/, () => data.airlines()],
   [/^\/api\/airlines\/([A-Za-z0-9]{2,3})$/, (m) => data.airline(m[1])],

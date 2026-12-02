@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import type { AirlineDetail } from '../../shared/types.ts'
+import { AllianceLogo } from '../components/AllianceLogo.tsx'
 import { Flag } from '../components/Flag.tsx'
 import { AirlineLogo } from '../components/AirlineLogo.tsx'
 import { FleetBar } from '../components/FleetBar.tsx'
@@ -28,7 +29,7 @@ export function Airline({ code }: { code: string }) {
               <AirlineLogo code={a.icao} name={a.name} color={a.color} variant="full" badge={a.iata} className="airline-hero-logo" />
               <span className="codes"><b>{a.iata}</b> {a.icao}</span>
               <h1>{a.name}</h1>
-              <p className="muted airline-where"><Flag code={a.countryCode} />{a.country}<span className="sep">|</span>{a.region}{a.alliance ? <><span className="sep">|</span>{a.alliance}</> : null}</p>
+              <p className="muted airline-where"><Flag code={a.countryCode} />{a.country}<span className="sep">|</span>{a.region}{a.alliance ? <><span className="sep">|</span><AllianceLogo name={a.alliance} className="in-line" /></> : null}</p>
               <div className="hub-list">
                 <span className="hub-list-label">Hubs</span>
                 {a.hubs.map((h, i) => <Link key={h} href={`/airports/${h}`} className={i === 0 ? 'is-main' : ''}>{h}</Link>)}

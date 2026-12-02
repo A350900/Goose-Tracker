@@ -1,4 +1,5 @@
 import type { AirportDetail } from '../../shared/types.ts'
+import { AllianceLogo } from '../components/AllianceLogo.tsx'
 import { Flag } from '../components/Flag.tsx'
 import { AirlineLogo } from '../components/AirlineLogo.tsx'
 import { AirportLogo } from '../components/AirportLogo.tsx'
@@ -70,7 +71,7 @@ export function Airport({ code }: { code: string }) {
                 <tr key={al.icao}>
                   <td><Link href={`/airlines/${al.icao}`} className="with-mark"><AirlineLogo code={al.icao} name={al.name} color={al.color} variant="inline" />{al.name}</Link></td>
                   <td>{position === 1 ? <span className="badge badge-main">Main hub</span> : <span className="muted">{ordinal(position)} largest of {hubs}</span>}</td>
-                  <td className="muted">{al.alliance ?? '–'}</td>
+                  <td className="muted">{al.alliance ? <AllianceLogo name={al.alliance} className="in-table" /> : '–'}</td>
                   <td>
                     <div className="hub-links">
                       {al.hubs.filter((h) => h !== a.iata).slice(0, 4).map((h) => <Link key={h} href={`/airports/${h}`}>{h}</Link>)}

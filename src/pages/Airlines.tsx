@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react'
 import type { AirlineSummary, Airport } from '../../shared/types.ts'
+import { AllianceLogo } from '../components/AllianceLogo.tsx'
 import { Flag } from '../components/Flag.tsx'
 import { AirlineLogo } from '../components/AirlineLogo.tsx'
 import { FilterBox, type Suggestion } from '../components/FilterBox.tsx'
@@ -60,7 +61,7 @@ export function Airlines() {
       out.push({ key: `c-${c}`, group: 'Countries', label: <><Flag code={codeOf[c]} />{c}</>, hint: plural(count((a) => a.country === c), 'airline'), onPick: () => { setText(''); setFilters({ country: c }) } })
     }
     for (const al of [...new Set(data.map((a) => a.alliance).filter(Boolean) as string[])].filter((al) => has(al)).sort()) {
-      out.push({ key: `l-${al}`, group: 'Alliances', label: al, hint: plural(count((a) => a.alliance === al), 'airline'), onPick: () => { setText(''); setFilters({ alliance: al }) } })
+      out.push({ key: `l-${al}`, group: 'Alliances', label: <><AllianceLogo name={al} className="in-suggest" quiet />{al}</>, hint: plural(count((a) => a.alliance === al), 'airline'), onPick: () => { setText(''); setFilters({ alliance: al }) } })
     }
     for (const r of regions.filter((r) => has(r))) {
       out.push({ key: `r-${r}`, group: 'Regions', label: r, hint: plural(count((a) => a.region === r), 'airline'), onPick: () => { setText(''); setFilters({ region: r }) } })
@@ -133,7 +134,7 @@ export function Airlines() {
                 </div>
                 <div className="airline-card-top">
                   <span className="codes"><b>{a.iata}</b> {a.icao}</span>
-                  {a.alliance && <span className="alliance">{a.alliance}</span>}
+                  {a.alliance && <AllianceLogo name={a.alliance} />}
                 </div>
                 <strong>{a.name}</strong>
                 <span className="muted airline-where"><span className="nowrap"><Flag code={a.countryCode} />{a.country}</span><span className="sep">|</span><span className="nowrap">Hubs: {a.hubs.slice(0, 3).join(', ')}</span></span>
