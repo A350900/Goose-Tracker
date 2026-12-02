@@ -1,11 +1,13 @@
-import type { AirlineSummary, Stats, TypeSummary } from '../../shared/types.ts'
+import type { AirlineSummary, Airport, Stats, TypeSummary } from '../../shared/types.ts'
 import { AirlineLogo } from '../components/AirlineLogo.tsx'
+import { AirportLogo } from '../components/AirportLogo.tsx'
 import { HeroSlideshow } from '../components/HeroSlideshow.tsx'
 import { Arrow } from '../components/Icons.tsx'
 import { SearchBox } from '../components/SearchBox.tsx'
 import { SampleBadge } from '../components/States.tsx'
 import { TopNav } from '../components/TopNav.tsx'
 import { fmt, useApi } from '../lib/api.ts'
+import { countryName, timeIn, useMinuteClock } from '../lib/clock.ts'
 import { Link } from '../lib/router.tsx'
 
 const REGIONS = ['North America', 'Europe', 'Middle East', 'Asia-Pacific', 'Latin America']
@@ -14,6 +16,8 @@ export function Home() {
   const stats = useApi<Stats>('/api/stats')
   const airlines = useApi<AirlineSummary[]>('/api/airlines')
   const types = useApi<TypeSummary[]>('/api/types')
+  const airports = useApi<Airport[]>('/api/airports')
+  const now = useMinuteClock()
 
   const top = airlines.data?.slice(0, 10) ?? []
   const max = top[0]?.total ?? 1
@@ -23,7 +27,8 @@ export function Home() {
     .filter((t) => t.image && t.total > 0)
     .sort((a, b) => b.total - a.total)
     .filter((t, i, all) => all.findIndex((x) => x.image === t.image) === i)
-  const popular = [...(types.data ?? [])].sort((a, b) => b.total - a.total).slice(0, 8)
+  // The airline hubs that rank highest among the world's busiest airports
+  const busiest = (airports.data ?? []).filter((a) => a.rank).sort((a, b) => a.rank! - b.rank!).slice(0, 10)
 
   return (
     <>
@@ -121,16 +126,42 @@ export function Home() {
               </Link>
             ))}
           </div>
-          <h3 className="subhead">Most common in these fleets</h3>
-          <div className="type-tiles">
-            {popular.map((t) => (
-              <Link key={t.id} href={`/types/${t.id}`} className="type-tile">
-                <span className="type-tile-code">{t.icao}</span>
-                <strong>{t.name}</strong>
-                <span>{fmt(t.total)} aircraft</span>
-              </Link>
-            ))}
+        </section>
+
+        <section className="container section">
+          <div className="section-head">
+            <div>
+              <p className="eyebrow">Busiest airports</p>
+              <h2>The world's busiest hubs</h2>
+            </div>
+            <Link href="/airports" className="more">All airports <Arrow /></Link>
           </div>
+          <ol className="ranking ranking-airports">
+            <li className="ranking-head" aria-hidden="true">
+              <span />
+              <span>Airport</span>
+              <span>Hub for</span>
+              <span className="ranking-val">Local time</span>
+            </li>
+            {busiest.map((a) => (
+              <li key={a.iata}>
+                <Link href={`/airports/${a.iata}`}>
+                  <span className="ranking-pos">{a.rank}</span>
+                  <span className="ranking-name">
+                    <span className="ranking-airport-logo"><AirportLogo iata={a.iata} name={a.name} /></span>
+                    <span className="ranking-airport-code">{a.iata}</span>
+                    {a.city}
+                    <small>{countryName(a.country)}</small>
+                  </span>
+                  <span className="ranking-hubs">
+                    {a.airlineCodes.map((c) => <b key={c}>{c}</b>)}
+                  </span>
+                  <span className="ranking-val ranking-time">{timeIn(a.tz, now)}</span>
+                </Link>
+              </li>
+            ))}
+          </ol>
+          <p className="ranking-note muted">Ranked by passengers among the world's airports (approximate 2024 figures); only airports that are a hub for an airline on Goose Tracker are listed.</p>
         </section>
 
         <section className="container section">
