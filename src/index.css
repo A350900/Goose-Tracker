@@ -178,17 +178,20 @@ main > .section:first-child { padding-top: 36px; }
 
 .ranking { background: var(--paper); border-radius: var(--radius); box-shadow: var(--shadow); padding: 8px;
   /* show 10 rows (plus the headings) and scroll for the rest */
-  --row: 56px; max-height: calc(16px + 28px + var(--row) * 10); overflow-y: scroll; overscroll-behavior: contain; }
-/* An always-visible scrollbar on the homepage lists (a styled scrollbar is never
-   auto-hidden, unlike the system's overlay scrollbars on macOS / Windows 11). */
-.ranking::-webkit-scrollbar { width: 10px; }
-.ranking::-webkit-scrollbar-track { background: #2a18400f; border-radius: 999px; margin: 36px 0 10px; }
-.ranking::-webkit-scrollbar-thumb { background: #2a18406b; border-radius: 999px; border: 2px solid transparent; background-clip: padding-box; }
-.ranking::-webkit-scrollbar-thumb:hover { background-color: var(--coral); }
-/* Firefox has no ::-webkit-scrollbar; give it a thin coloured one instead */
-@supports not selector(::-webkit-scrollbar) {
-  .ranking { scrollbar-width: thin; scrollbar-color: #2a18406b #2a18400f; }
-}
+  --row: 56px; max-height: calc(16px + 28px + var(--row) * 10); overflow-y: auto; overscroll-behavior: contain; }
+/* The homepage lists scroll with their own scrollbar (components/ScrollList.tsx), drawn
+   inside the card below the headings; the system scrollbar is hidden. */
+.ranking { scrollbar-width: none; padding-right: 22px; }
+.ranking::-webkit-scrollbar { display: none; }
+.scroll-list { position: relative; }
+.scroll-list-rail { position: absolute; top: 40px; bottom: 12px; right: 8px; width: 6px; border-radius: 999px; background: #2a184012; cursor: pointer; }
+.scroll-list-rail.is-measuring { visibility: hidden; }
+.scroll-list-thumb { position: absolute; left: 0; right: 0; border-radius: 999px; background: var(--plum); opacity: 0.55; cursor: grab; transition: opacity 0.15s, background 0.15s; touch-action: none; }
+.scroll-list-rail:hover .scroll-list-thumb { opacity: 0.8; }
+.scroll-list-thumb:active { cursor: grabbing; background: var(--coral); opacity: 1; }
+/* a soft fade at the bottom while there's more below */
+.scroll-list-fade { position: absolute; left: 8px; right: 22px; bottom: 0; height: 26px; border-radius: 0 0 var(--radius) var(--radius); background: linear-gradient(transparent, var(--paper) 80%); pointer-events: none; transition: opacity 0.2s; }
+.scroll-list-fade.is-hidden { opacity: 0; }
 .ranking-airports { --row: 52px; }
 .ranking > li:not(.ranking-head) > a { height: var(--row); }
 .ranking-head { position: sticky; top: -8px; z-index: 1; background: var(--paper); height: 28px; box-shadow: 0 -8px 0 var(--paper); }

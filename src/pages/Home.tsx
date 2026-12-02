@@ -3,6 +3,7 @@ import { AirlineLogo } from '../components/AirlineLogo.tsx'
 import { AirportLogo } from '../components/AirportLogo.tsx'
 import { HeroSlideshow } from '../components/HeroSlideshow.tsx'
 import { Arrow } from '../components/Icons.tsx'
+import { ScrollList } from '../components/ScrollList.tsx'
 import { SearchBox } from '../components/SearchBox.tsx'
 import { SampleBadge } from '../components/States.tsx'
 import { TopNav } from '../components/TopNav.tsx'
@@ -74,7 +75,7 @@ export function Home() {
               <Link href="/airlines" className="more">All airlines <Arrow /></Link>
             </div>
           </div>
-          <ol className="ranking">
+          <ScrollList className="ranking">
             <li className="ranking-head" aria-hidden="true">
               <span />
               <span>Airline</span>
@@ -99,7 +100,7 @@ export function Home() {
                 </Link>
               </li>
             ))}
-          </ol>
+          </ScrollList>
           <div className="chips">
             <span className="chips-label">Browse by region</span>
             {REGIONS.map((r) => (
@@ -137,7 +138,7 @@ export function Home() {
             </div>
             <Link href="/airports" className="more">All airports <Arrow /></Link>
           </div>
-          <ol className="ranking ranking-airports">
+          <ScrollList className="ranking ranking-airports">
             <li className="ranking-head" aria-hidden="true">
               <span />
               <span>Airport</span>
@@ -162,7 +163,7 @@ export function Home() {
                 </Link>
               </li>
             ))}
-          </ol>
+          </ScrollList>
           <p className="ranking-note muted">Ranked by passengers among the world's airports (approximate 2024 figures); only airports that are a hub for an airline on Goose Tracker are listed.</p>
         </section>
 
