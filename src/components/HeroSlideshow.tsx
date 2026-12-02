@@ -54,6 +54,13 @@ export function HeroSlideshow({ children }: { children: ReactNode }) {
       {/* One bottom row: headline + search on the left, slideshow controls on the right, sharing a bottom edge. */}
       <div className="hero-bottom container">
         <div className="hero-content">{children}</div>
+        {/* Walking geese standing on the stats bar below, only in the gap between the
+            search and the slideshow controls (this lane is exactly that gap). */}
+        <div className="goose-lane" aria-hidden="true">
+          <img className="goose-walker goose-a" src="/brand/goose-coral.png" alt="" width={103} height={120} />
+          <img className="goose-walker goose-b" src="/brand/goose-coral.png" alt="" width={103} height={120} />
+          <img className="goose-walker goose-c" src="/brand/goose-coral.png" alt="" width={103} height={120} />
+        </div>
         {slide && (
           <div className="hero-controls">
             <Link href={slide.href} className="hero-caption" aria-live="polite">

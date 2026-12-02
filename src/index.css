@@ -150,10 +150,16 @@ code { font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 0.9em;
 /* Geese on top of the stats bar: only in the open stretch right of the
    headline and search (which end before ~50% of the width), unevenly spaced.
    The hero text and controls sit 48px above the bar, so the geese never touch them. */
-.goose-on-stats { position: absolute; bottom: 100%; width: 40px; transform: translateX(-50%); }
-.goose-a { left: 57%; width: 33px; }
-.goose-b { left: 65%; width: 40px; transform: translateX(-50%) scaleX(-1); }
-.goose-c { left: 88%; width: 36px; }
+.goose-lane { flex: 1; align-self: stretch; position: relative; min-width: 0; container-type: inline-size; pointer-events: none; }
+/* feet on the stats bar's top edge, 48px below the bottom of the hero text and controls */
+.goose-lane .goose-walker { position: absolute; bottom: -48px; transform: translateX(-50%); }
+.goose-a { left: 12%; width: 33px; }
+.goose-b { left: 41%; width: 40px; transform: translateX(-50%) scaleX(-1) !important; }
+.goose-c { left: 86%; width: 36px; }
+/* a narrow gap fits fewer geese */
+@container (max-width: 170px) { .goose-c { display: none; } .goose-b { left: 72%; } .goose-a { left: 22%; } }
+@container (max-width: 90px) { .goose-a { display: none; } .goose-b { left: 50%; } }
+@container (max-width: 44px) { .goose-b { display: none; } }
 
 /* ---------------------------------------------------------------- sections */
 .section { padding-top: 72px; padding-bottom: 8px; }
@@ -375,6 +381,7 @@ code { font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 0.9em;
   .nav-logo img { height: 24px; }
   .hero { min-height: 640px; }
   .hero-bottom { flex-direction: column; align-items: flex-start; gap: 20px; bottom: 64px; }
+  .goose-lane { display: none; }
   .hero-caption { text-align: left; }
   .search button { padding: 12px 16px; }
   .stats { grid-template-columns: repeat(2, 1fr); }
