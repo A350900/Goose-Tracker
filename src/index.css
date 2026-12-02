@@ -531,3 +531,32 @@ main > .section:first-child { padding-top: 36px; }
   .type-card img, .airline-card { transition: none; }
 }
 
+
+/* ---------------------------------------------------------------- page headers per theme
+   Dark theme: the airport page's header matches the airline page's (a medium band
+   with dark text) so the airport's logo shows. A header with a photo stays as it is. */
+:root:not([data-theme='light']) .airport-hero:not(.has-image) {
+  --ink: #22122f;
+  --muted: #3c2e4a;
+  --line: #22122f2e;
+  background: var(--paper);
+  color: var(--ink);
+  border-bottom: 1px solid #ffffff1c;
+  padding: 32px 0;
+}
+:root:not([data-theme='light']) .airport-hero:not(.has-image) .crumb { color: var(--muted); }
+:root:not([data-theme='light']) .airport-hero:not(.has-image) :is(.eyebrow, .airport-hero-code) { color: #8f2f14; }
+
+/* Light theme: both the airline and airport pages have the purple header. */
+:root[data-theme='light'] .airline-hero {
+  --ink: var(--cream);
+  --muted: #fff4eebb;
+  --line: #ffffff24;
+  --tint: #ffffff1a;
+  --strong-bg: var(--cream);
+  --strong-fg: var(--plum);
+  background: var(--plum);
+  color: var(--ink);
+  border-bottom: 0;
+}
+:root[data-theme='light'] .airline-hero .codes { color: var(--muted); }
