@@ -23,6 +23,7 @@
     { "id": "737-900", "name": "Boeing 737-900ER", "icao": "B739", "family": "737", "maker": "Boeing", "body": "narrow", "seats": "178–220", "rangeKm": 5460, "firstFlight": 2006, "inProduction": false },
     { "id": "737-max-8", "name": "Boeing 737 MAX 8", "icao": "B38M", "family": "737", "maker": "Boeing", "body": "narrow", "seats": "162–210", "rangeKm": 6570, "firstFlight": 2016, "inProduction": true, "image": "/fleet/737max-sunrise.webp" },
     { "id": "737-max-9", "name": "Boeing 737 MAX 9", "icao": "B39M", "family": "737", "maker": "Boeing", "body": "narrow", "seats": "178–220", "rangeKm": 6570, "firstFlight": 2017, "inProduction": true },
+    { "id": "737-max-10", "name": "Boeing 737 MAX 10", "icao": "B3XM", "family": "737", "maker": "Boeing", "body": "narrow", "seats": "188–230", "rangeKm": 6110, "firstFlight": 2021, "inProduction": true, "image": "/fleet/737max-mountains.webp" },
     { "id": "747-400", "name": "Boeing 747-400", "icao": "B744", "family": "747", "maker": "Boeing", "body": "wide", "seats": "~416", "rangeKm": 13450, "firstFlight": 1988, "inProduction": false },
     { "id": "747-8", "name": "Boeing 747-8", "icao": "B748", "family": "747", "maker": "Boeing", "body": "wide", "seats": "~410", "rangeKm": 14320, "firstFlight": 2010, "inProduction": false },
     { "id": "757-200", "name": "Boeing 757-200", "icao": "B752", "family": "757", "maker": "Boeing", "body": "narrow", "seats": "~200", "rangeKm": 7250, "firstFlight": 1982, "inProduction": false },

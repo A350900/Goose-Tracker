@@ -22,7 +22,7 @@ export function Home() {
   return (
     <>
       <div className="home-top">
-        <TopNav overlay />
+        <TopNav />
         <HeroSlideshow>
           <h1 className="hero-title">
             Every airliner,

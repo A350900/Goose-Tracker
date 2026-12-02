@@ -49,7 +49,6 @@ export function HeroSlideshow({ children }: { children: ReactNode }) {
       <div className="hero-controls container">
         <Link href={slide.href} className="hero-caption" aria-live="polite">
           <strong>{slide.title}</strong>
-          <span>{slide.caption}</span>
         </Link>
         <div className="hero-buttons">
           <div className="hero-dots" role="tablist" aria-label="Choose slide">

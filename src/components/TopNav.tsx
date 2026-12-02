@@ -8,12 +8,11 @@ const LINKS = [
   { href: '/search', label: 'Registrations' },
 ]
 
-/** `overlay`: transparent, on top of the homepage slideshow. */
-export function TopNav({ overlay = false }: { overlay?: boolean }) {
+export function TopNav() {
   const { path } = useLocation()
   const [open, setOpen] = useState(false)
   return (
-    <header className={`nav${overlay ? ' nav-overlay' : ''}`}>
+    <header className="nav">
       <div className="container nav-inner">
         <Link href="/" className="nav-logo" aria-label="Goose Tracker home">
           <img src="/brand/logo-light.webp" alt="Goose Tracker" width={1834} height={344} />
