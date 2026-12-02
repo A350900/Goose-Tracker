@@ -19,7 +19,8 @@ export function Home() {
   const airports = useApi<Airport[]>('/api/airports')
   const now = useMinuteClock()
 
-  const top = airlines.data?.slice(0, 10) ?? []
+  // top 30; the list box shows 10 at a time and scrolls
+  const top = airlines.data?.slice(0, 30) ?? []
   const max = top[0]?.total ?? 1
   // Types with a photo in public/fleet that someone flies; one card per photo
   // (types sharing an ICAO code, like the A321neo and A321XLR, share one).
@@ -28,7 +29,7 @@ export function Home() {
     .sort((a, b) => b.total - a.total)
     .filter((t, i, all) => all.findIndex((x) => x.image === t.image) === i)
   // The airline hubs that rank highest among the world's busiest airports
-  const busiest = (airports.data ?? []).filter((a) => a.rank).sort((a, b) => a.rank! - b.rank!).slice(0, 10)
+  const busiest = (airports.data ?? []).filter((a) => a.rank).sort((a, b) => a.rank! - b.rank!).slice(0, 30)
 
   return (
     <>

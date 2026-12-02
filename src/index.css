@@ -176,7 +176,13 @@ main > .section:first-child { padding-top: 36px; }
 .more { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; color: var(--plum); }
 .more:hover { color: #c4502f; }
 
-.ranking { background: var(--paper); border-radius: var(--radius); box-shadow: var(--shadow); padding: 8px; }
+.ranking { background: var(--paper); border-radius: var(--radius); box-shadow: var(--shadow); padding: 8px;
+  /* show 10 rows (plus the headings) and scroll for the rest */
+  --row: 56px; max-height: calc(16px + 28px + var(--row) * 10); overflow-y: auto; overscroll-behavior: contain;
+  scrollbar-width: thin; scrollbar-color: #2a184033 transparent; }
+.ranking-airports { --row: 52px; }
+.ranking > li:not(.ranking-head) > a { height: var(--row); }
+.ranking-head { position: sticky; top: -8px; z-index: 1; background: var(--paper); height: 28px; box-shadow: 0 -8px 0 var(--paper); }
 .ranking a, .ranking-head { display: grid; grid-template-columns: 36px minmax(280px, 1.4fr) 150px 1.4fr 70px; align-items: center; gap: 16px; padding: 12px 14px; border-radius: 12px; }
 .ranking-head { padding-top: 8px; padding-bottom: 6px; font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
 .ranking-hubs { display: flex; gap: 4px; }
