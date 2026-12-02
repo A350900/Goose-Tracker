@@ -89,6 +89,7 @@ export function Home() {
                   <span className="ranking-pos">{i + 1}</span>
                   <span className="ranking-name">
                     <AirlineLogo code={a.icao} name={a.name} color={a.color} variant="inline" />
+                    <span className="ranking-airport-code ranking-iata">{a.iata}</span>
                     {a.name}
                     <small>{a.country}</small>
                   </span>

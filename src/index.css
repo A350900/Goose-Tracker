@@ -198,7 +198,7 @@ main > .section:first-child { padding-top: 36px; }
 .ranking-airports { --row: 52px; }
 .ranking > li:not(.ranking-head) > a { height: var(--row); }
 .ranking-head { position: sticky; top: -8px; z-index: 1; background: var(--paper); height: 28px; box-shadow: 0 -8px 0 var(--paper); }
-.ranking a, .ranking-head { display: grid; grid-template-columns: 36px minmax(280px, 1.4fr) 150px 1.4fr 70px; align-items: center; gap: 16px; padding: 12px 14px; border-radius: 12px; }
+.ranking a, .ranking-head { display: grid; grid-template-columns: 36px minmax(370px, 1.8fr) 150px 1.1fr 70px; align-items: center; gap: 16px; padding: 12px 14px; border-radius: 12px; }
 .ranking-head { padding-top: 8px; padding-bottom: 6px; font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
 .ranking-hubs { display: flex; gap: 4px; }
 .ranking-hubs b { font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 12px; font-weight: 600; padding: 3px 6px; border-radius: 6px; background: #2a18400d; color: var(--ink); }
@@ -210,6 +210,8 @@ main > .section:first-child { padding-top: 36px; }
 .ranking-airport-logo .airport-logo { max-height: 28px; max-width: 56px; }
 .ranking-airport-logo .airport-logo-none svg { width: 20px; height: 20px; }
 .ranking-airport-code { font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-weight: 700; color: #c4502f; margin-right: 10px; }
+/* airline IATA codes are 2 characters: same width for all so the names line up */
+.ranking-iata { display: inline-block; min-width: 2.4ch; }
 .ranking-airports .ranking-hubs b:first-child { background: #2a18400d; color: var(--ink); }
 .ranking-time { font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-weight: 600; }
 .ranking-note { font-size: 12px; margin-top: 10px; }
@@ -283,13 +285,15 @@ main > .section:first-child { padding-top: 36px; }
 .ranking-airport-logo .airport-logo { max-height: 28px; max-width: 56px; }
 .ranking-airport-logo .airport-logo-none svg { width: 20px; height: 20px; }
 .ranking-airport-code { font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-weight: 700; color: #c4502f; margin-right: 10px; }
+/* airline IATA codes are 2 characters: same width for all so the names line up */
+.ranking-iata { display: inline-block; min-width: 2.4ch; }
 .ranking-airports .ranking-hubs b:first-child { background: #2a18400d; color: var(--ink); }
 .ranking-time { font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-weight: 600; }
 .ranking-note { font-size: 12px; margin-top: 10px; }
 .airline-where .sep { margin: 0 6px; }
 .ranking a:hover { background: var(--page); }
 .ranking-pos { font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; }
-.ranking-name { display: flex; align-items: center; font-weight: 600; min-width: 0; }
+.ranking-name { display: flex; align-items: center; font-weight: 600; min-width: 0; white-space: nowrap; }
 .ranking-name small { color: var(--muted); font-weight: 400; margin-left: 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .ranking-bar, .bar { display: block; height: 10px; background: #2a18400d; border-radius: 999px; overflow: hidden; }
 .ranking-bar span, .bar span { display: block; height: 100%; background: var(--coral); border-radius: 999px; }
