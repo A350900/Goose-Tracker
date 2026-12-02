@@ -12,7 +12,14 @@ export function HeroSlideshow({ children }: { children: ReactNode }) {
     () => (images ? SLIDES.filter((s) => images[s.icao.toUpperCase()]).map((s) => ({ ...s, src: images[s.icao.toUpperCase()] })) : []),
     [images],
   )
-  const [index, setIndex] = useState(0)
+  // `leaving` is the slide fading out: it keeps its zoom going until the fade ends.
+  // It changes in the same update as `index`, so that slide never loses its animation.
+  const [{ index, leaving }, setPos] = useState<{ index: number; leaving: number | null }>({ index: 0, leaving: null })
+  useEffect(() => {
+    if (leaving === null) return
+    const t = setTimeout(() => setPos((p) => ({ ...p, leaving: null })), 1300)
+    return () => clearTimeout(t)
+  }, [index, leaving])
   const [paused, setPaused] = useState(() => matchMedia('(prefers-reduced-motion: reduce)').matches)
   // Paused automatically while the browser tab is in the background (timers there are
   // throttled, so the photo would otherwise sit still for a while after coming back).
@@ -23,7 +30,14 @@ export function HeroSlideshow({ children }: { children: ReactNode }) {
     return () => document.removeEventListener('visibilitychange', on)
   }, [])
   const n = slides.length
-  const go = useCallback((i: number) => n && setIndex(((i % n) + n) % n), [n])
+  const go = useCallback(
+    (i: number) => {
+      if (!n) return
+      const next = ((i % n) + n) % n
+      setPos((p) => (p.index === next ? p : { index: next, leaving: p.index }))
+    },
+    [n],
+  )
 
   // Advance on a timer. Pausing (the button, or the tab going to the background) freezes the
   // countdown; resuming continues where it stopped. A new slide gets a full interval.
@@ -61,7 +75,7 @@ export function HeroSlideshow({ children }: { children: ReactNode }) {
             key={`${s.icao}-${i}`}
             src={s.src}
             alt=""
-            className={`hero-slide${i === index ? ' is-active' : ''}`}
+            className={`hero-slide${i === index ? ' is-active' : i === leaving ? ' is-leaving' : ''}`}
             style={{ objectPosition: s.focus }}
             fetchPriority={i === 0 ? 'high' : 'low'}
             aria-hidden={i !== index}
