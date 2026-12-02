@@ -37,6 +37,9 @@
     { "id": "787-8", "name": "Boeing 787-8", "icao": "B788", "family": "787", "maker": "Boeing", "body": "wide", "seats": "~248", "rangeKm": 13530, "firstFlight": 2009, "inProduction": true },
     { "id": "787-9", "name": "Boeing 787-9", "icao": "B789", "family": "787", "maker": "Boeing", "body": "wide", "seats": "~296", "rangeKm": 14010, "firstFlight": 2013, "inProduction": true },
     { "id": "787-10", "name": "Boeing 787-10", "icao": "B78X", "family": "787", "maker": "Boeing", "body": "wide", "seats": "~336", "rangeKm": 11730, "firstFlight": 2017, "inProduction": true },
-    { "id": "atr72", "name": "ATR 72-600", "icao": "AT76", "family": "ATR", "maker": "ATR", "body": "regional", "seats": "~70", "rangeKm": 1400, "firstFlight": 2009, "inProduction": true }
+    { "id": "atr72", "name": "ATR 72-600", "icao": "AT76", "family": "ATR", "maker": "ATR", "body": "regional", "seats": "~70", "rangeKm": 1400, "firstFlight": 2009, "inProduction": true },
+    { "id": "e190", "name": "Embraer E190", "icao": "E190", "family": "E-Jet", "maker": "Embraer", "body": "regional", "seats": "~100", "rangeKm": 4500, "firstFlight": 2004, "inProduction": false },
+    { "id": "arj21", "name": "COMAC ARJ21-700", "icao": "AJ27", "family": "ARJ21", "maker": "COMAC", "body": "regional", "seats": "78–90", "rangeKm": 3700, "firstFlight": 2008, "inProduction": true },
+    { "id": "c919", "name": "COMAC C919", "icao": "C919", "family": "C919", "maker": "COMAC", "body": "narrow", "seats": "158–192", "rangeKm": 4075, "firstFlight": 2017, "inProduction": true }
   ]
 }

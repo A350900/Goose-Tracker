@@ -27,11 +27,67 @@ let stamp = ''
 
 const mtime = (f: string) => (existsSync(f) ? statSync(f).mtimeMs : 0)
 
+/** Reads a JSON data file; on a syntax error, says where it is. */
+function readJson(file: string) {
+  const text = readFileSync(file, 'utf8')
+  try {
+    return JSON.parse(text)
+  } catch (err) {
+    const pos = Number((err as Error).message.match(/position (\d+)/)?.[1])
+    const line = Number.isFinite(pos) ? text.slice(0, pos).split('\n').length : null
+    throw new Error(`${file.slice(DATA.length + 1)}${line ? ` line ${line}` : ''}: ${(err as Error).message}`)
+  }
+}
+
+const REGIONS = new Set(['North America', 'Europe', 'Middle East', 'Asia-Pacific', 'Latin America', 'Africa'])
+
+/** Problems in hand-edited airline entries, as readable sentences. */
+function check(airlines: Airline[], typeIds: Set<string>): string[] {
+  const problems: string[] = []
+  const seen = new Map<string, string>()
+  airlines.forEach((a, i) => {
+    const who = a?.name ? `${a.name}` : `airline #${i + 1}`
+    for (const f of ['icao', 'iata', 'name', 'country', 'region', 'hub', 'color'] as const) {
+      if (typeof a?.[f] !== 'string' || !a[f]) problems.push(`${who}: "${f}" is missing`)
+    }
+    if (a?.icao && !/^[A-Z0-9]{3}$/.test(a.icao)) problems.push(`${who}: "icao" should be 3 capital letters, like "DAL" (got "${a.icao}")`)
+    if (a?.region && !REGIONS.has(a.region)) problems.push(`${who}: "region" should be one of ${[...REGIONS].join(', ')} (got "${a.region}")`)
+    if (a?.icao) {
+      if (seen.has(a.icao)) problems.push(`${who}: ICAO code ${a.icao} is also used by ${seen.get(a.icao)}`)
+      seen.set(a.icao, who)
+    }
+    if (!a?.fleet || typeof a.fleet !== 'object') problems.push(`${who}: "fleet" is missing`)
+    else
+      for (const [id, n] of Object.entries(a.fleet)) {
+        if (!typeIds.has(id)) problems.push(`${who}: unknown aircraft "${id}" in fleet (use an "id" from data/types.json)`)
+        if (typeof n !== 'number' || n < 0) problems.push(`${who}: "${id}" should be a number`)
+      }
+  })
+  return problems
+}
+
 function load(): Db {
   const key = Object.values(FILES).map(mtime).join('|')
   if (db && key === stamp) return db
-  const a = JSON.parse(readFileSync(FILES.airlines, 'utf8'))
-  const t = JSON.parse(readFileSync(FILES.types, 'utf8'))
+  stamp = key
+  let a, t
+  try {
+    a = readJson(FILES.airlines)
+    t = readJson(FILES.types)
+  } catch (err) {
+    console.error(`[data] ${(err as Error).message}`)
+    if (db) {
+      console.error('[data] keeping the previous data until this is fixed')
+      return db
+    }
+    throw err
+  }
+  const typeIds = new Set<string>(t.types.map((x: AircraftType) => x.id))
+  const problems = check(a.airlines, typeIds)
+  for (const p of problems) console.warn(`[data] ${p}`)
+  // Leave out entries that would break pages; everything else still shows.
+  const airlines = (a.airlines as Airline[]).filter((x) => x?.icao && x.name && x.fleet && typeof x.fleet === 'object')
+  for (const x of airlines) x.fleet = Object.fromEntries(Object.entries(x.fleet).filter(([id, n]) => typeIds.has(id) && typeof n === 'number'))
   let aircraft: Aircraft[] = []
   let aircraftSource: string | null = null
   if (existsSync(FILES.aircraft)) {
@@ -43,9 +99,8 @@ function load(): Db {
       console.warn(`[data] could not read ${FILES.aircraft}: ${(err as Error).message}`)
     }
   }
-  db = { asOf: a.asOf, airlines: a.airlines, types: t.types, typeById: new Map(t.types.map((x: AircraftType) => [x.id, x])), aircraft, aircraftSource }
-  stamp = key
-  console.log(`[data] ${db.airlines.length} airlines, ${db.types.length} types, ${aircraft.length} registrations`)
+  db = { asOf: a.asOf, airlines, types: t.types, typeById: new Map(t.types.map((x: AircraftType) => [x.id, x])), aircraft, aircraftSource }
+  console.log(`[data] ${db.airlines.length} airlines, ${db.types.length} types, ${aircraft.length} registrations${problems.length ? ` (${problems.length} problem${problems.length > 1 ? 's' : ''} above)` : ''}`)
   return db
 }
 

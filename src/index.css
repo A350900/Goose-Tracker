@@ -15,11 +15,10 @@
   --line: #2a184024;
   --radius: 16px;
   --shadow: 0 1px 2px #2a18400d, 0 8px 24px #2a18400f;
-  font-family: 'Inter Variable', Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-family: 'Space Grotesk Variable', 'Space Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
   color: var(--ink);
   background: var(--plum);
   -webkit-font-smoothing: antialiased;
-  font-feature-settings: 'cv11', 'ss01';
 }
 * { box-sizing: border-box; }
 body { margin: 0; }
@@ -72,7 +71,7 @@ code { font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 0.9em;
 .hero-bottom { position: absolute; left: 0; right: 0; bottom: 76px; z-index: 2; display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; pointer-events: none; }
 .hero-bottom > * { pointer-events: auto; }
 .hero-content { max-width: 540px; flex: 1 1 auto; }
-.hero-title { font-size: clamp(32px, 4.2vw, 52px); line-height: 1; letter-spacing: -0.035em; font-weight: 800; }
+.hero-title { font-size: clamp(32px, 4.2vw, 52px); line-height: 1; letter-spacing: -0.035em; font-weight: 700; }
 .hero-title em { color: var(--coral); font-style: normal; }
 .hero-sub { margin: 12px 0 20px; font-size: 16px; opacity: 0.9; max-width: 480px; }
 .hero-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
@@ -109,7 +108,7 @@ code { font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 0.9em;
 /* ---------------------------------------------------------------- stats strip */
 .stats { position: relative; z-index: 5; display: grid; grid-template-columns: repeat(4, 1fr); margin-top: -44px; border-radius: var(--radius); overflow: hidden; background: #4a3563; gap: 1px; box-shadow: 0 20px 40px #1d102e55; }
 .stats > div { background: var(--plum-2); color: var(--cream); padding: 22px 26px; }
-.stats dd { font-size: clamp(26px, 3vw, 34px); font-weight: 800; color: var(--coral); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.stats dd { font-size: clamp(26px, 3vw, 34px); font-weight: 700; color: var(--coral); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
 .stats dt { font-size: 14px; opacity: 0.8; }
 .stats dd { order: -1; }
 .stats > div { display: flex; flex-direction: column; }
@@ -195,7 +194,7 @@ code { font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 0.9em;
 .airline-hero-row { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; }
 .mini-stats { display: flex; gap: 28px; }
 .mini-stats div { display: flex; flex-direction: column-reverse; }
-.mini-stats dd { font-size: 28px; font-weight: 800; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.mini-stats dd { font-size: 28px; font-weight: 700; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
 .mini-stats dt { font-size: 13px; color: var(--muted); }
 
 .card { background: var(--paper); border-radius: var(--radius); box-shadow: var(--shadow); padding: 24px; margin-bottom: 20px; overflow-x: auto; }
