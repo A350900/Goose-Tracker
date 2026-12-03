@@ -117,30 +117,32 @@ code { font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 0.9em;
 
 /* ---------------------------------------------------------------- nav */
 .nav { background: var(--plum); color: var(--cream); position: relative; z-index: 10; border-bottom: 1px solid #ffffff14; }
-.nav-inner { display: flex; align-items: center; gap: 4px; height: 56px; max-width: none; padding: 0 20px; }
+/* Top bar spacing is fluid: tighter on laptop screens, roomier on wide desktops,
+   so all the clocks fit from ~1280px wide upward. */
+.nav-inner { display: flex; align-items: center; gap: 4px; height: 56px; max-width: none; padding: 0 clamp(12px, 1.2vw, 28px); }
 .nav-logo { display: block; }
-.nav-logo img { height: 32px; width: auto; }
-.nav-logo { flex: none; padding-right: 16px; margin-right: 6px; border-right: 1px solid #ffffff1f; }
-.nav nav { display: flex; gap: 8px; flex: none; }
-.nav-btn { display: inline-flex; align-items: center; gap: 7px; height: 36px; padding: 0 14px; border-radius: 10px; font-size: 14px; font-weight: 600;
+.nav-logo img { height: clamp(26px, 2.2vw, 32px); width: auto; }
+.nav-logo { flex: none; padding-right: clamp(10px, 1vw, 20px); margin-right: clamp(2px, 0.4vw, 8px); border-right: 1px solid #ffffff1f; }
+.nav nav { display: flex; gap: clamp(4px, 0.45vw, 10px); flex: none; }
+.nav-btn { display: inline-flex; align-items: center; gap: clamp(4px, 0.4vw, 8px); height: 36px; padding: 0 clamp(8px, 0.85vw, 16px); border-radius: 10px; font-size: clamp(13px, 0.95vw, 14.5px); font-weight: 600;
   background: #ffffff10; border: 1px solid #ffffff22; color: var(--cream); transition: background 0.15s, border-color 0.15s; }
 .nav-btn svg { width: 16px; height: 16px; color: var(--coral); flex: none; }
 .nav-btn:hover { background: #ffffff1c; border-color: #ffffff40; }
 .nav-btn.is-current { background: var(--coral); border-color: var(--coral); color: var(--plum); }
 .nav-btn.is-current svg { color: var(--plum); }
-.theme-toggle { width: 36px; padding: 0; justify-content: center; margin-left: 8px; flex: none; }
+.theme-toggle { width: 36px; padding: 0; justify-content: center; margin-left: clamp(4px, 0.45vw, 10px); flex: none; }
 .theme-toggle svg { width: 17px; height: 17px; }
 
 /* World clocks (as in Yún Traffic): clocks that don't fit wrap onto a hidden
    second row, so narrow windows drop whole clocks rather than cutting one off. */
-.clocks { flex: 1; display: flex; flex-wrap: wrap; align-items: center; column-gap: 2px; height: 40px; overflow: hidden; min-width: 0; margin-right: 12px; }
-.clock { display: flex; flex-direction: column; justify-content: center; height: 40px; padding: 0 9px; line-height: 1.15; }
+.clocks { flex: 1; display: flex; flex-wrap: wrap; align-items: center; column-gap: 0; height: 40px; overflow: hidden; min-width: 0; margin-right: clamp(6px, 0.8vw, 16px); }
+.clock { display: flex; flex-direction: column; justify-content: center; height: 40px; padding: 0 clamp(5px, 0.65vw, 13px); line-height: 1.15; }
 .clock + .clock { border-left: 1px solid #ffffff1f; }
-.clock-label { font-size: 10.5px; font-weight: 500; letter-spacing: 0.1em; color: #fff4ee99; }
-.clock-time { font-size: 15px; font-weight: 500; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.clock-label { font-size: clamp(9.5px, 0.75vw, 11px); font-weight: 500; letter-spacing: 0.1em; color: #fff4ee99; }
+.clock-time { font-size: clamp(13px, 1.05vw, 16px); font-weight: 500; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .clock-time sup { font-size: 9px; margin-left: 2px; color: var(--coral-2); font-weight: 400; }
 .clock-utc .clock-label { color: var(--coral); }
-.clock-utc .clock-time { font-size: 17px; font-weight: 600; }
+.clock-utc .clock-time { font-size: clamp(14.5px, 1.2vw, 18px); font-weight: 600; }
 .nav-toggle { display: none; }
 
 /* ---------------------------------------------------------------- hero slideshow */
