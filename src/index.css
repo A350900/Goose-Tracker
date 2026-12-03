@@ -491,6 +491,13 @@ main > .section:first-child { padding-top: 36px; }
 .type-thumb { flex: none; display: grid; place-items: center; width: 132px; height: 52px; color: var(--muted); }
 .type-thumb img { width: 100%; height: 100%; object-fit: contain; object-position: center; }
 .type-thumb svg { width: 20px; height: 20px; opacity: 0.6; }
+.country-card-flag .flag { width: 64px; margin: 0; border-radius: 4px; box-shadow: 0 0 0 1px #00000026; }
+.country-card-flag { margin-bottom: 10px; }
+.country-card-name { font-size: 19px !important; }
+.country-card .airline-card-nums { margin-top: 12px; }
+.country-hero-flag { width: 120px !important; margin: 0 !important; border-radius: 6px !important; box-shadow: 0 0 0 1px #00000026 !important; }
+.stats .stat-link { background: var(--plum-2); color: var(--cream); padding: 22px 26px; display: flex; flex-direction: column; }
+.stats .stat-link:hover { background: #40285c; }
 .maker-logo { display: block; object-fit: contain; object-position: left center; opacity: 0; transition: opacity 0.2s; }
 .maker-logo.is-ready { opacity: 1; }
 .maker-badge { display: inline-grid; place-items: center; height: 48px; padding: 0 16px; border-radius: 10px; background: var(--strong-bg); color: var(--strong-fg); font-size: 22px; font-weight: 700; letter-spacing: 0.02em; }

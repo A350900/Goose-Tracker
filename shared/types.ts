@@ -119,3 +119,24 @@ export interface AirportDetail extends Airport {
   /** Aircraft in the fleets of airlines whose main hub this is */
   mainHubAircraft: number
 }
+
+/** A country with at least one airline on the site. */
+export interface Country {
+  /** ISO code, e.g. "US" */
+  code: string
+  name: string
+  region: Region
+  airlines: number
+  aircraft: number
+  /** hub airports located in this country */
+  hubs: number
+  /** airline ICAO codes, largest fleet first */
+  airlineCodes: string[]
+}
+
+export interface CountryDetail extends Country {
+  airlineList: AirlineSummary[]
+  hubList: Airport[]
+  /** aircraft types flown by this country's airlines, most aircraft first */
+  topTypes: { type: AircraftType; count: number }[]
+}

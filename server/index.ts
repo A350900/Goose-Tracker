@@ -40,6 +40,8 @@ const ROUTES: [RegExp, (m: RegExpMatchArray, url: URL) => unknown][] = [
   [/^\/api\/airlines$/, () => data.airlines()],
   [/^\/api\/airlines\/([A-Za-z0-9]{2,3})$/, (m) => data.airline(m[1])],
   [/^\/api\/airports$/, () => data.airports()],
+  [/^\/api\/countries$/, () => data.countries()],
+  [/^\/api\/countries\/([A-Za-z]{2})$/, (m) => data.country(m[1])],
   [/^\/api\/airports\/([A-Za-z]{3,4})$/, (m) => data.airport(m[1])],
   [/^\/api\/airport-photo\/([A-Za-z]{4})$/, (m) => ({ photo: airportPhoto(m[1].toUpperCase()) })],
   [/^\/api\/types$/, () => data.types()],

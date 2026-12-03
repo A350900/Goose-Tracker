@@ -58,7 +58,7 @@ export function Home() {
           <div><dt>Aircraft in fleets</dt><dd>{stats.data ? fmt(stats.data.aircraft) : '–'}</dd></div>
           <div><dt>Aircraft types</dt><dd>{stats.data ? fmt(stats.data.types) : '–'}</dd></div>
           <div><dt>Hubs</dt><dd>{stats.data ? fmt(stats.data.hubs) : '–'}</dd></div>
-          <div><dt>Countries</dt><dd>{stats.data ? fmt(stats.data.countries) : '–'}</dd></div>
+          <Link href="/countries" className="stat-link"><dt>Countries</dt><dd>{stats.data ? fmt(stats.data.countries) : '–'}</dd></Link>
         </dl>
         </div>
       </div>

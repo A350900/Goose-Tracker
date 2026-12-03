@@ -50,13 +50,14 @@ npm start          # serves the built site and the API on :8788 (PORT to change)
 | `/airlines/DAL` | One airline: fleet composition, fleet by type, registrations |
 | `/types`, `/types/a350-900` | Aircraft types, specs and operators |
 | `/airports`, `/airports/LAX` | Every airline hub: local time, world rank, which airlines are based there |
+| `/countries`, `/countries/JP` | Countries: airlines, hub airports and aircraft types per country |
 | `/search?q=…` | Airlines, types and registrations |
 | `/aircraft/N801NW` | One airframe (after `goose data`) |
 
 ## API
 
 `/api/stats`, `/api/airlines`, `/api/airlines/:icao`, `/api/types`, `/api/types/:id`,
-`/api/aircraft/:reg`, `/api/airports`, `/api/airports/:iata`, `/api/airport-photo/:icao`,
+`/api/aircraft/:reg`, `/api/airports`, `/api/airports/:iata`, `/api/countries`, `/api/countries/:iso`, `/api/airport-photo/:icao`,
 `/api/logos`, `/api/images`, `/api/search?q=`, `/api/health`. Shapes are in `shared/types.ts`.
 
 ## Project layout

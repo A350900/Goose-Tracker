@@ -11,6 +11,7 @@ export function Footer() {
             <Link href="/airlines">Airlines</Link>
             <Link href="/types">Aircraft types</Link>
             <Link href="/airports">Airports</Link>
+            <Link href="/countries">Countries</Link>
             <Link href="/search">Registrations</Link>
           </nav>
           <Link href="/" className="footer-goose" aria-label="Goose Tracker home">

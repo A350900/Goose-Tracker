@@ -3,7 +3,7 @@ import { existsSync, readFileSync, statSync } from 'node:fs'
 import { imageFor } from './images.ts'
 import { join } from 'node:path'
 import type {
-  Aircraft, Airline, AirlineDetail, AirlineSummary, AircraftType, Airport, AirportDetail, SearchResult, Stats, TypeDetail, TypeSummary,
+  Aircraft, Airline, AirlineDetail, AirlineSummary, AircraftType, Airport, AirportDetail, Country, CountryDetail, SearchResult, Stats, TypeDetail, TypeSummary,
 } from '../shared/types.ts'
 
 const DATA = join(import.meta.dirname, '..', 'data')
@@ -258,6 +258,45 @@ export function airport(code: string): AirportDetail | null {
     .map(({ airline, position }) => ({ airline: summarize(airline, d), position, hubs: airline.hubs.length }))
     .sort((x, y) => x.position - y.position || y.airline.total - x.airline.total)
   return { ...base, hubFor, mainHubAircraft: hubFor.filter((h) => h.position === 1).reduce((s, h) => s + h.airline.total, 0) }
+}
+
+// ---------------------------------------------------------------- countries
+
+/** Countries of the airlines on the site (by the airlines' countryCode). */
+export function countries(): Country[] {
+  const d = load()
+  const hubs = airports()
+  const byCode = new Map<string, Airline[]>()
+  for (const a of d.airlines) byCode.set(a.countryCode, [...(byCode.get(a.countryCode) ?? []), a])
+  return [...byCode]
+    .map(([code, list]) => {
+      const sorted = [...list].sort((x, y) => sum(y.fleet) - sum(x.fleet))
+      return {
+        code,
+        name: sorted[0].country,
+        region: sorted[0].region,
+        airlines: list.length,
+        aircraft: list.reduce((n, a) => n + sum(a.fleet), 0),
+        hubs: hubs.filter((h) => h.country === code).length,
+        airlineCodes: sorted.map((a) => a.icao),
+      }
+    })
+    .sort((x, y) => y.aircraft - x.aircraft)
+}
+
+export function country(code: string): CountryDetail | null {
+  const d = load()
+  const c = countries().find((x) => x.code === code.toUpperCase())
+  if (!c) return null
+  const list = d.airlines.filter((a) => a.countryCode === c.code)
+  const counts = new Map<string, number>()
+  for (const a of list) for (const [id, n] of Object.entries(a.fleet)) counts.set(id, (counts.get(id) ?? 0) + n)
+  return {
+    ...c,
+    airlineList: list.map((a) => summarize(a, d)).sort((x, y) => y.total - x.total),
+    hubList: airports().filter((h) => h.country === c.code).sort((x, y) => (x.rank ?? 999) - (y.rank ?? 999) || y.airlines - x.airlines),
+    topTypes: [...counts].map(([id, count]) => ({ type: d.typeById.get(id)!, count })).filter((x) => x.type).sort((x, y) => y.count - x.count),
+  }
 }
 
 export function health() {
