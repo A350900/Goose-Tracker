@@ -150,10 +150,13 @@ export function Home() {
               <span>Hub for</span>
               <span className="ranking-val">Local time</span>
             </li>
-            {busiest.map((a) => (
+            {busiest.map((a, i) => (
               <li key={a.iata}>
                 <Link href={`/airports/${a.iata}`}>
-                  <span className="ranking-pos">{a.rank}</span>
+                  <span className="ranking-pos ranking-pos-world">
+                    {i + 1}
+                    <small title="Rank among all the world's airports by passengers (2024)">#{a.rank} world</small>
+                  </span>
                   <span className="ranking-name">
                     <span className="ranking-airport-logo"><AirportLogo iata={a.iata} name={a.name} /></span>
                     <span className="ranking-airport-code">{a.iata}</span>
@@ -168,7 +171,7 @@ export function Home() {
               </li>
             ))}
           </ScrollList>
-          <p className="ranking-note muted">Ranked by passengers among the world's airports (approximate 2024 figures); only airports that are a hub for an airline on Goose Tracker are listed.</p>
+          <p className="ranking-note muted">The busiest airports that are a hub for an airline on Goose Tracker, by passengers (approximate 2024 figures). The tag shows each airport's rank among all the world's airports.</p>
         </section>
 
         <section className="container section">

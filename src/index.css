@@ -282,6 +282,9 @@ main > .section:first-child { padding-top: 36px; }
 .ranking-iata { display: inline-block; min-width: 2.4ch; }
 .ranking-airports .ranking-hubs b:first-child { background: var(--tint); color: var(--ink); }
 .ranking-time { font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-weight: 600; }
+.ranking-head span { white-space: nowrap; }
+.ranking-pos-world { display: flex; flex-direction: column; line-height: 1.15; }
+.ranking-pos-world small { font-size: 10px; font-weight: 600; color: var(--accent-text); white-space: nowrap; }
 .ranking-note { font-size: 12px; margin-top: 10px; }
 .airline-where .sep { margin: 0 8px; opacity: 0.45; }
 .nowrap { white-space: nowrap; }
