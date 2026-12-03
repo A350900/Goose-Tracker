@@ -22,14 +22,14 @@ export function Home() {
   const airports = useApi<Airport[]>('/api/airports')
   const now = useMinuteClock()
 
-  // top 30; the list box shows 10 at a time and scrolls
-  const top = airlines.data?.slice(0, 30) ?? []
+  // top 50; the list box shows 10 at a time and scrolls
+  const top = airlines.data?.slice(0, 50) ?? []
   const max = top[0]?.total ?? 1
   // "Who flies what" tiles: the list in config/tiles.ts, pictures from public/fleet/
   const tilePics = useApi<Record<string, string>>('/api/images/tiles').data ?? {}
   const tiles = TILES.map((id) => (types.data ?? []).find((t) => t.id === id)).filter((t): t is TypeSummary => !!t)
   // The airline hubs that rank highest among the world's busiest airports
-  const busiest = (airports.data ?? []).filter((a) => a.rank).sort((a, b) => a.rank! - b.rank!).slice(0, 30)
+  const busiest = (airports.data ?? []).filter((a) => a.rank).sort((a, b) => a.rank! - b.rank!).slice(0, 50)
 
   return (
     <>
