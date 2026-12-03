@@ -214,10 +214,6 @@ code { font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 0.9em;
 
 /* The walking goose (public/brand/goose-coral.png: the footer goose without its line and text) */
 .goose-walker { display: block; height: auto; pointer-events: none; user-select: none; }
-.goose-on-nav { width: 32px; align-self: flex-end; flex: none; }
-/* two geese facing each other, between the clocks and the menu */
-.goose-nav-right { margin: 0 0 0 8px; }
-.goose-nav-left { margin: 0 22px 0 26px; transform: scaleX(-1); }
 /* Geese on top of the stats bar: only in the open stretch right of the
    headline and search (which end before ~50% of the width), unevenly spaced.
    The hero text and controls sit 48px above the bar, so the geese never touch them. */
@@ -524,7 +520,6 @@ main > .section:first-child { padding-top: 36px; }
 @media (max-width: 820px) {
   .nav-toggle { display: inline-grid; }
   .clocks { display: none; }
-  .goose-nav-right { margin-left: auto; }
   .nav-toggle { margin-left: auto; }
   .nav nav { display: none; position: absolute; top: 52px; right: 12px; flex-direction: column; background: var(--plum-2); padding: 8px; border-radius: 14px; min-width: 200px; box-shadow: 0 16px 40px #0006; }
   .nav nav.is-open { display: flex; }

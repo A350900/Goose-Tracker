@@ -22,9 +22,6 @@ export function TopNav() {
           <img src="/brand/logo-light.webp" alt="Goose Tracker" width={1834} height={344} />
         </Link>
         <WorldClocks />
-        {/* two walking geese facing each other, feet on the bottom edge of the bar */}
-        <img className="goose-walker goose-on-nav goose-nav-right" src="/brand/goose-coral.png" alt="" width={103} height={120} />
-        <img className="goose-walker goose-on-nav goose-nav-left" src="/brand/goose-coral.png" alt="" width={103} height={120} />
         <button className="icon-btn nav-toggle" aria-label="Menu" aria-expanded={open} onClick={() => setOpen((o) => !o)}>
           <Menu />
         </button>
