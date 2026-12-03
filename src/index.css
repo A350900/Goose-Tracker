@@ -121,7 +121,7 @@ code { font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 0.9em;
    so all the clocks fit from ~1280px wide upward. */
 .nav-inner { display: flex; align-items: center; gap: 4px; height: 56px; max-width: none; padding: 0 clamp(12px, 1.2vw, 28px); }
 .nav-logo { display: block; }
-.nav-logo img { height: clamp(26px, 2.2vw, 32px); width: auto; }
+.nav-logo img { height: 32px; width: auto; }
 .nav-logo { flex: none; padding-right: clamp(10px, 1vw, 20px); margin-right: clamp(2px, 0.4vw, 8px); border-right: 1px solid #ffffff1f; }
 .nav nav { display: flex; gap: clamp(4px, 0.45vw, 10px); flex: none; }
 .nav-btn { display: inline-flex; align-items: center; gap: clamp(4px, 0.4vw, 8px); height: 36px; padding: 0 clamp(8px, 0.85vw, 16px); border-radius: 10px; font-size: clamp(13px, 0.95vw, 14.5px); font-weight: 600;
