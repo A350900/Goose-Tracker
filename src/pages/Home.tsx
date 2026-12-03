@@ -148,7 +148,7 @@ export function Home() {
               <span>Airport</span>
               <span>City</span>
               <span>Hub for</span>
-              <span className="ranking-val">Local time</span>
+              <span className="ranking-val">Time</span>
             </li>
             {busiest.map((a, i) => (
               <li key={a.iata}>
@@ -164,7 +164,9 @@ export function Home() {
                   </span>
                   <span className="ranking-city"><Flag code={a.country} />{a.city}, {countryName(a.country)}</span>
                   <span className="ranking-hubs">
-                    {a.airlineCodes.map((c) => <b key={c}>{c}</b>)}
+                    {/* up to 4 codes; with more, 3 codes and "+N" (hover for the rest) */}
+                    {a.airlineCodes.slice(0, a.airlineCodes.length > 4 ? 3 : 4).map((c) => <b key={c}>{c}</b>)}
+                    {a.airlineCodes.length > 4 && <i className="more-codes" title={a.airlineCodes.slice(3).join(', ')}>+{a.airlineCodes.length - 3}</i>}
                   </span>
                   <span className="ranking-val ranking-time">{timeIn(a.tz, now)}</span>
                 </Link>
