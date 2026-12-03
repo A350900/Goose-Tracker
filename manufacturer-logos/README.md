@@ -11,4 +11,4 @@ Put manufacturer logos here; they show on each aircraft type page.
 
 The manufacturers are the `maker` values in `data/types.json`.
 
-Files you put here stay on your computer: they aren't uploaded to GitHub.
+Files you put here are uploaded to GitHub with the rest of the project (after `git add`, `git commit`, `git push`), so every computer running Goose Tracker gets them.

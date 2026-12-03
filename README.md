@@ -75,22 +75,22 @@ scripts/         goose.mjs (the `goose` command), import-opensky.mjs
 Name files after the aircraft: ICAO type code (`A35K.webp`) or type id (`777-300ER.png`); .webp/.jpg/.png.
 - `public/fleet/`: the homepage "Who flies what" tiles. Which tiles appear: `src/config/tiles.ts`.
 - `public/slideshow/`: the homepage slideshow. Which slides: `src/config/slides.ts`.
-- `aircraft-images/`: one picture per type for the Aircraft types page (not uploaded to GitHub).
+- `aircraft-images/`: one picture per type for the Aircraft types page.
 
 **Airline logos:** downloaded from Wikipedia (Wikimedia Commons, found through Wikidata by
 ICAO code) in the background and kept in `.cache/media/` on your computer, same as Yún Traffic.
 Missing one? Put it in `logos/` named by the airline's ICAO code (`logos/VOI.png`) or by its
-Wikipedia file name. See `logos/README.md`. Neither folder is uploaded to GitHub.
+Wikipedia file name. See `logos/README.md`. Your own logos are uploaded to GitHub with the project; downloaded ones stay in `.cache/`.
 
 **Country flags:** `public/flags/<code>.svg` (all countries, from [flag-icons](https://github.com/lipis/flag-icons),
 MIT). Airlines say which flag to use with `countryCode` in `data/airlines.json`; airports use their country.
 
 **Airport logos:** your own files in `airport-logos/`, named by IATA or ICAO code (`LAX.svg`,
 `KLAX.svg`) or by Wikipedia file name (`Heathrow_Logo.svg`); Wikipedia's logo is the fallback.
-See `airport-logos/README.md`. Not uploaded to GitHub.
+See `airport-logos/README.md`.
 
 **Manufacturer logos:** `manufacturer-logos/Airbus.svg`, `Boeing.png`… (named after the maker; shown on
-each aircraft type page). See `manufacturer-logos/README.md`. Not uploaded to GitHub.
+each aircraft type page). See `manufacturer-logos/README.md`.
 
 **Airport photos:** downloaded from Wikimedia Commons the same way (an airport's main image on
 Wikidata). Your own photo wins: `custom-media/airport-photos/<ICAO>.jpg`, e.g. `KLAX.jpg`.

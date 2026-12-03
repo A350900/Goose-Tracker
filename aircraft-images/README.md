@@ -9,7 +9,7 @@ One picture per aircraft type, shown on the site's Aircraft types page.
 
 Each type's code and id are on its page and in `data/types.json`.
 
-Files you put here stay on your computer: they aren't uploaded to GitHub.
+Files you put here are uploaded to GitHub with the rest of the project (after `git add`, `git commit`, `git push`), so every computer running Goose Tracker gets them.
 
 The homepage uses two other folders, so changing pictures here never affects it:
 `public/fleet/` (the "Who flies what" tiles) and `public/slideshow/` (the slideshow).

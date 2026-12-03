@@ -3,7 +3,7 @@
 //   public/fleet/      the homepage "Who flies what" tiles     -> /fleet/<file>
 //   public/slideshow/  the homepage slideshow                  -> /slideshow/<file>
 //   aircraft-images/   one picture per aircraft type, shown on
-//                      the Aircraft types page (not uploaded)  -> /api/aircraft-image/<file>
+//                      the Aircraft types page                 -> /api/aircraft-image/<file>
 //
 // Name each file after the aircraft: its ICAO type code (A35K.webp, B789.jpg) or, for a
 // type that shares a code with another, its type id (777-300ER.png; the type id beats the

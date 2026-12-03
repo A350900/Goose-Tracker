@@ -20,7 +20,7 @@ import { join } from 'node:path'
  * downloaded from Wikipedia (China_Eastern_Airlines_logo.svg); any case,
  * .png/.svg/.jpg/.jpeg/.webp. Also read: custom-media/<kind>/<CODE>.<ext>.
  * Useful where Commons has no free version (detailed logos are often
- * copyrighted, so they aren't on Commons). These folders aren't uploaded to GitHub.
+ * copyrighted, so they aren't on Commons). These folders are uploaded to GitHub with the project.
  */
 
 const UA = { 'User-Agent': 'goose-tracker/0.1 (+https://github.com/A350900/Goose-Tracker)' }

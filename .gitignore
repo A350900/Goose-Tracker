@@ -12,19 +12,6 @@ logs
 # Downloaded by `goose data` / `npm run data:import` (large; rebuilt on each computer)
 data/generated/
 
-# Your own airline logos (only the README is in git); downloaded ones live in .cache/
-logos/*
-!logos/README.md
-custom-media/
-
-# Your own airport logos (only the README is in git)
-airport-logos/*
-!airport-logos/README.md
-
-# Your own manufacturer logos (only the README is in git)
-manufacturer-logos/*
-!manufacturer-logos/README.md
-
-# Your own aircraft type pictures (only the README is in git)
-aircraft-images/*
-!aircraft-images/README.md
+# Your own logos and pictures (logos/, airport-logos/, manufacturer-logos/,
+# aircraft-images/, custom-media/, public/...) ARE uploaded, so every computer gets them.
+# Logos downloaded from Wikipedia live in .cache/ (above) and download on each computer.

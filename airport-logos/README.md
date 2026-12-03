@@ -15,4 +15,4 @@ Put airport logos here. They work like the airline logos in `logos/`.
 
 Every hub airport is listed on the site's Airports page, with its code.
 
-Files you put here stay on your computer: they aren't uploaded to GitHub.
+Files you put here are uploaded to GitHub with the rest of the project (after `git add`, `git commit`, `git push`), so every computer running Goose Tracker gets them.

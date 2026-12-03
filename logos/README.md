@@ -18,4 +18,4 @@ For an airline it can't find a logo for, put one here.
 Each airline's ICAO code is on its card on the Airlines page (the second, grey code).
 `npm run logos` lists every airline that still has no logo, and why.
 
-Files you put here stay on your computer: they aren't uploaded to GitHub.
+Files you put here are uploaded to GitHub with the rest of the project (after `git add`, `git commit`, `git push`), so every computer running Goose Tracker gets them.
