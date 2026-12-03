@@ -6,6 +6,7 @@
 //   goose stop     stop it
 //   goose status   is it running?
 //   goose update   get the latest changes from GitHub right now
+//   goose sync     upload your own changes (logos, pictures…) and get everyone else's, in one go
 //   goose data     download real aircraft registrations (OpenSky aircraft database)
 //   goose logos    download airline logos now and list airlines that still have none
 //
@@ -15,7 +16,7 @@
 import { spawn, spawnSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync, createWriteStream } from 'node:fs'
-import { homedir } from 'node:os'
+import { homedir, hostname } from 'node:os'
 import { setTimeout as sleep } from 'node:timers/promises'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -196,6 +197,71 @@ function stop() {
 }
 
 /** Pull right now instead of waiting for the next automatic check. */
+/**
+ * Upload what changed on this computer (new logos, pictures, edits) and get
+ * what changed on GitHub, merging the two. Safe to run any time:
+ *   1. commit everything changed here
+ *   2. merge GitHub's changes in; where both sides touched the same file,
+ *      this computer's version wins (it's the one you just worked on)
+ *   3. push the result
+ */
+async function sync() {
+  if (!hasUpstream()) return console.log('This folder is not linked to a GitHub branch yet.')
+  const run = (args, quiet = false) => {
+    const r = sh('git', args)
+    if (!quiet && r.status !== 0) console.log(`${r.stdout ?? ''}${r.stderr ?? ''}`.trim())
+    return r
+  }
+  const before = lockHash()
+  // git needs a name to commit with; fall back to the computer's name if none is set
+  if (!sh('git', ['config', 'user.name']).stdout.trim()) sh('git', ['config', 'user.name', `Goose Tracker on ${hostname()}`])
+  if (!sh('git', ['config', 'user.email']).stdout.trim()) sh('git', ['config', 'user.email', 'goose-tracker@localhost'])
+
+  run(['add', '-A'])
+  const staged = sh('git', ['diff', '--cached', '--name-only']).stdout.trim().split('\n').filter(Boolean)
+  if (staged.length) {
+    run(['commit', '-q', '-m', `Sync from ${hostname()}: ${staged.length} file${staged.length > 1 ? 's' : ''}`])
+    console.log(`Saved ${staged.length} changed file${staged.length > 1 ? 's' : ''} from this computer.`)
+  }
+  if (run(['fetch', '-q']).status !== 0) return console.log('Could not reach GitHub. Check the internet connection and try again.')
+  // what this computer changed since it last matched GitHub: these must survive the merge as they are here
+  const mine = sh('git', ['rev-parse', 'HEAD']).stdout.trim()
+  const base = sh('git', ['merge-base', 'HEAD', '@{u}']).stdout.trim()
+  const changedHere = sh('git', ['diff', '--name-only', '--no-renames', '--diff-filter=AM', base, mine]).stdout.trim().split('\n').filter(Boolean)
+  const merge = sh('git', ['merge', '--no-edit', '-X', 'ours', '@{u}'])
+  if (merge.status !== 0) {
+    // Leftover conflicts -X ours can't settle (e.g. a file edited here but deleted on GitHub): keep this computer's file.
+    const conflicted = sh('git', ['diff', '--name-only', '--diff-filter=U']).stdout.trim().split('\n').filter(Boolean)
+    for (const f of conflicted) {
+      if (existsSync(join(ROOT, f))) sh('git', ['add', '--', f])
+      else sh('git', ['rm', '-q', '--', f])
+    }
+    if (sh('git', ['commit', '-q', '--no-edit']).status !== 0) {
+      sh('git', ['merge', '--abort'])
+      return console.log('Could not merge automatically. Nothing was lost. Please send this to Claude:\n' + `${merge.stdout}${merge.stderr}`.trim())
+    }
+    console.log(`Merged; kept this computer's version of: ${conflicted.join(', ')}`)
+  }
+  // Git can still let GitHub's side win in a few cases (e.g. a file edited here but deleted there):
+  // put this computer's version back for anything it added or changed.
+  const lost = changedHere.filter((f) => sh('git', ['diff', '--quiet', mine, 'HEAD', '--', f]).status !== 0)
+  if (lost.length) {
+    sh('git', ['checkout', mine, '--', ...lost])
+    sh('git', ['commit', '-q', '-m', `Keep ${hostname()}'s version of ${lost.length} file${lost.length > 1 ? 's' : ''}`])
+    console.log(`Kept this computer's version of: ${lost.join(', ')}`)
+  }
+  if (run(['push', '-q']).status !== 0) return console.log('Saved and merged here, but could not upload. Run "goose sync" again in a moment.')
+  console.log(staged.length ? 'Uploaded to GitHub. Other computers get it within 30 seconds while Goose Tracker runs there.' : 'Up to date with GitHub.')
+  if (lockHash() !== before) {
+    console.log('Dependencies changed, reinstalling...')
+    sh('npm', ['install', '--no-audit', '--no-fund'], { stdio: 'inherit' })
+    if (runningPid()) {
+      stop()
+      await start()
+    }
+  }
+}
+
 async function update() {
   if (!hasUpstream()) return console.log('This folder is not linked to a GitHub branch yet, so there is nothing to pull.')
   const before = lockHash()
@@ -255,6 +321,7 @@ function setup() {
   console.log('  goose start   -> then open http://localhost:5174')
   console.log('  goose stop    -> when you are done')
   console.log('  goose update  -> get the latest changes right now')
+  console.log('  goose sync    -> upload your new logos/pictures and get everyone else\'s')
   console.log('  goose data    -> download real aircraft registrations')
   console.log('\nIf you move this folder, run setup again from its new location.')
 }
@@ -277,9 +344,10 @@ if (cmd === 'run') run()
 else if (cmd === 'start') await start()
 else if (cmd === 'stop') stop()
 else if (cmd === 'update') await update()
+else if (cmd === 'sync') await sync()
 else if (cmd === 'data') importData()
 else if (cmd === 'logos') sh('npm', ['run', 'logos', '--silent'], { stdio: 'inherit' })
 else if (cmd === 'status') console.log(runningPid() ? `Running: ${URL}` : 'Not running. Type "goose start".')
 else if (cmd === 'setup') setup()
 else if (cmd === 'remove') removeSetup()
-else console.log("Usage: goose start | goose stop | goose status | goose update | goose data | goose logos")
+else console.log("Usage: goose start | goose stop | goose status | goose update | goose sync | goose data | goose logos")

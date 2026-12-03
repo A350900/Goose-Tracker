@@ -16,6 +16,7 @@ goose start     # starts in the background, then open http://localhost:5174
 goose stop      # stops it
 goose status
 goose update    # pull the latest changes from GitHub right now
+goose sync      # upload your own changes (logos, pictures) and get everyone else's
 goose data      # download real aircraft registrations (OpenSky aircraft database)
 goose logos     # download airline logos now; lists airlines that still have none
 ```
