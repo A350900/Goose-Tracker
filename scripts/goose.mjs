@@ -41,8 +41,14 @@ mkdirSync(LOG_DIR, { recursive: true })
 
 // ---------------------------------------------------------------- helpers
 
+/**
+ * Run a program. git runs directly (no shell), so arguments with spaces stay whole
+ * on every OS. On Windows npm is a .cmd script that needs the shell; it gets one
+ * command line (its arguments here never contain spaces).
+ */
 function sh(cmd, args, opts = {}) {
-  return spawnSync(cmd, args, { cwd: ROOT, encoding: 'utf8', shell: IS_WIN, windowsHide: true, ...opts })
+  if (IS_WIN && cmd === 'npm') return spawnSync([cmd, ...args].join(' '), { cwd: ROOT, encoding: 'utf8', shell: true, windowsHide: true, ...opts })
+  return spawnSync(cmd, args, { cwd: ROOT, encoding: 'utf8', windowsHide: true, ...opts })
 }
 
 function isAlive(pid) {
@@ -99,7 +105,7 @@ function run() {
   }
   const startDev = () => {
     say('starting dev server')
-    dev = spawn('npm', ['run', 'dev'], {
+    dev = spawn(IS_WIN ? 'npm run dev' : 'npm', IS_WIN ? [] : ['run', 'dev'], {
       cwd: ROOT,
       shell: IS_WIN,
       windowsHide: true,
@@ -232,7 +238,9 @@ function syncCore(say) {
   run(['add', '-A'])
   const staged = sh('git', ['diff', '--cached', '--name-only']).stdout.trim().split('\n').filter(Boolean)
   if (staged.length) {
-    run(['commit', '-q', '-m', `Sync from ${hostname()}: ${staged.length} file${staged.length > 1 ? 's' : ''}`])
+    if (run(['commit', '-q', '-m', `Sync from ${hostname()}: ${staged.length} file${staged.length > 1 ? 's' : ''}`]).status !== 0) {
+      return say('Could not save the changes on this computer (see the message above). Nothing was uploaded; nothing was lost.'), false
+    }
     say(`Saved ${staged.length} changed file${staged.length > 1 ? 's' : ''} from this computer.`)
   }
   if (run(['fetch', '-q']).status !== 0) return say('Could not reach GitHub. Check the internet connection; will try again.'), false
@@ -259,12 +267,17 @@ function syncCore(say) {
   const lost = changedHere.filter((f) => sh('git', ['diff', '--quiet', mine, 'HEAD', '--', f]).status !== 0)
   if (lost.length) {
     sh('git', ['checkout', mine, '--', ...lost])
-    sh('git', ['commit', '-q', '-m', `Keep ${hostname()}'s version of ${lost.length} file${lost.length > 1 ? 's' : ''}`])
+    if (sh('git', ['commit', '-q', '-m', `Keep ${hostname()}'s version of ${lost.length} file${lost.length > 1 ? 's' : ''}`]).status !== 0) {
+      return say(`Could not keep this computer's version of: ${lost.join(', ')}. Nothing was uploaded; please send this to Claude.`), false
+    }
     say(`Kept this computer's version of: ${lost.join(', ')}`)
   }
   const ahead = Number(sh('git', ['rev-list', '--count', '@{u}..HEAD']).stdout.trim() || 0)
   if (ahead && run(['push', '-q']).status !== 0) return say('Saved and merged here, but could not upload yet; will try again.'), false
-  say(staged.length ? 'Uploaded to GitHub. Other computers get it within 30 seconds while Goose Tracker runs there.' : 'Up to date with GitHub.')
+  sh('git', ['fetch', '-q'])
+  const stillAhead = Number(sh('git', ['rev-list', '--count', '@{u}..HEAD']).stdout.trim() || 0)
+  if (stillAhead) return say('The upload did not reach GitHub; will try again.'), false
+  say(ahead ? 'Uploaded to GitHub. Other computers get it within 30 seconds while Goose Tracker runs there.' : 'Up to date with GitHub.')
   return true
 }
 
