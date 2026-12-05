@@ -1,0 +1,18 @@
+<?xml version="1.0"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="198.425px" height="85.039px" viewBox="-0.35 50.162 198.425 85.039" >
+<linearGradient id="path9_1_" gradientUnits="userSpaceOnUse" x1="347.2788" y1="-229.2793" x2="579.4424" y2="-229.2793" gradientTransform="matrix(0.8015 0 0 -0.8015 -274.0324 -91.0953)">
+ <stop offset="0" style="stop-color:#F04E63;stop-opacity:0.4"/>
+ <stop offset="0.9" style="stop-color:#F04E63"/>
+</linearGradient>
+<path id="path9" fill="url(#path9_1_)" d="M63.939,78.334c-1.227-12.191-11.462-22.026-29.913-22.026 c-15.27,0-27.156,8.713-27.156,20.904c0,9.835,6.765,16.495,19.573,19.47l10.965,2.564c9.122,2.148,13.626,4.408,13.626,9.322 c0,5.635-6.043,8.809-13.729,8.809c-9.122,0-15.887-5.844-16.704-14.243H5.748c1.33,12.191,11.99,25.922,30.947,25.922 c15.982,0,28.896-8.713,28.896-21.626c0-10.043-6.252-17.73-19.878-20.904l-10.966-2.564c-9.226-2.156-13.121-3.688-13.121-7.992 c0-4.921,5.33-7.991,12.4-7.991c5.738,0,13.529,1.948,14.451,10.349h15.462V78.334z"/>
+<linearGradient id="polygon20_1_" gradientUnits="userSpaceOnUse" x1="347.2788" y1="-229.2837" x2="579.4424" y2="-229.2837" gradientTransform="matrix(0.8015 0 0 -0.8015 -274.0324 -91.0953)">
+ <stop offset="0" style="stop-color:#F04E63;stop-opacity:0.4"/>
+ <stop offset="0.9" style="stop-color:#F04E63"/>
+</linearGradient>
+<polygon id="polygon20" fill="url(#polygon20_1_)" points="101.354,96.577 127.485,57.333 111.19,57.333 94.181,82.95 77.068,57.333 60.773,57.333 87.007,96.785 87.007,128.037 101.354,128.037 "/>
+<linearGradient id="path31_1_" gradientUnits="userSpaceOnUse" x1="347.2788" y1="-229.2739" x2="579.4424" y2="-229.2739" gradientTransform="matrix(0.8015 0 0 -0.8015 -274.0324 -91.0953)">
+ <stop offset="0" style="stop-color:#F04E63;stop-opacity:0.4"/>
+ <stop offset="0.9" style="stop-color:#F04E63"/>
+</linearGradient>
+<path id="path31" fill="url(#path31_1_)" d="M177.22,92.682c0,14.139-7.687,23.67-22.034,23.67h-8.608v-47.34h8.608 C169.542,69.012,177.22,78.542,177.22,92.682 M191.977,92.682c0-22.956-14.549-35.356-37.4-35.356h-22.339v70.704h21.931 C177.02,128.037,191.977,115.638,191.977,92.682"/>
+</svg>
