@@ -16,12 +16,14 @@ goose start     # starts in the background, then open http://localhost:5174
 goose stop      # stops it
 goose status
 goose update    # pull the latest changes from GitHub right now
-goose sync      # upload your own changes (logos, pictures) and get everyone else's
+goose sync      # sync with GitHub right now (goose start already does this every 30 s)
 goose data      # download real aircraft registrations (OpenSky aircraft database)
 goose logos     # download airline logos now; lists airlines that still have none
 ```
 
-While running it also pulls new commits from GitHub every 30 seconds; the page updates itself.
+While running it also syncs with GitHub every 30 seconds: new changes appear in the page by
+themselves, and logos/pictures you add on this computer are uploaded (once they've stopped
+changing), so your other computers get them too.
 If you move the folder, run setup again. `node scripts/goose.mjs remove` uninstalls the
 command. Logs: `logs/autorun.log`.
 

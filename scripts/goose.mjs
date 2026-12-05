@@ -10,8 +10,8 @@
 //   goose data     download real aircraft registrations (OpenSky aircraft database)
 //   goose logos    download airline logos now and list airlines that still have none
 //
-// While running it also checks GitHub every 30 seconds and pulls new
-// changes, which show up in the browser by themselves.
+// While running it also checks GitHub every 30 seconds: new changes from GitHub show
+// up in the browser by themselves, and logos/pictures you add here are uploaded.
 
 import { spawn, spawnSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
@@ -87,10 +87,10 @@ function run() {
   let stopping = false
   let restartDelay = 2000
 
+  // Get GitHub's changes and upload this computer's (logos, pictures…), merged.
   const pull = () => {
     if (!hasUpstream()) return say('git: no GitHub upstream set, skipping auto-update')
-    const r = sh('git', ['pull', '--ff-only'])
-    say(`git pull: ${(r.stdout || r.stderr || '').trim().split('\n').pop()}`)
+    syncCore((m) => say(`sync: ${m}`))
   }
   const install = () => {
     say('npm install…')
@@ -129,15 +129,23 @@ function run() {
   let lastLock = lockHash()
   startDev()
 
-  // Watch GitHub for new commits
+  // Every 30 s: upload changes made on this computer (once nothing has changed for a
+  // whole check, so a file still being copied isn't uploaded half-done) and get
+  // GitHub's new commits.
+  let lastLocal = ''
   setInterval(async () => {
     if (!hasUpstream()) return
+    const local = sh('git', ['status', '--porcelain']).stdout.trim()
+    const settled = local !== '' && local === lastLocal
+    lastLocal = local
+    if (local && !settled) return // still changing; look again next time
     const fetch = sh('git', ['fetch', '--quiet'])
     if (fetch.status !== 0) return // offline; try again later
-    const local = sh('git', ['rev-parse', 'HEAD']).stdout.trim()
-    const remote = sh('git', ['rev-parse', '@{u}']).stdout.trim()
-    if (!remote || local === remote) return
+    const behind = Number(sh('git', ['rev-list', '--count', 'HEAD..@{u}']).stdout.trim() || 0)
+    const ahead = Number(sh('git', ['rev-list', '--count', '@{u}..HEAD']).stdout.trim() || 0)
+    if (!settled && !behind && !ahead) return
     pull()
+    lastLocal = sh('git', ['status', '--porcelain']).stdout.trim()
     const lock = lockHash()
     if (lock !== lastLock) {
       lastLock = lock
@@ -205,14 +213,18 @@ function stop() {
  *      this computer's version wins (it's the one you just worked on)
  *   3. push the result
  */
-async function sync() {
-  if (!hasUpstream()) return console.log('This folder is not linked to a GitHub branch yet.')
+/**
+ * The shared upload-and-merge step (used by "goose sync" and, automatically, by the
+ * background process that "goose start" runs). `say` is where messages go.
+ * Returns true if this computer now matches GitHub.
+ */
+function syncCore(say) {
+  if (!hasUpstream()) return say('This folder is not linked to a GitHub branch yet.'), false
   const run = (args, quiet = false) => {
     const r = sh('git', args)
-    if (!quiet && r.status !== 0) console.log(`${r.stdout ?? ''}${r.stderr ?? ''}`.trim())
+    if (!quiet && r.status !== 0) say(`${r.stdout ?? ''}${r.stderr ?? ''}`.trim())
     return r
   }
-  const before = lockHash()
   // git needs a name to commit with; fall back to the computer's name if none is set
   if (!sh('git', ['config', 'user.name']).stdout.trim()) sh('git', ['config', 'user.name', `Goose Tracker on ${hostname()}`])
   if (!sh('git', ['config', 'user.email']).stdout.trim()) sh('git', ['config', 'user.email', 'goose-tracker@localhost'])
@@ -221,9 +233,9 @@ async function sync() {
   const staged = sh('git', ['diff', '--cached', '--name-only']).stdout.trim().split('\n').filter(Boolean)
   if (staged.length) {
     run(['commit', '-q', '-m', `Sync from ${hostname()}: ${staged.length} file${staged.length > 1 ? 's' : ''}`])
-    console.log(`Saved ${staged.length} changed file${staged.length > 1 ? 's' : ''} from this computer.`)
+    say(`Saved ${staged.length} changed file${staged.length > 1 ? 's' : ''} from this computer.`)
   }
-  if (run(['fetch', '-q']).status !== 0) return console.log('Could not reach GitHub. Check the internet connection and try again.')
+  if (run(['fetch', '-q']).status !== 0) return say('Could not reach GitHub. Check the internet connection; will try again.'), false
   // what this computer changed since it last matched GitHub: these must survive the merge as they are here
   const mine = sh('git', ['rev-parse', 'HEAD']).stdout.trim()
   const base = sh('git', ['merge-base', 'HEAD', '@{u}']).stdout.trim()
@@ -238,9 +250,9 @@ async function sync() {
     }
     if (sh('git', ['commit', '-q', '--no-edit']).status !== 0) {
       sh('git', ['merge', '--abort'])
-      return console.log('Could not merge automatically. Nothing was lost. Please send this to Claude:\n' + `${merge.stdout}${merge.stderr}`.trim())
+      return say('Could not merge automatically. Nothing was lost. Please send this to Claude:\n' + `${merge.stdout}${merge.stderr}`.trim()), false
     }
-    console.log(`Merged; kept this computer's version of: ${conflicted.join(', ')}`)
+    say(`Merged; kept this computer's version of: ${conflicted.join(', ')}`)
   }
   // Git can still let GitHub's side win in a few cases (e.g. a file edited here but deleted there):
   // put this computer's version back for anything it added or changed.
@@ -248,10 +260,18 @@ async function sync() {
   if (lost.length) {
     sh('git', ['checkout', mine, '--', ...lost])
     sh('git', ['commit', '-q', '-m', `Keep ${hostname()}'s version of ${lost.length} file${lost.length > 1 ? 's' : ''}`])
-    console.log(`Kept this computer's version of: ${lost.join(', ')}`)
+    say(`Kept this computer's version of: ${lost.join(', ')}`)
   }
-  if (run(['push', '-q']).status !== 0) return console.log('Saved and merged here, but could not upload. Run "goose sync" again in a moment.')
-  console.log(staged.length ? 'Uploaded to GitHub. Other computers get it within 30 seconds while Goose Tracker runs there.' : 'Up to date with GitHub.')
+  const ahead = Number(sh('git', ['rev-list', '--count', '@{u}..HEAD']).stdout.trim() || 0)
+  if (ahead && run(['push', '-q']).status !== 0) return say('Saved and merged here, but could not upload yet; will try again.'), false
+  say(staged.length ? 'Uploaded to GitHub. Other computers get it within 30 seconds while Goose Tracker runs there.' : 'Up to date with GitHub.')
+  return true
+}
+
+/** "goose sync": upload and merge right now (Goose Tracker does this by itself while running). */
+async function sync() {
+  const before = lockHash()
+  syncCore(console.log)
   if (lockHash() !== before) {
     console.log('Dependencies changed, reinstalling...')
     sh('npm', ['install', '--no-audit', '--no-fund'], { stdio: 'inherit' })
